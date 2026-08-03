@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://besem8vrgjobg"]
+
+[node name="Player" type="CharacterBody2D" unique_id=241402766]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1546352371]
