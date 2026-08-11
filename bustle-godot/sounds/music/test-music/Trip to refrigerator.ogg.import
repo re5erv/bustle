@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://sh1k0t3lhl8w"
+path="res://.godot/imported/Trip to refrigerator.ogg-f015633cb81d200f169f9e4ca3d3bf07.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/music/test-music/Trip to refrigerator.ogg"
+dest_files=["res://.godot/imported/Trip to refrigerator.ogg-f015633cb81d200f169f9e4ca3d3bf07.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

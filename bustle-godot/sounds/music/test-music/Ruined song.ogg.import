@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bv6s4s54t6b05"
+path="res://.godot/imported/Ruined song.ogg-62e4036071480513af78e3cc4fd2ff7b.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/music/test-music/Ruined song.ogg"
+dest_files=["res://.godot/imported/Ruined song.ogg-62e4036071480513af78e3cc4fd2ff7b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

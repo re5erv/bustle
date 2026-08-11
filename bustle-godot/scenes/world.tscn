@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://dep7c0k5buvus"]
 
 [ext_resource type="PackedScene" uid="uid://d3l6e8ewojp1i" path="res://scenes/spinhelmet.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://cditcctgy00cd" path="res://scenes/player.tscn" id="2_rwgxs"]
 
 [node name="World" type="Node2D" unique_id=2112511336]
 
 [node name="AnimatedSprite2D" parent="." unique_id=1728286412 instance=ExtResource("1_nnsk1")]
 position = Vector2(596, 309)
 scale = Vector2(4.7033334, 4.7033334)
+
+[node name="Player" parent="." unique_id=697022508 instance=ExtResource("2_rwgxs")]

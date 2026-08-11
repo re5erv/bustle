@@ -23,6 +23,10 @@ config/windows_native_icon="res://pictures/BIcon.ico"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor]
+
+movie_writer/movie_file="D:/Bustle/bustle/bustle-godot/devclips/devclip.avi"
+
 [file_customization]
 
 folder_colors={
