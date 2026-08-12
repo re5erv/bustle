@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dq3og44ekxumt"
-path="res://.godot/imported/muzzle_flash.png-3752dcd6c63c34f3060c905e89e3a541.ctex"
+uid="uid://cne62viteds7d"
+path="res://.godot/imported/dead_body.png-038262fad15a07077c078ce47ca25e3c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://muzzle_flash.png"
-dest_files=["res://.godot/imported/muzzle_flash.png-3752dcd6c63c34f3060c905e89e3a541.ctex"]
+source_file="res://pictures/dead_body.png"
+dest_files=["res://.godot/imported/dead_body.png-038262fad15a07077c078ce47ca25e3c.ctex"]
 
 [params]
 

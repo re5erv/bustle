@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtyrpg3rhctx3"
-path="res://.godot/imported/blood_splatter.png-60bad9eb5f2da270b408b6ccf2fac9c5.ctex"
+uid="uid://bhv2ubeutrl7j"
+path="res://.godot/imported/muzzle_flash.png-2145e9e22b443c5347816eee481d8c9e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://blood_splatter.png"
-dest_files=["res://.godot/imported/blood_splatter.png-60bad9eb5f2da270b408b6ccf2fac9c5.ctex"]
+source_file="res://pictures/muzzle_flash.png"
+dest_files=["res://.godot/imported/muzzle_flash.png-2145e9e22b443c5347816eee481d8c9e.ctex"]
 
 [params]
 

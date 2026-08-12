@@ -10,11 +10,11 @@ region = Rect2(30, 60, 30, 30)
 atlas = ExtResource("1_4flbx")
 region = Rect2(30, 30, 30, 30)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4flbx"]
 atlas = ExtResource("1_4flbx")
-region = Rect2(30, 120, 30, 30)
+region = Rect2(30, 90, 30, 30)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
 atlas = ExtResource("1_4flbx")
 region = Rect2(30, 0, 30, 30)
 
@@ -28,10 +28,10 @@ animations = [{
 "texture": SubResource("AtlasTexture_i3pqv")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hqtel")
+"texture": SubResource("AtlasTexture_4flbx")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_sweqy")
+"texture": SubResource("AtlasTexture_hqtel")
 }],
 "loop": 1,
 "name": &"walk",
@@ -44,3 +44,5 @@ animations = [{
 position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_sh265")
 animation = &"walk"
+frame = 3
+frame_progress = 0.90300775
