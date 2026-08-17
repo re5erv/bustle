@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://q1gayqqswmvo"
-path="res://.godot/imported/Fractions.png-ab3b7187f89ef145b5f96b7b719587fe.ctex"
+uid="uid://btsfn507v8yl1"
+path="res://.godot/imported/world_tileset3.png-4b1d8c7d1790e8c95b4a8102475e510c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://pictures/Fractions.png"
-dest_files=["res://.godot/imported/Fractions.png-ab3b7187f89ef145b5f96b7b719587fe.ctex"]
+source_file="res://textures/basetexs/world_tileset3.png"
+dest_files=["res://.godot/imported/world_tileset3.png-4b1d8c7d1790e8c95b4a8102475e510c.ctex"]
 
 [params]
 

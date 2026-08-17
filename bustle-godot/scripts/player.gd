@@ -1,8 +1,14 @@
 extends CharacterBody2D
 
-@export var move_speed = 200
+@export var move_speed = 120
 @onready var Legs_sprite = $Torso/Legs
 @onready var Torso_sprite = $Torso
+@onready var camera = $Camera2D  # Камера как дочерний нод игрока
+
+var zoom_level = 5
+var min_zoom = 1
+var max_zoom = 5
+var zoom_step = 0.1
 
 var dead = false
 
@@ -43,3 +49,11 @@ func _physics_process(_delta):
 			Legs_sprite.play("Larp")
 		if Torso_sprite.animation != "Larp":
 			Torso_sprite.play("Larp")
+	
+	if Input.is_action_pressed("cam_plus"):
+		zoom_level = clamp(zoom_level + zoom_step, min_zoom, max_zoom)
+		camera.zoom = Vector2(zoom_level, zoom_level)
+		
+	if Input.is_action_pressed("cam_minus"):
+		zoom_level = clamp(zoom_level - zoom_step, min_zoom, max_zoom)
+		camera.zoom = Vector2(zoom_level, zoom_level)
