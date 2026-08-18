@@ -1,5 +1,10 @@
 [gd_scene format=3 uid="uid://dkhbrlso177us"]
 
+[ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="1_leamy"]
+[ext_resource type="PackedScene" uid="uid://d3l6e8ewojp1i" path="res://scenes/objects/spinhelmet.tscn" id="2_721jg"]
+
+[sub_resource type="Theme" id="Theme_bhunq"]
+
 [node name="MainMenu" type="Control" unique_id=825803997]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +12,30 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=829531069]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -15.0
+offset_right = 34.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_leamy")
+text = "NIGGER"
+
+[node name="AnimatedSprite2D" parent="." unique_id=1728286412 instance=ExtResource("2_721jg")]
+position = Vector2(576, 193)
+scale = Vector2(2, 2)
+frame_progress = 0.3948857
+
+[node name="Panel" type="Panel" parent="." unique_id=1174193382]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_bhunq")

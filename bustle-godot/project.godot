@@ -14,8 +14,8 @@ config/name="BustleGodot"
 run/main_scene="uid://dep7c0k5buvus"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0.09724771, 0.00964669, 1)
-boot_splash/image="uid://eiluo4o6blgq"
-config/icon="uid://eiluo4o6blgq"
+boot_splash/image="uid://b1cyv37551aj5"
+config/icon="uid://b1cyv37551aj5"
 config/windows_native_icon="res://pictures/BIcon.ico"
 
 [display]

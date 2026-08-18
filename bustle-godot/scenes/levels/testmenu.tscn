@@ -54,8 +54,12 @@ layout_mode = 2
 text = "levels"
 
 [node name="AnimatedSprite2D" parent="CenterContainer" unique_id=1728286412 instance=ExtResource("3_hyrlu")]
-position = Vector2(642, 153)
+position = Vector2(563, 164)
 scale = Vector2(2.8800006, 2.8800006)
+animation = &"new_animation"
+autoplay = "new_animation"
+frame = 16
+frame_progress = 0.32810143
 
 [node name="3Tri" type="AudioStreamPlayer" parent="." unique_id=1810419572]
 stream = ExtResource("4_agb1x")
