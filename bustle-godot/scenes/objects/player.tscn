@@ -11,6 +11,22 @@ height = 22.0
 atlas = ExtResource("5_qlg0r")
 region = Rect2(0, 120, 30, 30)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8hb4"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(0, 180, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54rde"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(0, 240, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ksjmp"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(60, 180, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rlf8"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(60, 240, 60, 60)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
 atlas = ExtResource("5_qlg0r")
 region = Rect2(0, 90, 30, 30)
@@ -39,6 +55,31 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_q8hb4")
+}],
+"loop": 1,
+"name": &"LarpUzi",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54rde")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q8hb4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ksjmp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rlf8")
+}],
+"loop": 1,
+"name": &"Uzi",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_fjrip")
 }, {
 "duration": 1.0,
@@ -59,6 +100,10 @@ animations = [{
 atlas = ExtResource("5_qlg0r")
 region = Rect2(120, 120, 30, 30)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_2147m"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(180, 90, 30, 30)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_f1ej7"]
 atlas = ExtResource("5_qlg0r")
 region = Rect2(150, 0, 30, 30)
@@ -70,6 +115,10 @@ region = Rect2(150, 30, 30, 30)
 [sub_resource type="AtlasTexture" id="AtlasTexture_a8ls1"]
 atlas = ExtResource("5_qlg0r")
 region = Rect2(120, 120, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5uus"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(180, 120, 30, 30)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
 atlas = ExtResource("5_qlg0r")
@@ -110,6 +159,9 @@ animations = [{
 "texture": SubResource("AtlasTexture_jej6c")
 }, {
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_2147m")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_f1ej7")
 }, {
 "duration": 1.0,
@@ -120,11 +172,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"CrabLeft",
-"speed": 8.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_a8ls1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5uus")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qfm1y")
@@ -137,7 +192,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"CrabRight",
-"speed": 8.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -195,10 +250,11 @@ editor_draw_drag_margin = true
 [node name="Torso" type="AnimatedSprite2D" parent="." unique_id=905244071]
 z_index = 2
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"Larp"
+animation = &"LarpUzi"
 
 [node name="Legs" type="AnimatedSprite2D" parent="Torso" unique_id=927699904]
 z_index = -1
 sprite_frames = SubResource("SpriteFrames_riqys")
-animation = &"CrabLeft"
-frame_progress = 0.27387306
+animation = &"Walk"
+frame = 1
+frame_progress = 0.11111847
