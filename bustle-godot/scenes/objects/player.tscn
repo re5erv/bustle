@@ -3,27 +3,28 @@
 [ext_resource type="Script" uid="uid://c4fjvv2egnrwf" path="res://scripts/player.gd" id="1_g0usk"]
 [ext_resource type="AudioStream" uid="uid://dpt17xgvon3kl" path="res://sounds/UziShoot.mp3" id="3_h5uus"]
 [ext_resource type="AudioStream" uid="uid://7dtrtvghwy08" path="res://sounds/UziReload.mp3" id="4_54rde"]
+[ext_resource type="AudioStream" uid="uid://ewj77tvclkt" path="res://sounds/ProAxe.mp3" id="5_q8hb4"]
 [ext_resource type="Texture2D" uid="uid://q1gayqqswmvo" path="res://textures/basetexs/BarCivil.png" id="5_qlg0r"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
 radius = 6.0
 height = 22.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_befyu"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_gv3ub"]
 atlas = ExtResource("5_qlg0r")
-region = Rect2(0, 540, 60, 60)
+region = Rect2(120, 540, 60, 60)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_j86q5"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nhbw"]
 atlas = ExtResource("5_qlg0r")
-region = Rect2(0, 600, 60, 60)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_12a7l"]
-atlas = ExtResource("5_qlg0r")
-region = Rect2(60, 600, 60, 60)
+region = Rect2(180, 540, 60, 60)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
 atlas = ExtResource("5_qlg0r")
 region = Rect2(0, 120, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fnuka"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(0, 540, 60, 60)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q8hb4"]
 atlas = ExtResource("5_qlg0r")
@@ -85,6 +86,18 @@ region = Rect2(60, 300, 60, 60)
 atlas = ExtResource("5_qlg0r")
 region = Rect2(0, 300, 60, 60)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_befyu"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(0, 540, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j86q5"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(0, 600, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12a7l"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(60, 600, 60, 60)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_0ay4w"]
 atlas = ExtResource("5_qlg0r")
 region = Rect2(120, 180, 60, 60)
@@ -129,17 +142,20 @@ region = Rect2(0, 30, 30, 30)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_befyu")
+"texture": SubResource("AtlasTexture_gv3ub")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_j86q5")
+"texture": SubResource("AtlasTexture_gv3ub")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_12a7l")
+"texture": SubResource("AtlasTexture_6nhbw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nhbw")
 }],
 "loop": 1,
 "name": &"Axe",
-"speed": 5.0
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -147,6 +163,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Larp",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fnuka")
+}],
+"loop": 1,
+"name": &"LarpAxe",
 "speed": 5.0
 }, {
 "frames": [{
@@ -206,6 +230,20 @@ animations = [{
 "loop": 0,
 "name": &"ReloadUzi",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_befyu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j86q5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12a7l")
+}],
+"loop": 0,
+"name": &"ShootAxe",
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -410,13 +448,15 @@ editor_draw_drag_margin = true
 [node name="Torso" type="AnimatedSprite2D" parent="." unique_id=905244071]
 z_index = 2
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"Axe"
-frame_progress = 0.56610554
+animation = &"ShootAxe"
+frame = 2
+frame_progress = 1.0
 
 [node name="Legs" type="AnimatedSprite2D" parent="Torso" unique_id=927699904]
 z_index = -1
 sprite_frames = SubResource("SpriteFrames_riqys")
-animation = &"Larp"
+animation = &"Walk"
+frame_progress = 0.05324129
 
 [node name="ShootPos" type="Node2D" parent="." unique_id=602663810]
 position = Vector2(3.5, -18)
@@ -426,3 +466,6 @@ stream = ExtResource("3_h5uus")
 
 [node name="ReloadSound" type="AudioStreamPlayer" parent="." unique_id=951387462]
 stream = ExtResource("4_54rde")
+
+[node name="ProAxe" type="AudioStreamPlayer" parent="." unique_id=541548528]
+stream = ExtResource("5_q8hb4")

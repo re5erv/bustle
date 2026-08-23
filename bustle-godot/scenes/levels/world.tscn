@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://d3l6e8ewojp1i" path="res://scenes/objects/spinhelmet.tscn" id="1_nnsk1"]
 [ext_resource type="PackedScene" uid="uid://cditcctgy00cd" path="res://scenes/objects/player.tscn" id="2_rwgxs"]
 [ext_resource type="Texture2D" uid="uid://btsfn507v8yl1" path="res://textures/basetexs/world_tileset3.png" id="3_4wyf3"]
-[ext_resource type="PackedScene" uid="uid://dtknfm8d5jxjr" path="res://scenes/objects/KHCinder.tscn" id="4_w2p53"]
+[ext_resource type="PackedScene" uid="uid://dtknfm8d5jxjr" path="res://scenes/objects/UziPick.tscn" id="4_w2p53"]
+[ext_resource type="PackedScene" uid="uid://cfgrxohyn7rfh" path="res://scenes/objects/AxePick.tscn" id="5_7xgas"]
+[ext_resource type="PackedScene" uid="uid://cttbwy5xhgela" path="res://scenes/objects/Tree.tscn" id="6_gy5pc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k0juu"]
 texture = ExtResource("3_4wyf3")
@@ -239,3 +241,9 @@ tile_set = SubResource("TileSet_bhunq")
 
 [node name="Sprite2D" parent="." unique_id=440802718 instance=ExtResource("4_w2p53")]
 position = Vector2(583, 276)
+
+[node name="Sprite2D2" parent="." unique_id=922659461 instance=ExtResource("5_7xgas")]
+position = Vector2(630, 280)
+
+[node name="Leaves" parent="." unique_id=1499084757 instance=ExtResource("6_gy5pc")]
+position = Vector2(722, 321)

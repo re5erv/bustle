@@ -2,11 +2,14 @@ extends CharacterBody2D
 
 @export var move_speed = 120
 @export var strafe_speed = 100
+@export var current_weapon: String = ""
+
 @onready var Legs_sprite = $Torso/Legs
 @onready var Torso_sprite = $Torso
 @onready var camera = $Camera2D
 @onready var shoot_sound = $ShootSound
 @onready var reload_sound = $ReloadSound
+@onready var axe_sound = $ProAxe
 
 @onready var liner_scene = preload("res://scenes/objects/Liner.tscn")
 var bullet_path = preload("res://scenes/objects/Bullet.tscn")
@@ -17,19 +20,19 @@ var max_zoom = 5
 var zoom_step = 0.1
 
 var dead = false
-var current_weapon = null
-var current_weapon_scene = null
 var shoot_timer = 0.0
 var fire_rate = 0.08
 
+#Uzi
 var ammo = 32
 var max_ammo = 32
 var is_reloading = false
+var can_axe_attack = true
 
 func _ready():
+	add_to_group("player")
 	Torso_sprite.play("Larp")
 	Legs_sprite.play("Larp")
-
 
 func _process(_delta):
 	if dead:
@@ -64,14 +67,17 @@ func _physics_process(_delta):
 	if InputMap.has_action("interact") and Input.is_action_just_pressed("interact"):
 		interact()
 		
-	if InputMap.has_action("shoot") and Input.is_action_pressed("shoot") and current_weapon and not is_reloading:
-		if ammo > 0:
-			shoot_timer += _delta
-			if shoot_timer >= fire_rate:
-				shoot_timer = 0.0
-				shoot_nigg()
+	if InputMap.has_action("shoot") and Input.is_action_pressed("shoot") and current_weapon != "" and not is_reloading:
+		if current_weapon == "Axe":
+			axe_attack()
 		else:
-			reload()
+			if ammo > 0:
+				shoot_timer += _delta
+				if shoot_timer >= fire_rate:
+					shoot_timer = 0.0
+					shoot_nigg()
+			else:
+				reload()
 
 func shoot_nigg():
 	ammo -= 1
@@ -93,6 +99,32 @@ func shoot_nigg():
 	await get_tree().create_timer(0.1).timeout
 	if not Input.is_action_pressed("shoot"):
 		Torso_sprite.play("Uzi")
+		
+func is_axe_attack():
+	return current_weapon == "Axe" and Input.is_action_just_pressed("shoot")
+
+func axe_attack():
+	if not can_axe_attack:
+		return
+	
+	can_axe_attack = false
+	Torso_sprite.play("ShootAxe")
+	
+	var hit_something = false
+	var trees = get_tree().get_nodes_in_group("trees")
+	for tree in trees:
+		var dist = global_position.distance_to(tree.global_position)
+		if dist < 25:
+			tree.take_damage(1)
+			hit_something = true
+	
+	if not hit_something:
+		axe_sound.play()
+	
+	await get_tree().create_timer(0.5).timeout
+	Torso_sprite.play("LarpAxe")
+	await get_tree().create_timer(2.0).timeout
+	can_axe_attack = true
 
 func reload():
 	if is_reloading:
@@ -105,14 +137,8 @@ func reload():
 	await Torso_sprite.animation_finished
 	ammo = max_ammo
 	is_reloading = false
-	Torso_sprite.play("LarpUzi" if current_weapon else "Larp")
-	
-	await Torso_sprite.animation_finished
-	ammo = max_ammo
-	is_reloading = false
-	Torso_sprite.play("LarpUzi" if current_weapon else "Larp")
-	
-	
+	Torso_sprite.play("LarpUzi" if current_weapon != "" else "Larp")
+
 func update_animations(move_input):
 	var is_moving = move_input.length() > 0.1
 	var is_left = move_input.x < -0.1
@@ -124,11 +150,14 @@ func update_animations(move_input):
 	var legs_anim = "Larp"
 	
 	if is_moving:
-		if current_weapon:
-			if is_left or is_right:
-				torso_anim = "LarpUzi"
+		if current_weapon != "":
+			if current_weapon == "Axe":
+				torso_anim = "Axe"
 			else:
-				torso_anim = "Uzi"
+				if is_left or is_right:
+					torso_anim = "LarpUzi"
+				else:
+					torso_anim = "Uzi"
 		else:
 			if is_left or is_right:
 				torso_anim = "Larp"
@@ -144,10 +173,13 @@ func update_animations(move_input):
 		else:
 			legs_anim = "Walk"
 	else:
-		torso_anim = "LarpUzi" if current_weapon else "Larp"
+		if current_weapon == "Axe":
+			torso_anim = "LarpAxe"
+		else:
+			torso_anim = "LarpUzi" if current_weapon != "" else "Larp"
 		legs_anim = "Larp"
 	
-	if Torso_sprite.animation != torso_anim and Torso_sprite.animation != "ShootUzi" and Torso_sprite.animation != "ReloadUzi":
+	if Torso_sprite.animation != torso_anim and Torso_sprite.animation != "ShootUzi" and Torso_sprite.animation != "ReloadUzi" and Torso_sprite.animation != "ShootAxe":
 		Torso_sprite.play(torso_anim)
 	if Legs_sprite.animation != legs_anim:
 		Legs_sprite.play(legs_anim)
@@ -158,13 +190,13 @@ func interact():
 	if nearby:
 		pickup_weapon(nearby)
 	else:
-		if current_weapon:
+		if current_weapon != "":
 			drop_weapon()
 
 func get_nearest_weapon():
 	var weapons = get_tree().get_nodes_in_group("weapon_pickup")
 	var nearest = null
-	var nearest_dist = 80.0
+	var nearest_dist = 30.0
 	
 	for w in weapons:
 		var dist = global_position.distance_to(w.global_position)
@@ -175,34 +207,34 @@ func get_nearest_weapon():
 	return nearest
 
 func pickup_weapon(pickup):
-	if current_weapon:
+	if current_weapon != "":
 		drop_weapon()
 	
 	current_weapon = pickup.weapon_name
-	current_weapon_scene = pickup.scene_file_path
 	ammo = max_ammo
 	is_reloading = false
+	can_axe_attack = true
 	
 	pickup.queue_free()
 
 func drop_weapon():
-	if not current_weapon:
+	if current_weapon == "":
 		return
-	
 	
 	if is_reloading:
 		is_reloading = false
-	
 	
 	Torso_sprite.play("Larp")
 	
 	var drop_pos = global_position + Vector2(20, 0)
 	
-	var pickup = load(current_weapon_scene).instantiate()
+	# Формируем путь по имени оружия
+	var pickup_path = "res://scenes/objects/" + current_weapon + "Pick.tscn"
+	var pickup = load(pickup_path).instantiate()
 	pickup.global_position = drop_pos
 	
 	get_parent().add_child(pickup)
 	
-	current_weapon = null
-	current_weapon_scene = null
+	current_weapon = ""
 	ammo = max_ammo
+	can_axe_attack = true
