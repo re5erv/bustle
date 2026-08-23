@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://q1gayqqswmvo"
-path="res://.godot/imported/Fractions.png-dd898e2d37f07e8f8a841e319db0a8c0.ctex"
+uid="uid://ttm3ydsk8av8"
+path="res://.godot/imported/Liner.png-a8e5d2fa437c2e9bae7c02c5b50ce396.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/basetexs/Fractions.png"
-dest_files=["res://.godot/imported/Fractions.png-dd898e2d37f07e8f8a841e319db0a8c0.ctex"]
+source_file="res://textures/basetexs/Liner.png"
+dest_files=["res://.godot/imported/Liner.png-a8e5d2fa437c2e9bae7c02c5b50ce396.ctex"]
 
 [params]
 

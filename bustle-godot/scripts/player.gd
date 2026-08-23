@@ -5,6 +5,11 @@ extends CharacterBody2D
 @onready var Legs_sprite = $Torso/Legs
 @onready var Torso_sprite = $Torso
 @onready var camera = $Camera2D
+@onready var shoot_sound = $ShootSound
+@onready var reload_sound = $ReloadSound
+
+@onready var liner_scene = preload("res://scenes/objects/Liner.tscn")
+var bullet_path = preload("res://scenes/objects/Bullet.tscn")
 
 var zoom_level = 5
 var min_zoom = 1
@@ -14,6 +19,17 @@ var zoom_step = 0.1
 var dead = false
 var current_weapon = null
 var current_weapon_scene = null
+var shoot_timer = 0.0
+var fire_rate = 0.08
+
+var ammo = 32
+var max_ammo = 32
+var is_reloading = false
+
+func _ready():
+	Torso_sprite.play("Larp")
+	Legs_sprite.play("Larp")
+
 
 func _process(_delta):
 	if dead:
@@ -47,7 +63,56 @@ func _physics_process(_delta):
 	
 	if InputMap.has_action("interact") and Input.is_action_just_pressed("interact"):
 		interact()
+		
+	if InputMap.has_action("shoot") and Input.is_action_pressed("shoot") and current_weapon and not is_reloading:
+		if ammo > 0:
+			shoot_timer += _delta
+			if shoot_timer >= fire_rate:
+				shoot_timer = 0.0
+				shoot_nigg()
+		else:
+			reload()
 
+func shoot_nigg():
+	ammo -= 1
+	
+	var liner = liner_scene.instantiate()
+	var spawn_offset = Vector2(randf_range(8, 16), randf_range(-10, -20)).rotated(rotation)
+	liner.global_position = global_position + spawn_offset
+	liner.rotation = randf_range(-PI, PI)
+	get_parent().add_child(liner)
+	
+	var bullet = bullet_path.instantiate()
+	bullet.dir = rotation
+	bullet.pos = $ShootPos.global_position
+	get_parent().add_child(bullet)
+	
+	Torso_sprite.play("ShootUzi")
+	shoot_sound.play()
+	
+	await get_tree().create_timer(0.1).timeout
+	if not Input.is_action_pressed("shoot"):
+		Torso_sprite.play("Uzi")
+
+func reload():
+	if is_reloading:
+		return
+	is_reloading = true
+	Torso_sprite.play("ReloadUzi")
+	
+	reload_sound.play()
+	
+	await Torso_sprite.animation_finished
+	ammo = max_ammo
+	is_reloading = false
+	Torso_sprite.play("LarpUzi" if current_weapon else "Larp")
+	
+	await Torso_sprite.animation_finished
+	ammo = max_ammo
+	is_reloading = false
+	Torso_sprite.play("LarpUzi" if current_weapon else "Larp")
+	
+	
 func update_animations(move_input):
 	var is_moving = move_input.length() > 0.1
 	var is_left = move_input.x < -0.1
@@ -70,7 +135,6 @@ func update_animations(move_input):
 			else:
 				torso_anim = "Walk"
 		
-		# Ноги: приоритет у вперёд/назад
 		if is_forward or is_backward:
 			legs_anim = "Walk"
 		elif is_left:
@@ -83,7 +147,7 @@ func update_animations(move_input):
 		torso_anim = "LarpUzi" if current_weapon else "Larp"
 		legs_anim = "Larp"
 	
-	if Torso_sprite.animation != torso_anim:
+	if Torso_sprite.animation != torso_anim and Torso_sprite.animation != "ShootUzi" and Torso_sprite.animation != "ReloadUzi":
 		Torso_sprite.play(torso_anim)
 	if Legs_sprite.animation != legs_anim:
 		Legs_sprite.play(legs_anim)
@@ -116,12 +180,21 @@ func pickup_weapon(pickup):
 	
 	current_weapon = pickup.weapon_name
 	current_weapon_scene = pickup.scene_file_path
+	ammo = max_ammo
+	is_reloading = false
 	
 	pickup.queue_free()
 
 func drop_weapon():
 	if not current_weapon:
 		return
+	
+	
+	if is_reloading:
+		is_reloading = false
+	
+	
+	Torso_sprite.play("Larp")
 	
 	var drop_pos = global_position + Vector2(20, 0)
 	
@@ -132,3 +205,4 @@ func drop_weapon():
 	
 	current_weapon = null
 	current_weapon_scene = null
+	ammo = max_ammo
