@@ -9,6 +9,18 @@
 radius = 6.0
 height = 22.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_befyu"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(0, 540, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j86q5"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(0, 600, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12a7l"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(60, 600, 60, 60)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
 atlas = ExtResource("5_qlg0r")
 region = Rect2(0, 120, 30, 30)
@@ -115,6 +127,20 @@ region = Rect2(0, 30, 30, 30)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_befyu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j86q5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12a7l")
+}],
+"loop": 1,
+"name": &"Axe",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tuyoq")
@@ -384,8 +410,8 @@ editor_draw_drag_margin = true
 [node name="Torso" type="AnimatedSprite2D" parent="." unique_id=905244071]
 z_index = 2
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"Uzi"
-frame_progress = 0.49618578
+animation = &"Axe"
+frame_progress = 0.56610554
 
 [node name="Legs" type="AnimatedSprite2D" parent="Torso" unique_id=927699904]
 z_index = -1

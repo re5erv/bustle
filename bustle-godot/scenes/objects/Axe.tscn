@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cfgrxohyn7rfh"]
+
+[ext_resource type="Texture2D" uid="uid://dd3bjctpt4ur5" path="res://textures/basetexs/axe.png" id="1_yoh3g"]
+[ext_resource type="Script" uid="uid://dxstvnn7i0d13" path="res://scripts/uzipick.gd" id="2_5insy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 15.0
+
+[node name="Sprite2D" type="Sprite2D" unique_id=440802718]
+texture = ExtResource("1_yoh3g")
+script = ExtResource("2_5insy")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=972606072]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2118168543]
+shape = SubResource("CircleShape2D_bhunq")

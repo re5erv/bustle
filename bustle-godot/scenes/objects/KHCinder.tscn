@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dxstvnn7i0d13" path="res://scripts/uzipick.gd" id="2_lsxj3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
-radius = 35.0
+radius = 15.033297
 
 [node name="Sprite2D" type="Sprite2D" unique_id=440802718]
 texture = ExtResource("1_ghqsi")
