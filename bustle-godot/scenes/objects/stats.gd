@@ -1,0 +1,5 @@
+extends Node
+
+@export var current_weapon: String = ""
+@export var ammo_in_pocket: int = 64
+@export var moneys: int = 0

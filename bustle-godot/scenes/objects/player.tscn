@@ -5,6 +5,8 @@
 [ext_resource type="AudioStream" uid="uid://7dtrtvghwy08" path="res://sounds/UziReload.mp3" id="4_54rde"]
 [ext_resource type="AudioStream" uid="uid://ewj77tvclkt" path="res://sounds/ProAxe.mp3" id="5_q8hb4"]
 [ext_resource type="Texture2D" uid="uid://q1gayqqswmvo" path="res://textures/basetexs/BarCivil.png" id="5_qlg0r"]
+[ext_resource type="AudioStream" uid="uid://bryx0wqboh5sk" path="res://sounds/Collision.mp3" id="6_ksjmp"]
+[ext_resource type="Script" uid="uid://t3ufalcwpww5" path="res://scenes/objects/stats.gd" id="7_2rlf8"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
 radius = 6.0
@@ -459,7 +461,7 @@ animation = &"Walk"
 frame_progress = 0.05324129
 
 [node name="ShootPos" type="Node2D" parent="." unique_id=602663810]
-position = Vector2(3.5, -18)
+position = Vector2(3.5, -16)
 
 [node name="ShootSound" type="AudioStreamPlayer" parent="." unique_id=1671742828]
 stream = ExtResource("3_h5uus")
@@ -469,3 +471,9 @@ stream = ExtResource("4_54rde")
 
 [node name="ProAxe" type="AudioStreamPlayer" parent="." unique_id=541548528]
 stream = ExtResource("5_q8hb4")
+
+[node name="Collision" type="AudioStreamPlayer" parent="." unique_id=1807588461]
+stream = ExtResource("6_ksjmp")
+
+[node name="Stats" type="Node" parent="." unique_id=1845216679]
+script = ExtResource("7_2rlf8")

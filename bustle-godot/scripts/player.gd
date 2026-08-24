@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export var move_speed = 120
 @export var strafe_speed = 100
-@export var current_weapon: String = ""
+@onready var stats = $Stats
 
 @onready var Legs_sprite = $Torso/Legs
 @onready var Torso_sprite = $Torso
@@ -33,6 +33,7 @@ func _ready():
 	add_to_group("player")
 	Torso_sprite.play("Larp")
 	Legs_sprite.play("Larp")
+	stats.current_weapon = ""
 
 func _process(_delta):
 	if dead:
@@ -67,8 +68,8 @@ func _physics_process(_delta):
 	if InputMap.has_action("interact") and Input.is_action_just_pressed("interact"):
 		interact()
 		
-	if InputMap.has_action("shoot") and Input.is_action_pressed("shoot") and current_weapon != "" and not is_reloading:
-		if current_weapon == "Axe":
+	if InputMap.has_action("shoot") and Input.is_action_pressed("shoot") and stats.current_weapon != "" and not is_reloading:
+		if stats.current_weapon == "Axe":
 			axe_attack()
 		else:
 			if ammo > 0:
@@ -101,7 +102,7 @@ func shoot_nigg():
 		Torso_sprite.play("Uzi")
 		
 func is_axe_attack():
-	return current_weapon == "Axe" and Input.is_action_just_pressed("shoot")
+	return stats.current_weapon == "Axe" and Input.is_action_just_pressed("shoot")
 
 func axe_attack():
 	if not can_axe_attack:
@@ -129,15 +130,22 @@ func axe_attack():
 func reload():
 	if is_reloading:
 		return
+	if stats.ammo_in_pocket <= 0:
+		return
+	
 	is_reloading = true
 	Torso_sprite.play("ReloadUzi")
-	
 	reload_sound.play()
 	
 	await Torso_sprite.animation_finished
-	ammo = max_ammo
+	
+	var needed = max_ammo - ammo
+	var taken = min(needed, stats.ammo_in_pocket)
+	ammo += taken
+	stats.ammo_in_pocket -= taken
+	
 	is_reloading = false
-	Torso_sprite.play("LarpUzi" if current_weapon != "" else "Larp")
+	Torso_sprite.play("LarpUzi" if stats.current_weapon != "" else "Larp")
 
 func update_animations(move_input):
 	var is_moving = move_input.length() > 0.1
@@ -150,8 +158,8 @@ func update_animations(move_input):
 	var legs_anim = "Larp"
 	
 	if is_moving:
-		if current_weapon != "":
-			if current_weapon == "Axe":
+		if stats.current_weapon != "":
+			if stats.current_weapon == "Axe":
 				torso_anim = "Axe"
 			else:
 				if is_left or is_right:
@@ -173,10 +181,10 @@ func update_animations(move_input):
 		else:
 			legs_anim = "Walk"
 	else:
-		if current_weapon == "Axe":
+		if stats.current_weapon == "Axe":
 			torso_anim = "LarpAxe"
 		else:
-			torso_anim = "LarpUzi" if current_weapon != "" else "Larp"
+			torso_anim = "LarpUzi" if stats.current_weapon != "" else "Larp"
 		legs_anim = "Larp"
 	
 	if Torso_sprite.animation != torso_anim and Torso_sprite.animation != "ShootUzi" and Torso_sprite.animation != "ReloadUzi" and Torso_sprite.animation != "ShootAxe":
@@ -190,7 +198,7 @@ func interact():
 	if nearby:
 		pickup_weapon(nearby)
 	else:
-		if current_weapon != "":
+		if stats.current_weapon != "":
 			drop_weapon()
 
 func get_nearest_weapon():
@@ -207,18 +215,28 @@ func get_nearest_weapon():
 	return nearest
 
 func pickup_weapon(pickup):
-	if current_weapon != "":
+	if stats.current_weapon != "":
 		drop_weapon()
 	
-	current_weapon = pickup.weapon_name
-	ammo = max_ammo
+	var pickup_datagun = pickup.get_node_or_null("DataGunNode")
+	if pickup_datagun:
+		# Оторви от старого родителя и добавь к игроку
+		pickup.remove_child(pickup_datagun)
+		add_child(pickup_datagun)
+		stats.current_weapon = pickup_datagun.gun_name
+		ammo = pickup_datagun.ammo_in_mag
+		max_ammo = pickup_datagun.in_mag_max
+	else:
+		stats.current_weapon = pickup.weapon_name
+		ammo = max_ammo
+	
 	is_reloading = false
 	can_axe_attack = true
 	
 	pickup.queue_free()
 
 func drop_weapon():
-	if current_weapon == "":
+	if stats.current_weapon == "":
 		return
 	
 	if is_reloading:
@@ -228,13 +246,23 @@ func drop_weapon():
 	
 	var drop_pos = global_position + Vector2(20, 0)
 	
-	# Формируем путь по имени оружия
-	var pickup_path = "res://scenes/objects/" + current_weapon + "Pick.tscn"
+	var pickup_path = "res://scenes/objects/" + stats.current_weapon + "Pick.tscn"
 	var pickup = load(pickup_path).instantiate()
 	pickup.global_position = drop_pos
 	
+	# Ищем DataGunNode у игрока
+	var player_datagun = get_node_or_null("DataGunNode")
+	if player_datagun:
+		# Оторви от игрока и добавь к пикапу
+		remove_child(player_datagun)
+		pickup.add_child(player_datagun)
+	
 	get_parent().add_child(pickup)
 	
-	current_weapon = ""
-	ammo = max_ammo
+	stats.current_weapon = ""
+	ammo = 0
+	max_ammo = 32
 	can_axe_attack = true
+	
+func play_collision_sound():
+	$Collision.play()
