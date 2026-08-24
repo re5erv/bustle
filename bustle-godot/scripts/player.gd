@@ -2,16 +2,22 @@ extends CharacterBody2D
 
 @export var move_speed = 120
 @export var strafe_speed = 100
+<<<<<<< HEAD
 @export var current_weapon_name: String = ""
 @export var ammo_in_pocket = 64
 
+=======
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 @onready var Legs_sprite = $Torso/Legs
 @onready var Torso_sprite = $Torso
 @onready var camera = $Camera2D
 @onready var shoot_sound = $ShootSound
 @onready var reload_sound = $ReloadSound
+<<<<<<< HEAD
 @onready var axe_sound = $ProAxe
 @onready var holster_sprite = $Torso/Holster
+=======
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 
 @onready var liner_scene = preload("res://scenes/objects/Liner.tscn")
 var bullet_path = preload("res://scenes/objects/Bullet.tscn")
@@ -25,19 +31,25 @@ var max_zoom = 5
 var zoom_step = 0.1
 
 var dead = false
+var current_weapon = null
+var current_weapon_scene = null
 var shoot_timer = 0.0
 var fire_rate = 0.08
 
+<<<<<<< HEAD
 var ammo_in_mag = 0
 var max_ammo_in_mag = 32
+=======
+var ammo = 32
+var max_ammo = 32
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 var is_reloading = false
-var can_axe_attack = true
 
 func _ready():
-	add_to_group("player")
 	Torso_sprite.play("Larp")
 	Legs_sprite.play("Larp")
 	holster_sprite.visible = false
+
 
 func _process(_delta):
 	if dead:
@@ -78,6 +90,7 @@ func _physics_process(_delta):
 	if InputMap.has_action("reload") and Input.is_action_just_pressed("reload") and current_weapon_name != "" and not is_reloading and not weapon_holstered and ammo_in_pocket > 0:
 		reload()
 		
+<<<<<<< HEAD
 	if InputMap.has_action("shoot") and Input.is_action_pressed("shoot") and current_weapon_name != "" and not is_reloading and not weapon_holstered and not is_holster_animating:
 		if current_weapon_name == "Axe":
 			axe_attack()
@@ -106,6 +119,16 @@ func toggle_holster():
 	
 	Torso_sprite.play("Larp")
 	is_holster_animating = false
+=======
+	if InputMap.has_action("shoot") and Input.is_action_pressed("shoot") and current_weapon and not is_reloading:
+		if ammo > 0:
+			shoot_timer += _delta
+			if shoot_timer >= fire_rate:
+				shoot_timer = 0.0
+				shoot_nigg()
+		else:
+			reload()
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 
 func shoot_nigg():
 	ammo_in_mag -= 1
@@ -127,6 +150,7 @@ func shoot_nigg():
 	await get_tree().create_timer(0.1).timeout
 	if not Input.is_action_pressed("shoot"):
 		Torso_sprite.play("Uzi")
+<<<<<<< HEAD
 
 func reload():
 	if is_reloading or weapon_holstered or ammo_in_pocket <= 0 or ammo_in_mag >= max_ammo_in_mag:
@@ -173,6 +197,28 @@ func axe_attack():
 	await get_tree().create_timer(2.0).timeout
 	can_axe_attack = true
 
+=======
+
+func reload():
+	if is_reloading:
+		return
+	is_reloading = true
+	Torso_sprite.play("ReloadUzi")
+	
+	reload_sound.play()
+	
+	await Torso_sprite.animation_finished
+	ammo = max_ammo
+	is_reloading = false
+	Torso_sprite.play("LarpUzi" if current_weapon else "Larp")
+	
+	await Torso_sprite.animation_finished
+	ammo = max_ammo
+	is_reloading = false
+	Torso_sprite.play("LarpUzi" if current_weapon else "Larp")
+	
+	
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 func update_animations(move_input):
 	if is_holster_animating:
 		return
@@ -187,7 +233,16 @@ func update_animations(move_input):
 	var legs_anim = "Larp"
 	
 	if is_moving:
+<<<<<<< HEAD
 		if weapon_holstered:
+=======
+		if current_weapon:
+			if is_left or is_right:
+				torso_anim = "LarpUzi"
+			else:
+				torso_anim = "Uzi"
+		else:
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 			if is_left or is_right:
 				torso_anim = "Larp"
 			else:
@@ -216,6 +271,7 @@ func update_animations(move_input):
 		else:
 			legs_anim = "Walk"
 	else:
+<<<<<<< HEAD
 		if weapon_holstered:
 			torso_anim = "Larp"
 		else:
@@ -227,6 +283,12 @@ func update_animations(move_input):
 	
 	var blocked_anims = ["ShootUzi", "ReloadUzi", "ShootAxe", "HolsterDown", "HolsterUp"]
 	if Torso_sprite.animation != torso_anim and Torso_sprite.animation not in blocked_anims and not is_holster_animating:
+=======
+		torso_anim = "LarpUzi" if current_weapon else "Larp"
+		legs_anim = "Larp"
+	
+	if Torso_sprite.animation != torso_anim and Torso_sprite.animation != "ShootUzi" and Torso_sprite.animation != "ReloadUzi":
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 		Torso_sprite.play(torso_anim)
 	if Legs_sprite.animation != legs_anim:
 		Legs_sprite.play(legs_anim)
@@ -237,13 +299,17 @@ func interact():
 	if nearby:
 		pickup_weapon(nearby)
 	else:
+<<<<<<< HEAD
 		if current_weapon_name != "":
+=======
+		if current_weapon:
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 			drop_weapon()
 
 func get_nearest_weapon():
 	var weapons = get_tree().get_nodes_in_group("weapon_pickup")
 	var nearest = null
-	var nearest_dist = 30.0
+	var nearest_dist = 80.0
 	
 	for w in weapons:
 		var dist = global_position.distance_to(w.global_position)
@@ -254,6 +320,7 @@ func get_nearest_weapon():
 	return nearest
 
 func pickup_weapon(pickup):
+<<<<<<< HEAD
 	if current_weapon_name != "":
 		drop_weapon()
 	
@@ -271,12 +338,26 @@ func pickup_weapon(pickup):
 	weapon_holstered = false
 	holster_sprite.visible = false
 	is_holster_animating = false
+=======
+	if current_weapon:
+		drop_weapon()
+	
+	current_weapon = pickup.weapon_name
+	current_weapon_scene = pickup.scene_file_path
+	ammo = max_ammo
+	is_reloading = false
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 	
 	pickup.queue_free()
 
 func drop_weapon():
+<<<<<<< HEAD
 	if current_weapon_name == "":
+=======
+	if not current_weapon:
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 		return
+	
 	
 	if is_reloading:
 		is_reloading = false
@@ -286,12 +367,17 @@ func drop_weapon():
 	holster_sprite.visible = false
 	is_holster_animating = false
 	
+	
 	Torso_sprite.play("Larp")
 	
 	var drop_pos = global_position + Vector2(20, 0)
 	
+<<<<<<< HEAD
 	var pickup_path = "res://scenes/objects/" + current_weapon_name + "Pick.tscn"
 	var pickup = load(pickup_path).instantiate()
+=======
+	var pickup = load(current_weapon_scene).instantiate()
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 	pickup.global_position = drop_pos
 	
 	if pickup.has_method("set_ammo"):
@@ -299,7 +385,13 @@ func drop_weapon():
 	
 	get_parent().add_child(pickup)
 	
+<<<<<<< HEAD
 	current_weapon_name = ""
 	ammo_in_mag = 0
 	is_reloading = false
 	can_axe_attack = true
+=======
+	current_weapon = null
+	current_weapon_scene = null
+	ammo = max_ammo
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
