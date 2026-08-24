@@ -28,7 +28,6 @@ var dead = false
 var shoot_timer = 0.0
 var fire_rate = 0.08
 
-#Uzi
 var ammo_in_mag = 0
 var max_ammo_in_mag = 32
 var is_reloading = false
@@ -51,20 +50,13 @@ func _physics_process(_delta):
 		return
 	var move_input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
-	if move_input == null:
-		move_input = Vector2.ZERO
-	
 	var forward = Vector2.UP.rotated(rotation)
 	var final_dir = forward * -move_input.y + forward.rotated(PI/2.0) * move_input.x
 	
-	if final_dir == null:
-		final_dir = Vector2.ZERO
-	
 	var is_strafing = abs(move_input.x) > 0.1 and abs(move_input.y) < 0.1
-	var _current_speed = strafe_speed if is_strafing else move_speed
+	var current_speed = strafe_speed if is_strafing else move_speed
 	
-	velocity = final_dir * 120
-	#velocity = final_dir * current_speed
+	velocity = final_dir * current_speed
 	move_and_slide()
 	
 	update_animations(move_input)
@@ -137,7 +129,7 @@ func shoot_nigg():
 		Torso_sprite.play("Uzi")
 
 func reload():
-	if is_reloading or weapon_holstered or ammo_in_pocket <= 0:
+	if is_reloading or weapon_holstered or ammo_in_pocket <= 0 or ammo_in_mag >= max_ammo_in_mag:
 		return
 	
 	is_reloading = true
@@ -182,6 +174,9 @@ func axe_attack():
 	can_axe_attack = true
 
 func update_animations(move_input):
+	if is_holster_animating:
+		return
+	
 	var is_moving = move_input.length() > 0.1
 	var is_left = move_input.x < -0.1
 	var is_right = move_input.x > 0.1
@@ -262,14 +257,11 @@ func pickup_weapon(pickup):
 	if current_weapon_name != "":
 		drop_weapon()
 	
-	if pickup.has_method("get_weapon_name"):
-		current_weapon_name = pickup.get_weapon_name()
-	else:
-		current_weapon_name = pickup.weapon_name  # fallback
+	current_weapon_name = pickup.weapon_name
 	
 	if pickup.has_method("get_ammo"):
-		ammo_in_mag = pickup.get_ammo()
-		is_reloading = pickup.get_is_reloading()
+		ammo_in_mag = pickup.ammo_in_mag
+		is_reloading = pickup.is_reloading
 	else:
 		ammo_in_mag = max_ammo_in_mag
 		is_reloading = false
