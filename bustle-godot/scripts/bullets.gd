@@ -17,3 +17,8 @@ func _physics_process(_delta):
 	
 	if global_position.distance_to(start_pos) > max_distance:
 		queue_free()
+	
+	
+	if get_slide_collision_count() > 0:
+		$Collision.play()
+		queue_free()

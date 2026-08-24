@@ -8,7 +8,9 @@ var hp = 5
 var max_hp = 5
 
 func _ready():
+	add_to_group("walls")
 	add_to_group("trees")
+	
 
 func take_damage(dmg):
 	hp -= dmg

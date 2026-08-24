@@ -2,7 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://b8erytpwldboj" path="res://textures/basetexs/KHCinder.png" id="1_ghqsi"]
 [ext_resource type="Script" uid="uid://dxstvnn7i0d13" path="res://scripts/uzipick.gd" id="2_lsxj3"]
+[ext_resource type="Script" uid="uid://njerthmwqx1j" path="res://scripts/weapon_data.gd" id="3_73n8k"]
 
 [node name="Sprite2D" type="Sprite2D" unique_id=440802718]
+scale = Vector2(0.7, 0.7)
 texture = ExtResource("1_ghqsi")
 script = ExtResource("2_lsxj3")
+
+[node name="WeaponData" type="Node" parent="." unique_id=545297072]
+script = ExtResource("3_73n8k")
