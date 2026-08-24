@@ -23,13 +23,12 @@ var dead = false
 var shoot_timer = 0.0
 var fire_rate = 0.08
 
-#Uzi
-var ammo = 32
-var max_ammo = 32
 var is_reloading = false
 var can_axe_attack = true
+var current_datagun = null  # ← ССЫЛКА НА DataGunNode
 
 func _ready():
+	DisplayServer.window_set_current_screen(0)
 	add_to_group("player")
 	Torso_sprite.play("Larp")
 	Legs_sprite.play("Larp")
@@ -72,7 +71,7 @@ func _physics_process(_delta):
 		if stats.current_weapon == "Axe":
 			axe_attack()
 		else:
-			if ammo > 0:
+			if current_datagun and current_datagun.ammo_in_mag > 0:
 				shoot_timer += _delta
 				if shoot_timer >= fire_rate:
 					shoot_timer = 0.0
@@ -81,7 +80,8 @@ func _physics_process(_delta):
 				reload()
 
 func shoot_nigg():
-	ammo -= 1
+	if current_datagun:
+		current_datagun.ammo_in_mag -= 1
 	
 	var liner = liner_scene.instantiate()
 	var spawn_offset = Vector2(randf_range(8, 16), randf_range(-10, -20)).rotated(rotation)
@@ -100,9 +100,6 @@ func shoot_nigg():
 	await get_tree().create_timer(0.1).timeout
 	if not Input.is_action_pressed("shoot"):
 		Torso_sprite.play("Uzi")
-		
-func is_axe_attack():
-	return stats.current_weapon == "Axe" and Input.is_action_just_pressed("shoot")
 
 func axe_attack():
 	if not can_axe_attack:
@@ -132,6 +129,10 @@ func reload():
 		return
 	if stats.ammo_in_pocket <= 0:
 		return
+	if not current_datagun:
+		return
+	if current_datagun.ammo_in_mag >= current_datagun.in_mag_max:
+		return
 	
 	is_reloading = true
 	Torso_sprite.play("ReloadUzi")
@@ -139,9 +140,9 @@ func reload():
 	
 	await Torso_sprite.animation_finished
 	
-	var needed = max_ammo - ammo
+	var needed = current_datagun.in_mag_max - current_datagun.ammo_in_mag
 	var taken = min(needed, stats.ammo_in_pocket)
-	ammo += taken
+	current_datagun.ammo_in_mag += taken
 	stats.ammo_in_pocket -= taken
 	
 	is_reloading = false
@@ -220,15 +221,24 @@ func pickup_weapon(pickup):
 	
 	var pickup_datagun = pickup.get_node_or_null("DataGunNode")
 	if pickup_datagun:
-		# Оторви от старого родителя и добавь к игроку
 		pickup.remove_child(pickup_datagun)
 		add_child(pickup_datagun)
+		current_datagun = pickup_datagun
 		stats.current_weapon = pickup_datagun.gun_name
-		ammo = pickup_datagun.ammo_in_mag
-		max_ammo = pickup_datagun.in_mag_max
+		
+		# ПОМЕЧАЕМ ЧТО ДАТАГАН ОТРЕДАКТИРОВАН
+		current_datagun.edited = true
 	else:
 		stats.current_weapon = pickup.weapon_name
-		ammo = max_ammo
+		var new_datagun = Node.new()
+		new_datagun.name = "DataGunNode"
+		new_datagun.set_script(load("res://scripts/DataGunNode.gd"))
+		new_datagun.gun_name = stats.current_weapon
+		new_datagun.ammo_in_mag = 32
+		new_datagun.in_mag_max = 32
+		new_datagun.edited = true
+		add_child(new_datagun)
+		current_datagun = new_datagun
 	
 	is_reloading = false
 	can_axe_attack = true
@@ -250,18 +260,23 @@ func drop_weapon():
 	var pickup = load(pickup_path).instantiate()
 	pickup.global_position = drop_pos
 	
-	# Ищем DataGunNode у игрока
-	var player_datagun = get_node_or_null("DataGunNode")
-	if player_datagun:
-		# Оторви от игрока и добавь к пикапу
-		remove_child(player_datagun)
-		pickup.add_child(player_datagun)
+	# Находим DataGunNode в свежесозданном пикапе
+	var pickup_datagun = pickup.get_node_or_null("DataGunNode")
+	
+	if pickup_datagun and current_datagun:
+		# КОПИРУЕМ ДАННЫЕ ИЗ НАШЕГО DataGunNode В ПИКАП
+		pickup_datagun.gun_name = current_datagun.gun_name
+		pickup_datagun.ammo_in_mag = current_datagun.ammo_in_mag
+		pickup_datagun.in_mag_max = current_datagun.in_mag_max
+		pickup_datagun.edited = true
+		
+		# УДАЛЯЕМ НАШ DataGunNode
+		current_datagun.queue_free()
+		current_datagun = null
 	
 	get_parent().add_child(pickup)
 	
 	stats.current_weapon = ""
-	ammo = 0
-	max_ammo = 32
 	can_axe_attack = true
 	
 func play_collision_sound():

@@ -2,9 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://b8erytpwldboj" path="res://textures/basetexs/KHCinder.png" id="1_ghqsi"]
 [ext_resource type="Script" uid="uid://dxstvnn7i0d13" path="res://scripts/uzipick.gd" id="2_lsxj3"]
-[ext_resource type="Script" uid="uid://btld7tbt5in08" path="res://scenes/objects/DataGun.gd" id="3_73n8k"]
+[ext_resource type="Script" uid="uid://btld7tbt5in08" path="res://scripts/DataGun.gd" id="3_73n8k"]
 
-[node name="Sprite2D" type="Sprite2D" unique_id=440802718]
+[node name="Uzi" type="Sprite2D" unique_id=440802718]
 texture = ExtResource("1_ghqsi")
 script = ExtResource("2_lsxj3")
 

@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://ewj77tvclkt" path="res://sounds/ProAxe.mp3" id="5_q8hb4"]
 [ext_resource type="Texture2D" uid="uid://q1gayqqswmvo" path="res://textures/basetexs/BarCivil.png" id="5_qlg0r"]
 [ext_resource type="AudioStream" uid="uid://bryx0wqboh5sk" path="res://sounds/Collision.mp3" id="6_ksjmp"]
-[ext_resource type="Script" uid="uid://t3ufalcwpww5" path="res://scenes/objects/stats.gd" id="7_2rlf8"]
+[ext_resource type="Script" uid="uid://t3ufalcwpww5" path="res://scripts/stats.gd" id="7_2rlf8"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
 radius = 6.0
