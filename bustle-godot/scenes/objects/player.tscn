@@ -22,6 +22,7 @@ region = Rect2(0, 600, 60, 60)
 [sub_resource type="AtlasTexture" id="AtlasTexture_12a7l"]
 atlas = ExtResource("5_qlg0r")
 region = Rect2(60, 600, 60, 60)
+<<<<<<< HEAD
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q8hb4"]
 atlas = ExtResource("5_qlg0r")
@@ -50,16 +51,21 @@ region = Rect2(270, 90, 30, 30)
 [sub_resource type="AtlasTexture" id="AtlasTexture_udu15"]
 atlas = ExtResource("5_qlg0r")
 region = Rect2(270, 120, 30, 30)
+=======
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
 atlas = ExtResource("5_qlg0r")
 region = Rect2(0, 120, 30, 30)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 [sub_resource type="AtlasTexture" id="AtlasTexture_fnuka"]
 atlas = ExtResource("5_qlg0r")
 region = Rect2(0, 540, 60, 60)
 =======
+=======
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 [sub_resource type="AtlasTexture" id="AtlasTexture_q8hb4"]
 atlas = ExtResource("5_qlg0r")
 region = Rect2(0, 180, 60, 60)
@@ -176,6 +182,7 @@ animations = [{
 "loop": 1,
 "name": &"Axe",
 "speed": 5.0
+<<<<<<< HEAD
 }, {
 "frames": [{
 "duration": 1.0,
@@ -230,6 +237,8 @@ animations = [{
 "loop": 0,
 "name": &"HolsterUp",
 "speed": 10.0
+=======
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 }, {
 "frames": [{
 "duration": 1.0,
@@ -505,7 +514,12 @@ editor_draw_drag_margin = true
 z_index = 2
 sprite_frames = SubResource("SpriteFrames_bhunq")
 <<<<<<< HEAD
+<<<<<<< HEAD
 animation = &"EmptyUzi"
+=======
+animation = &"Axe"
+frame_progress = 0.56610554
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 =======
 animation = &"Axe"
 frame_progress = 0.56610554
@@ -515,6 +529,7 @@ frame_progress = 0.56610554
 z_index = -1
 sprite_frames = SubResource("SpriteFrames_riqys")
 <<<<<<< HEAD
+<<<<<<< HEAD
 animation = &"Walk"
 frame_progress = 0.8010183
 
@@ -522,6 +537,9 @@ frame_progress = 0.8010183
 z_index = -1
 position = Vector2(6.5, -0.5)
 texture = ExtResource("3_ksjmp")
+=======
+animation = &"Larp"
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 =======
 animation = &"Larp"
 >>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
@@ -535,11 +553,14 @@ stream = ExtResource("3_h5uus")
 [node name="ReloadSound" type="AudioStreamPlayer" parent="." unique_id=951387462]
 stream = ExtResource("4_54rde")
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 [node name="ProAxe" type="AudioStreamPlayer" parent="." unique_id=541548528]
 stream = ExtResource("5_q8hb4")
 
 [node name="Empty" type="AudioStreamPlayer" parent="." unique_id=281830095]
 stream = ExtResource("7_2rlf8")
+=======
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 =======
 >>>>>>> parent of 2d077a2 (Day1 GameJam full closed)

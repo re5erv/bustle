@@ -6,6 +6,9 @@ extends Sprite2D
 @export var weapon_name: String = "Uzi"
 @export var weapon_texture_in_hand: Texture2D
 @export var weapon_scale_in_hand: Vector2 = Vector2(1, 1)
+<<<<<<< HEAD
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
+=======
 >>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 
 func _ready():

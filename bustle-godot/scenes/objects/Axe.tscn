@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 [gd_scene format=3 uid="uid://csoqpuwvcgh86"]
+=======
+[gd_scene format=3 uid="uid://cfgrxohyn7rfh"]
+>>>>>>> parent of 2d077a2 (Day1 GameJam full closed)
 
 [ext_resource type="Texture2D" uid="uid://dd3bjctpt4ur5" path="res://textures/basetexs/axe.png" id="1_yoh3g"]
 [ext_resource type="Script" uid="uid://dxstvnn7i0d13" path="res://scripts/uzipick.gd" id="2_5insy"]
