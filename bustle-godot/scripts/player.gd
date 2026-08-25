@@ -354,6 +354,10 @@ func get_nearest_item():
 	return nearest
 
 func pickup_item(item):
+	# Если есть оружие в руках — НЕЛЬЗЯ взять предмет
+	if stats.current_weapon != "":
+		return
+	
 	if is_carrying_item:
 		drop_item()
 	
@@ -377,9 +381,9 @@ func drop_item():
 	item_speed_multiplier = 1.0
 
 func pickup_weapon(pickup):
-	# Если несём предмет — сначала выбрасываем
+	
 	if is_carrying_item:
-		drop_item()
+		return
 	
 	# Если руки заняты оружием — выкидываем
 	if stats.current_weapon != "":
