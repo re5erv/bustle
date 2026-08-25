@@ -25,7 +25,8 @@ var fire_rate = 0.08
 
 var is_reloading = false
 var can_axe_attack = true
-var current_datagun = null  # ← ССЫЛКА НА DataGunNode
+var current_datagun = null  
+var is_empty_sound_playing = false
 
 func _ready():
 	DisplayServer.window_set_current_screen(0)
@@ -43,6 +44,7 @@ func _process(_delta):
 func _physics_process(_delta):
 	if dead:
 		return
+	
 	var move_input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
 	var forward = Vector2.UP.rotated(rotation)
@@ -77,11 +79,22 @@ func _physics_process(_delta):
 					shoot_timer = 0.0
 					shoot_nigg()
 			else:
-				reload()
+				# Пустой магазин
+				if not is_empty_sound_playing:
+					is_empty_sound_playing = true
+					Torso_sprite.play("EmptyUzi")
+					$Empty.play()
+					await get_tree().create_timer(0.3).timeout
+					is_empty_sound_playing = false
 
 func shoot_nigg():
 	if current_datagun:
 		current_datagun.ammo_in_mag -= 1
+	else:
+		# Если нет патронов
+		Torso_sprite.play("EmptyUzi")
+		$Empty.play()
+		return
 	
 	var liner = liner_scene.instantiate()
 	var spawn_offset = Vector2(randf_range(8, 16), randf_range(-10, -20)).rotated(rotation)
@@ -121,7 +134,7 @@ func axe_attack():
 	
 	await get_tree().create_timer(0.5).timeout
 	Torso_sprite.play("LarpAxe")
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(0.5).timeout
 	can_axe_attack = true
 
 func reload():
@@ -225,20 +238,11 @@ func pickup_weapon(pickup):
 		add_child(pickup_datagun)
 		current_datagun = pickup_datagun
 		stats.current_weapon = pickup_datagun.gun_name
-		
-		# ПОМЕЧАЕМ ЧТО ДАТАГАН ОТРЕДАКТИРОВАН
 		current_datagun.edited = true
 	else:
+		# Для топора и оружия без патронов
 		stats.current_weapon = pickup.weapon_name
-		var new_datagun = Node.new()
-		new_datagun.name = "DataGunNode"
-		new_datagun.set_script(load("res://scripts/DataGunNode.gd"))
-		new_datagun.gun_name = stats.current_weapon
-		new_datagun.ammo_in_mag = 32
-		new_datagun.in_mag_max = 32
-		new_datagun.edited = true
-		add_child(new_datagun)
-		current_datagun = new_datagun
+		current_datagun = null
 	
 	is_reloading = false
 	can_axe_attack = true
