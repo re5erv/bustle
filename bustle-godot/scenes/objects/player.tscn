@@ -571,12 +571,12 @@ collision_mask = 3
 script = ExtResource("1_g0usk")
 
 [node name="AxeHolster" type="Sprite2D" parent="." unique_id=1233121640]
-visible = false
 z_index = 2
-position = Vector2(0, 7)
+position = Vector2(0.5, 7)
 texture = ExtResource("11_2lybl")
 
 [node name="UziHolster" type="Sprite2D" parent="." unique_id=857038638]
+visible = false
 z_index = 2
 position = Vector2(6.5, -0.5)
 texture = ExtResource("10_68atb")

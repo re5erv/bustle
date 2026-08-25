@@ -128,6 +128,10 @@ func toggle_holster():
 	if stats.current_weapon == "" and holster.holsted_weapon != "":
 		var weapon_name = holster.holsted_weapon
 		
+		# СРАЗУ присваиваем оружие в руки, чтобы анимации знали
+		stats.current_weapon = weapon_name
+		holster.set_holsted("")
+		
 		if weapon_name == "Uzi":
 			Torso_sprite.play("UnHolstUzi")
 			await Torso_sprite.animation_finished
@@ -141,20 +145,21 @@ func toggle_holster():
 			add_child(holster_datagun)
 			current_datagun = holster_datagun
 		
-		stats.current_weapon = weapon_name
-		holster.set_holsted("")
-		Torso_sprite.play("Larp")
+		# ПОСЛЕ АНИМАЦИИ — ПРИНУДИТЕЛЬНО ОБНОВЛЯЕМ АНИМАЦИЮ
+		update_animations(Vector2.ZERO)
 		is_holster_animating = false
 		return
 	
-	# Случай 3: И руки заняты, и холстер занят → выкидываем то что в руках, достаём из холстера
+	# Случай 3: И руки заняты, и холстер занят
 	if stats.current_weapon != "" and holster.holsted_weapon != "":
 		var weapon_in_holster = holster.holsted_weapon
 		
-		# Выкидываем то что в руках (БЕЗ АНИМАЦИИ)
 		drop_weapon()
 		
-		# Достаём из холстера с анимацией
+		# СРАЗУ присваиваем оружие в руки
+		stats.current_weapon = weapon_in_holster
+		holster.set_holsted("")
+		
 		if weapon_in_holster == "Uzi":
 			Torso_sprite.play("UnHolstUzi")
 			await Torso_sprite.animation_finished
@@ -168,14 +173,13 @@ func toggle_holster():
 			add_child(holster_datagun)
 			current_datagun = holster_datagun
 		
-		stats.current_weapon = weapon_in_holster
-		holster.set_holsted("")
-		Torso_sprite.play("Larp")
+		# ПОСЛЕ АНИМАЦИИ — ПРИНУДИТЕЛЬНО ОБНОВЛЯЕМ АНИМАЦИЮ
+		update_animations(Vector2.ZERO)
 		is_holster_animating = false
 		return
 	
 	is_holster_animating = false
-
+	
 func shoot_nigg():
 	if current_datagun:
 		current_datagun.ammo_in_mag -= 1
