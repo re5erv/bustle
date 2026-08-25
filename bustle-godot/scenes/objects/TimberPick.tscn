@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://jgqkw41cn21u"]
+
+[ext_resource type="Texture2D" uid="uid://c3r8j6ivdx2mn" path="res://textures/basetexs/TreeTest.png" id="1_qhjhy"]
+[ext_resource type="Script" uid="uid://cnf5r8sl03nqr" path="res://scripts/timberpick.gd" id="2_s3tit"]
+
+[node name="Sprite2D" type="Sprite2D" unique_id=440802718]
+texture = ExtResource("1_qhjhy")
+region_enabled = true
+region_rect = Rect2(12, 48, 51, 16)
+script = ExtResource("2_s3tit")

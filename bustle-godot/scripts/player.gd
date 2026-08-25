@@ -32,6 +32,11 @@ var current_datagun = null
 var is_empty_sound_playing = false
 var is_holster_animating = false
 
+# Для предметов (бревно и т.д.)
+var carried_item: String = ""
+var is_carrying_item: bool = false
+var item_speed_multiplier: float = 1.0
+
 func _ready():
 	DisplayServer.window_set_current_screen(0)
 	add_to_group("player")
@@ -55,9 +60,15 @@ func _physics_process(_delta):
 	var final_dir = forward * -move_input.y + forward.rotated(PI/2.0) * move_input.x
 	
 	var is_strafing = abs(move_input.x) > 0.1 and abs(move_input.y) < 0.1
-	var current_speed = strafe_speed if is_strafing else move_speed
 	
-	velocity = final_dir * current_speed
+	# Скорость с учётом предмета
+	var current_speed = move_speed
+	if is_carrying_item:
+		current_speed = move_speed * item_speed_multiplier
+	
+	var current_speed_final = strafe_speed if is_strafing else current_speed
+	
+	velocity = final_dir * current_speed_final
 	move_and_slide()
 	
 	update_animations(move_input)
@@ -79,7 +90,7 @@ func _physics_process(_delta):
 	if InputMap.has_action("reload") and Input.is_action_just_pressed("reload") and stats.current_weapon != "" and not is_reloading and current_datagun and current_datagun.ammo_in_mag < current_datagun.in_mag_max and stats.ammo_in_pocket > 0:
 		reload()
 		
-	if InputMap.has_action("shoot") and Input.is_action_pressed("shoot") and stats.current_weapon != "" and not is_reloading:
+	if InputMap.has_action("shoot") and Input.is_action_pressed("shoot") and stats.current_weapon != "" and not is_reloading and not is_carrying_item:
 		if stats.current_weapon == "Axe":
 			axe_attack()
 		else:
@@ -99,6 +110,8 @@ func _physics_process(_delta):
 func toggle_holster():
 	if is_holster_animating:
 		return
+	if is_carrying_item:
+		return  # предмет нельзя положить в холстер
 	
 	is_holster_animating = true
 	
@@ -128,7 +141,6 @@ func toggle_holster():
 	if stats.current_weapon == "" and holster.holsted_weapon != "":
 		var weapon_name = holster.holsted_weapon
 		
-		# СРАЗУ присваиваем оружие в руки, чтобы анимации знали
 		stats.current_weapon = weapon_name
 		holster.set_holsted("")
 		
@@ -145,8 +157,6 @@ func toggle_holster():
 			add_child(holster_datagun)
 			current_datagun = holster_datagun
 		
-		# ПОСЛЕ АНИМАЦИИ — ПРИНУДИТЕЛЬНО ОБНОВЛЯЕМ АНИМАЦИЮ
-		update_animations(Vector2.ZERO)
 		is_holster_animating = false
 		return
 	
@@ -156,7 +166,6 @@ func toggle_holster():
 		
 		drop_weapon()
 		
-		# СРАЗУ присваиваем оружие в руки
 		stats.current_weapon = weapon_in_holster
 		holster.set_holsted("")
 		
@@ -173,13 +182,11 @@ func toggle_holster():
 			add_child(holster_datagun)
 			current_datagun = holster_datagun
 		
-		# ПОСЛЕ АНИМАЦИИ — ПРИНУДИТЕЛЬНО ОБНОВЛЯЕМ АНИМАЦИЮ
-		update_animations(Vector2.ZERO)
 		is_holster_animating = false
 		return
 	
 	is_holster_animating = false
-	
+
 func shoot_nigg():
 	if current_datagun:
 		current_datagun.ammo_in_mag -= 1
@@ -207,7 +214,7 @@ func shoot_nigg():
 		Torso_sprite.play("Uzi")
 
 func axe_attack():
-	if not can_axe_attack:
+	if not can_axe_attack or is_carrying_item:
 		return
 	
 	can_axe_attack = false
@@ -230,7 +237,7 @@ func axe_attack():
 	can_axe_attack = true
 
 func reload():
-	if is_reloading:
+	if is_reloading or is_carrying_item:
 		return
 	if stats.ammo_in_pocket <= 0:
 		return
@@ -264,7 +271,10 @@ func update_animations(move_input):
 	var legs_anim = "Larp"
 	
 	if is_moving:
-		if stats.current_weapon != "":
+		# Приоритет: предмет > оружие > пустые руки
+		if is_carrying_item:
+			torso_anim = "TimberUn"
+		elif stats.current_weapon != "":
 			if stats.current_weapon == "Axe":
 				torso_anim = "Axe"
 			else:
@@ -287,7 +297,9 @@ func update_animations(move_input):
 		else:
 			legs_anim = "Walk"
 	else:
-		if stats.current_weapon == "Axe":
+		if is_carrying_item:
+			torso_anim = "TimberUn"
+		elif stats.current_weapon == "Axe":
 			torso_anim = "LarpAxe"
 		else:
 			torso_anim = "LarpUzi" if stats.current_weapon != "" else "Larp"
@@ -299,13 +311,21 @@ func update_animations(move_input):
 		Legs_sprite.play(legs_anim)
 
 func interact():
-	var nearby = get_nearest_weapon()
+	# Сначала проверяем предметы
+	var nearby_item = get_nearest_item()
+	if nearby_item:
+		pickup_item(nearby_item)
+		return
 	
-	if nearby:
-		pickup_weapon(nearby)
+	# Потом оружие
+	var nearby_weapon = get_nearest_weapon()
+	if nearby_weapon:
+		pickup_weapon(nearby_weapon)
 	else:
 		if stats.current_weapon != "":
 			drop_weapon()
+		elif is_carrying_item:
+			drop_item()
 
 func get_nearest_weapon():
 	var weapons = get_tree().get_nodes_in_group("weapon_pickup")
@@ -320,8 +340,48 @@ func get_nearest_weapon():
 	
 	return nearest
 
+func get_nearest_item():
+	var items = get_tree().get_nodes_in_group("item_pickup")
+	var nearest = null
+	var nearest_dist = 30.0
+	
+	for item in items:
+		var dist = global_position.distance_to(item.global_position)
+		if dist < nearest_dist:
+			nearest_dist = dist
+			nearest = item
+	
+	return nearest
+
+func pickup_item(item):
+	if is_carrying_item:
+		drop_item()
+	
+	carried_item = item.item_name
+	is_carrying_item = true
+	item_speed_multiplier = item.speed_multiplier
+	
+	item.queue_free()
+
+func drop_item():
+	if not is_carrying_item:
+		return
+	
+	var drop_pos = global_position + Vector2(20, 0)
+	var pickup = load("res://scenes/objects/TimberPick.tscn").instantiate()
+	pickup.global_position = drop_pos
+	get_parent().add_child(pickup)
+	
+	carried_item = ""
+	is_carrying_item = false
+	item_speed_multiplier = 1.0
+
 func pickup_weapon(pickup):
-	# Если руки заняты — выкидываем то что в руках (БЕЗ АНИМАЦИИ)
+	# Если несём предмет — сначала выбрасываем
+	if is_carrying_item:
+		drop_item()
+	
+	# Если руки заняты оружием — выкидываем
 	if stats.current_weapon != "":
 		drop_weapon()
 	

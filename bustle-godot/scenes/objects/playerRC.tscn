@@ -156,6 +156,10 @@ region = Rect2(180, 180, 60, 60)
 atlas = ExtResource("5_qlg0r")
 region = Rect2(120, 240, 60, 60)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmx3q"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(240, 480, 60, 60)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_54rde"]
 atlas = ExtResource("5_qlg0r")
 region = Rect2(0, 240, 60, 60)
@@ -352,6 +356,14 @@ animations = [{
 "loop": 1,
 "name": &"ShootUzi",
 "speed": 23.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmx3q")
+}],
+"loop": 1,
+"name": &"TimberUn",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -593,15 +605,14 @@ editor_draw_drag_margin = true
 [node name="Torso" type="AnimatedSprite2D" parent="." unique_id=905244071]
 z_index = 2
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"HolstUzi"
-frame = 5
-frame_progress = 1.0
+animation = &"ReloadUzi"
+frame = 2
 
 [node name="Legs" type="AnimatedSprite2D" parent="Torso" unique_id=927699904]
 z_index = -1
 sprite_frames = SubResource("SpriteFrames_riqys")
 animation = &"Walk"
-frame_progress = 0.05324129
+frame_progress = 0.91902107
 
 [node name="ShootPos" type="Node2D" parent="." unique_id=602663810]
 position = Vector2(3.5, -16)
