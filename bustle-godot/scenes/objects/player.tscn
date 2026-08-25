@@ -7,7 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://q1gayqqswmvo" path="res://textures/basetexs/BarCivil.png" id="5_qlg0r"]
 [ext_resource type="AudioStream" uid="uid://bryx0wqboh5sk" path="res://sounds/Collision.mp3" id="6_ksjmp"]
 [ext_resource type="Script" uid="uid://t3ufalcwpww5" path="res://scripts/stats.gd" id="7_2rlf8"]
-[ext_resource type="AudioStream" uid="uid://bvmvybu0fxsse" path="res://sounds/Empty.mp3" id="8_0ay4w"]
+[ext_resource type="AudioStream" uid="uid://r4uj5heiku57" path="res://sounds/Empty1.mp3" id="8_0ay4w"]
+[ext_resource type="Script" uid="uid://dbtjtsepxdbcb" path="res://scripts/holster.gd" id="9_dunks"]
+[ext_resource type="Texture2D" uid="uid://dgidwll40t3us" path="res://textures/basetexs/Holster.png" id="10_68atb"]
+[ext_resource type="Texture2D" uid="uid://bw1jg0ogs2hab" path="res://textures/basetexs/AxeHolster.png" id="11_2lybl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
 radius = 6.0
@@ -24,6 +27,46 @@ region = Rect2(180, 540, 60, 60)
 [sub_resource type="AtlasTexture" id="AtlasTexture_q8hb4"]
 atlas = ExtResource("5_qlg0r")
 region = Rect2(0, 180, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1mbqu"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(60, 540, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_084w1"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(0, 600, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0uaf"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(120, 600, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e30sf"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(180, 600, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vpwpc"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(0, 300, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yoew3"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(0, 240, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4cfq8"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(120, 300, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tm615"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(270, 60, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_poxlt"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(270, 90, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udu15"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(270, 120, 30, 30)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
 atlas = ExtResource("5_qlg0r")
@@ -170,6 +213,46 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_1mbqu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_084w1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0uaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e30sf")
+}],
+"loop": 0,
+"name": &"HolstAxe",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vpwpc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yoew3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cfq8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tm615")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_poxlt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udu15")
+}],
+"loop": 0,
+"name": &"HolstUzi",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_tuyoq")
 }],
 "loop": 1,
@@ -269,6 +352,46 @@ animations = [{
 "loop": 1,
 "name": &"ShootUzi",
 "speed": 23.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e30sf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0uaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_084w1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1mbqu")
+}],
+"loop": 0,
+"name": &"UnHolstAxe",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udu15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_poxlt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tm615")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cfq8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yoew3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vpwpc")
+}],
+"loop": 0,
+"name": &"UnHolstUzi",
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -447,6 +570,17 @@ collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_g0usk")
 
+[node name="AxeHolster" type="Sprite2D" parent="." unique_id=1233121640]
+visible = false
+z_index = 2
+position = Vector2(0, 7)
+texture = ExtResource("11_2lybl")
+
+[node name="UziHolster" type="Sprite2D" parent="." unique_id=857038638]
+z_index = 2
+position = Vector2(6.5, -0.5)
+texture = ExtResource("10_68atb")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1611413304]
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_hyrlu")
@@ -459,7 +593,9 @@ editor_draw_drag_margin = true
 [node name="Torso" type="AnimatedSprite2D" parent="." unique_id=905244071]
 z_index = 2
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"EmptyUzi"
+animation = &"HolstUzi"
+frame = 5
+frame_progress = 1.0
 
 [node name="Legs" type="AnimatedSprite2D" parent="Torso" unique_id=927699904]
 z_index = -1
@@ -489,3 +625,6 @@ script = ExtResource("7_2rlf8")
 [node name="Empty" type="AudioStreamPlayer" parent="." unique_id=1062824003]
 stream = ExtResource("8_0ay4w")
 volume_db = -5.474
+
+[node name="Holster" type="Node" parent="." unique_id=1091609429]
+script = ExtResource("9_dunks")

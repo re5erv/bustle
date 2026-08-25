@@ -10,6 +10,9 @@ extends CharacterBody2D
 @onready var shoot_sound = $ShootSound
 @onready var reload_sound = $ReloadSound
 @onready var axe_sound = $ProAxe
+@onready var empty_sound = $Empty
+
+@onready var holster = $Holster
 
 @onready var liner_scene = preload("res://scenes/objects/Liner.tscn")
 var bullet_path = preload("res://scenes/objects/Bullet.tscn")
@@ -27,6 +30,7 @@ var is_reloading = false
 var can_axe_attack = true
 var current_datagun = null  
 var is_empty_sound_playing = false
+var is_holster_animating = false
 
 func _ready():
 	DisplayServer.window_set_current_screen(0)
@@ -58,6 +62,9 @@ func _physics_process(_delta):
 	
 	update_animations(move_input)
 	
+	if InputMap.has_action("holster") and Input.is_action_just_pressed("holster"):
+		toggle_holster()
+	
 	if Input.is_action_pressed("cam_plus"):
 		zoom_level = clamp(zoom_level + zoom_step, min_zoom, max_zoom)
 		camera.zoom = Vector2(zoom_level, zoom_level)
@@ -68,6 +75,9 @@ func _physics_process(_delta):
 	
 	if InputMap.has_action("interact") and Input.is_action_just_pressed("interact"):
 		interact()
+	
+	if InputMap.has_action("reload") and Input.is_action_just_pressed("reload") and stats.current_weapon != "" and not is_reloading and current_datagun and current_datagun.ammo_in_mag < current_datagun.in_mag_max and stats.ammo_in_pocket > 0:
+		reload()
 		
 	if InputMap.has_action("shoot") and Input.is_action_pressed("shoot") and stats.current_weapon != "" and not is_reloading:
 		if stats.current_weapon == "Axe":
@@ -79,21 +89,99 @@ func _physics_process(_delta):
 					shoot_timer = 0.0
 					shoot_nigg()
 			else:
-				# Пустой магазин
 				if not is_empty_sound_playing:
 					is_empty_sound_playing = true
 					Torso_sprite.play("EmptyUzi")
-					$Empty.play()
+					empty_sound.play()
 					await get_tree().create_timer(0.3).timeout
 					is_empty_sound_playing = false
+
+func toggle_holster():
+	if is_holster_animating:
+		return
+	
+	is_holster_animating = true
+	
+	# Случай 1: Убираем в холстер (руки заняты, холстер пуст)
+	if stats.current_weapon != "" and holster.holsted_weapon == "":
+		var weapon_name = stats.current_weapon
+		
+		if weapon_name == "Uzi":
+			Torso_sprite.play("HolstUzi")
+			await Torso_sprite.animation_finished
+		elif weapon_name == "Axe":
+			Torso_sprite.play("HolstAxe")
+			await Torso_sprite.animation_finished
+		
+		if current_datagun:
+			remove_child(current_datagun)
+			holster.add_child(current_datagun)
+		
+		holster.set_holsted(weapon_name)
+		stats.current_weapon = ""
+		current_datagun = null
+		Torso_sprite.play("Larp")
+		is_holster_animating = false
+		return
+	
+	# Случай 2: Достаём из холстера (руки пусты, холстер занят)
+	if stats.current_weapon == "" and holster.holsted_weapon != "":
+		var weapon_name = holster.holsted_weapon
+		
+		if weapon_name == "Uzi":
+			Torso_sprite.play("UnHolstUzi")
+			await Torso_sprite.animation_finished
+		elif weapon_name == "Axe":
+			Torso_sprite.play("UnHolstAxe")
+			await Torso_sprite.animation_finished
+		
+		var holster_datagun = holster.get_node_or_null("DataGunNode")
+		if holster_datagun:
+			holster.remove_child(holster_datagun)
+			add_child(holster_datagun)
+			current_datagun = holster_datagun
+		
+		stats.current_weapon = weapon_name
+		holster.set_holsted("")
+		Torso_sprite.play("Larp")
+		is_holster_animating = false
+		return
+	
+	# Случай 3: И руки заняты, и холстер занят → выкидываем то что в руках, достаём из холстера
+	if stats.current_weapon != "" and holster.holsted_weapon != "":
+		var weapon_in_holster = holster.holsted_weapon
+		
+		# Выкидываем то что в руках (БЕЗ АНИМАЦИИ)
+		drop_weapon()
+		
+		# Достаём из холстера с анимацией
+		if weapon_in_holster == "Uzi":
+			Torso_sprite.play("UnHolstUzi")
+			await Torso_sprite.animation_finished
+		elif weapon_in_holster == "Axe":
+			Torso_sprite.play("UnHolstAxe")
+			await Torso_sprite.animation_finished
+		
+		var holster_datagun = holster.get_node_or_null("DataGunNode")
+		if holster_datagun:
+			holster.remove_child(holster_datagun)
+			add_child(holster_datagun)
+			current_datagun = holster_datagun
+		
+		stats.current_weapon = weapon_in_holster
+		holster.set_holsted("")
+		Torso_sprite.play("Larp")
+		is_holster_animating = false
+		return
+	
+	is_holster_animating = false
 
 func shoot_nigg():
 	if current_datagun:
 		current_datagun.ammo_in_mag -= 1
 	else:
-		# Если нет патронов
 		Torso_sprite.play("EmptyUzi")
-		$Empty.play()
+		empty_sound.play()
 		return
 	
 	var liner = liner_scene.instantiate()
@@ -201,7 +289,7 @@ func update_animations(move_input):
 			torso_anim = "LarpUzi" if stats.current_weapon != "" else "Larp"
 		legs_anim = "Larp"
 	
-	if Torso_sprite.animation != torso_anim and Torso_sprite.animation != "ShootUzi" and Torso_sprite.animation != "ReloadUzi" and Torso_sprite.animation != "ShootAxe":
+	if Torso_sprite.animation != torso_anim and Torso_sprite.animation != "ShootUzi" and Torso_sprite.animation != "ReloadUzi" and Torso_sprite.animation != "ShootAxe" and Torso_sprite.animation != "EmptyUzi" and Torso_sprite.animation != "HolstUzi" and Torso_sprite.animation != "UnHolstUzi" and Torso_sprite.animation != "HolstAxe" and Torso_sprite.animation != "UnHolstAxe":
 		Torso_sprite.play(torso_anim)
 	if Legs_sprite.animation != legs_anim:
 		Legs_sprite.play(legs_anim)
@@ -229,6 +317,7 @@ func get_nearest_weapon():
 	return nearest
 
 func pickup_weapon(pickup):
+	# Если руки заняты — выкидываем то что в руках (БЕЗ АНИМАЦИИ)
 	if stats.current_weapon != "":
 		drop_weapon()
 	
@@ -240,7 +329,6 @@ func pickup_weapon(pickup):
 		stats.current_weapon = pickup_datagun.gun_name
 		current_datagun.edited = true
 	else:
-		# Для топора и оружия без патронов
 		stats.current_weapon = pickup.weapon_name
 		current_datagun = null
 	
@@ -264,17 +352,14 @@ func drop_weapon():
 	var pickup = load(pickup_path).instantiate()
 	pickup.global_position = drop_pos
 	
-	# Находим DataGunNode в свежесозданном пикапе
 	var pickup_datagun = pickup.get_node_or_null("DataGunNode")
 	
 	if pickup_datagun and current_datagun:
-		# КОПИРУЕМ ДАННЫЕ ИЗ НАШЕГО DataGunNode В ПИКАП
 		pickup_datagun.gun_name = current_datagun.gun_name
 		pickup_datagun.ammo_in_mag = current_datagun.ammo_in_mag
 		pickup_datagun.in_mag_max = current_datagun.in_mag_max
 		pickup_datagun.edited = true
 		
-		# УДАЛЯЕМ НАШ DataGunNode
 		current_datagun.queue_free()
 		current_datagun = null
 	
