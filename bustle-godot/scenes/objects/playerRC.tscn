@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://dbtjtsepxdbcb" path="res://scripts/holster.gd" id="9_dunks"]
 [ext_resource type="Texture2D" uid="uid://dgidwll40t3us" path="res://textures/basetexs/Holster.png" id="10_68atb"]
 [ext_resource type="Texture2D" uid="uid://bw1jg0ogs2hab" path="res://textures/basetexs/AxeHolster.png" id="11_2lybl"]
+[ext_resource type="AudioStream" uid="uid://cphap6g0jqn76" path="res://sounds/Cash.mp3" id="12_8ejm2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
 radius = 6.0
@@ -639,3 +640,6 @@ volume_db = -5.474
 
 [node name="Holster" type="Node" parent="." unique_id=1091609429]
 script = ExtResource("9_dunks")
+
+[node name="Cash" type="AudioStreamPlayer" parent="." unique_id=1020809995]
+stream = ExtResource("12_8ejm2")

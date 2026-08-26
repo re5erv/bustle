@@ -11,6 +11,7 @@ extends CharacterBody2D
 @onready var reload_sound = $ReloadSound
 @onready var axe_sound = $ProAxe
 @onready var empty_sound = $Empty
+@onready var cash_sound = $Cash
 
 @onready var holster = $Holster
 
@@ -438,3 +439,6 @@ func drop_weapon():
 	
 func play_collision_sound():
 	$Collision.play()
+	
+func play_cash_sound():
+	cash_sound.play()
