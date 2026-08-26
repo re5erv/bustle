@@ -183,7 +183,7 @@ editor_draw_drag_margin = true
 [node name="Torso" type="AnimatedSprite2D" parent="." unique_id=905244071]
 z_index = 2
 sprite_frames = ExtResource("4_xckjq")
-animation = &"Axe"
+animation = &"EmptyUzi"
 
 [node name="Legs" type="AnimatedSprite2D" parent="Torso" unique_id=927699904]
 z_index = -1

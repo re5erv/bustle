@@ -1,7 +1,6 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://dtsjlq1crk5up"]
 
 [ext_resource type="Texture2D" uid="uid://ca0wfixfkdn58" path="res://textures/basetexs/BasCivil.png" id="1_ojmax"]
-[ext_resource type="Texture2D" uid="uid://ds6mwf0ir3ej" path="res://textures/basetexs/BasWar.png" id="2_ns81n"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gv3ub"]
 atlas = ExtResource("1_ojmax")
@@ -159,20 +158,20 @@ region = Rect2(60, 180, 60, 60)
 atlas = ExtResource("1_ojmax")
 region = Rect2(60, 240, 60, 60)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_x0hk6"]
-atlas = ExtResource("2_ns81n")
+[sub_resource type="AtlasTexture" id="AtlasTexture_83mo0"]
+atlas = ExtResource("1_ojmax")
 region = Rect2(0, 90, 30, 30)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_a7o1b"]
-atlas = ExtResource("2_ns81n")
+[sub_resource type="AtlasTexture" id="AtlasTexture_ns81n"]
+atlas = ExtResource("1_ojmax")
 region = Rect2(0, 0, 30, 30)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_f46cg"]
-atlas = ExtResource("2_ns81n")
+[sub_resource type="AtlasTexture" id="AtlasTexture_x0hk6"]
+atlas = ExtResource("1_ojmax")
 region = Rect2(0, 60, 30, 30)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5fwjm"]
-atlas = ExtResource("2_ns81n")
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7o1b"]
+atlas = ExtResource("1_ojmax")
 region = Rect2(0, 30, 30, 30)
 
 [resource]
@@ -411,16 +410,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_83mo0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ns81n")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_x0hk6")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_a7o1b")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f46cg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5fwjm")
 }],
 "loop": 1,
 "name": &"Walk",
