@@ -458,7 +458,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAA
 tile_set = SubResource("TileSet_bhunq")
 
 [node name="Sprite2D" parent="." unique_id=440802718 instance=ExtResource("4_w2p53")]
-position = Vector2(583, 276)
+position = Vector2(577, 71.000015)
 
 [node name="Sprite2D2" parent="." unique_id=922659461 instance=ExtResource("5_7xgas")]
 position = Vector2(630, 280)
@@ -474,8 +474,11 @@ tile_set = SubResource("TileSet_riqys")
 [node name="Area2D" parent="." unique_id=1625292433 instance=ExtResource("7_dp8al")]
 position = Vector2(419, 80)
 
-[node name="Player" parent="." unique_id=697022508 instance=ExtResource("7_f1v6p")]
+[node name="Enemy" parent="." unique_id=697022508 instance=ExtResource("7_f1v6p")]
 position = Vector2(641, 147)
 
-[node name="Enemy" parent="." unique_id=1734854149 instance=ExtResource("2_rwgxs")]
-position = Vector2(488, 195)
+[node name="Player" parent="." unique_id=1734854149 instance=ExtResource("2_rwgxs")]
+position = Vector2(520, 85)
+
+[node name="Enemy2" parent="." unique_id=534969563 instance=ExtResource("7_f1v6p")]
+position = Vector2(529, 19)

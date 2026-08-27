@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dmf02m0t41t0n"]
 
-[ext_resource type="Script" uid="uid://b31ailb251lvw" path="res://scenes/objects/enemy_sw.gd" id="1_nv8oj"]
+[ext_resource type="Script" uid="uid://b31ailb251lvw" path="res://scripts/enemy_sw.gd" id="1_nv8oj"]
 [ext_resource type="Texture2D" uid="uid://bw1jg0ogs2hab" path="res://textures/basetexs/AxeHolster.png" id="2_rg74s"]
 [ext_resource type="Texture2D" uid="uid://dgidwll40t3us" path="res://textures/basetexs/Holster.png" id="3_alpo0"]
 [ext_resource type="SpriteFrames" uid="uid://bqcbp88n16rdu" path="res://SpriteFrames/BW1.tres" id="4_rg74s"]
@@ -41,7 +41,7 @@ shape = SubResource("CapsuleShape2D_hyrlu")
 [node name="Torso" type="AnimatedSprite2D" parent="." unique_id=905244071]
 z_index = 2
 sprite_frames = ExtResource("4_rg74s")
-animation = &"Dead"
+animation = &"Larp"
 
 [node name="Legs" type="AnimatedSprite2D" parent="Torso" unique_id=927699904]
 z_index = -1
