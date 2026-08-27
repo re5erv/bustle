@@ -11,6 +11,9 @@ extends CharacterBody2D
 
 var player = null
 var shoot_timer = 0.0
+var ammo = 32
+var max_ammo = 32
+var is_reloading = false
 
 func _ready():
 	add_to_group("enemies")
@@ -29,19 +32,33 @@ func _physics_process(delta):
 	
 	rotation = direction.angle() + PI/2.0
 	
+	if is_reloading:
+		return
+	
 	Torso_sprite.play("LarpUzi")
 	Legs_sprite.play("Larp")
 	
 	if distance < attack_range:
 		shoot_timer += delta
-		if shoot_timer >= fire_rate:
+		if shoot_timer >= fire_rate and ammo > 0:
 			shoot_timer = 0.0
 			shoot()
+		elif ammo <= 0:
+			reload()
 
 func shoot():
+	ammo -= 1
 	var bullet = bullet_scene.instantiate()
 	bullet.visible = true
 	bullet.pos = shoot_pos.global_position
 	bullet.dir = rotation
 	get_parent().add_child(bullet)
 	shoot_sound.play()
+
+func reload():
+	is_reloading = true
+	Torso_sprite.play("ReloadUzi")
+	await Torso_sprite.animation_finished
+	ammo = max_ammo
+	is_reloading = false
+	Torso_sprite.play("LarpUzi")

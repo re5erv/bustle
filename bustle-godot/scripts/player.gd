@@ -39,6 +39,8 @@ var is_carrying_item: bool = false
 var item_speed_multiplier: float = 1.0
 
 func _ready():
+	add_to_group("player")
+	print("Игрок добавлен в группу player: ", is_in_group("player"))
 	DisplayServer.window_set_current_screen(0)
 	add_to_group("player")
 	Torso_sprite.play("Larp")

@@ -8,9 +8,10 @@
 size = Vector2(2, 2.1666665)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
-size = Vector2(6.6666665, 4.166667)
+size = Vector2(1.6666667, 2.0833335)
 
 [node name="Bullet" type="CharacterBody2D" unique_id=496615419]
+collision_mask = 3
 script = ExtResource("1_d4b24")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=648717975]
@@ -26,8 +27,8 @@ shape = SubResource("RectangleShape2D_bhunq")
 stream = ExtResource("3_k3s4m")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1881989845]
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=158071724]
-position = Vector2(-5.9604645e-08, -0.375)
 scale = Vector2(0.3, 0.3)
 shape = SubResource("RectangleShape2D_riqys")

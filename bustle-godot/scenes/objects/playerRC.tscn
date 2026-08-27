@@ -594,7 +594,7 @@ z_index = 2
 position = Vector2(6.5, -0.5)
 texture = ExtResource("10_68atb")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1611413304]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1611413304 groups=["player"]]
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_hyrlu")
 
