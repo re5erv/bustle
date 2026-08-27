@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cfgrxohyn7rfh" path="res://scenes/objects/AxePick.tscn" id="5_7xgas"]
 [ext_resource type="PackedScene" uid="uid://cttbwy5xhgela" path="res://scenes/objects/Tree.tscn" id="6_gy5pc"]
 [ext_resource type="PackedScene" uid="uid://dyce6waqchblm" path="res://scenes/objects/Lumbermill.tscn" id="7_dp8al"]
+[ext_resource type="PackedScene" uid="uid://dmf02m0t41t0n" path="res://scenes/objects/EnemySW.tscn" id="7_f1v6p"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k0juu"]
 texture = ExtResource("3_4wyf3")
@@ -473,5 +474,8 @@ tile_set = SubResource("TileSet_riqys")
 [node name="Area2D" parent="." unique_id=1625292433 instance=ExtResource("7_dp8al")]
 position = Vector2(419, 80)
 
-[node name="Player" parent="." unique_id=697022508 instance=ExtResource("2_rwgxs")]
-position = Vector2(503, 163)
+[node name="Player" parent="." unique_id=697022508 instance=ExtResource("7_f1v6p")]
+position = Vector2(641, 147)
+
+[node name="Player2" parent="." unique_id=1734854149 instance=ExtResource("2_rwgxs")]
+position = Vector2(488, 195)

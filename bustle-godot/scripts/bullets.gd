@@ -19,7 +19,6 @@ func _physics_process(_delta):
 		queue_free()
 	
 	if get_slide_collision_count() > 0:
-		# Находим игрока
 		var players = get_tree().get_nodes_in_group("player")
 		for player in players:
 			if player.has_method("play_collision_sound"):
