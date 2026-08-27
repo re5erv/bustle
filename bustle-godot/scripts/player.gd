@@ -40,9 +40,7 @@ var item_speed_multiplier: float = 1.0
 
 func _ready():
 	add_to_group("player")
-	print("Игрок добавлен в группу player: ", is_in_group("player"))
 	DisplayServer.window_set_current_screen(0)
-	add_to_group("player")
 	Torso_sprite.play("Larp")
 	Legs_sprite.play("Larp")
 	stats.current_weapon = ""
@@ -64,7 +62,6 @@ func _physics_process(_delta):
 	
 	var is_strafing = abs(move_input.x) > 0.1 and abs(move_input.y) < 0.1
 	
-	# Скорость с учётом предмета
 	var current_speed = move_speed
 	if is_carrying_item:
 		current_speed = move_speed * item_speed_multiplier
@@ -114,11 +111,10 @@ func toggle_holster():
 	if is_holster_animating:
 		return
 	if is_carrying_item:
-		return  # предмет нельзя положить в холстер
+		return
 	
 	is_holster_animating = true
 	
-	# Случай 1: Убираем в холстер (руки заняты, холстер пуст)
 	if stats.current_weapon != "" and holster.holsted_weapon == "":
 		var weapon_name = stats.current_weapon
 		
@@ -140,7 +136,6 @@ func toggle_holster():
 		is_holster_animating = false
 		return
 	
-	# Случай 2: Достаём из холстера (руки пусты, холстер занят)
 	if stats.current_weapon == "" and holster.holsted_weapon != "":
 		var weapon_name = holster.holsted_weapon
 		
@@ -163,7 +158,6 @@ func toggle_holster():
 		is_holster_animating = false
 		return
 	
-	# Случай 3: И руки заняты, и холстер занят
 	if stats.current_weapon != "" and holster.holsted_weapon != "":
 		var weapon_in_holster = holster.holsted_weapon
 		
@@ -263,7 +257,39 @@ func reload():
 	is_reloading = false
 	Torso_sprite.play("LarpUzi" if stats.current_weapon != "" else "Larp")
 
+func take_damage(dmg):
+	if dead:
+		return
+	stats.health -= dmg
+	stats.health = max(stats.health, 0)
+	update_hp_color()
+	if stats.health <= 0:
+		die()
+
+func die():
+	if dead:
+		return
+	dead = true
+	Torso_sprite.play("Dead")
+	Legs_sprite.play("Larp")
+	# Возвращаем нормальный цвет
+	Torso_sprite.modulate = Color(1, 1, 1)
+	Legs_sprite.modulate = Color(1, 1, 1)
+	print("Игрок умер")
+
+func update_hp_color():
+	var health_percent = float(stats.health) / float(stats.max_health)
+	
+	
+	var red_intensity = 0.1 + (1.0 - health_percent) * 0.5
+	
+	Torso_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
+	Legs_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
+
 func update_animations(move_input):
+	if dead:
+		return
+	
 	var is_moving = move_input.length() > 0.1
 	var is_left = move_input.x < -0.1
 	var is_right = move_input.x > 0.1
@@ -274,7 +300,6 @@ func update_animations(move_input):
 	var legs_anim = "Larp"
 	
 	if is_moving:
-		# Приоритет: предмет > оружие > пустые руки
 		if is_carrying_item:
 			torso_anim = "TimberUn"
 		elif stats.current_weapon != "":
@@ -308,19 +333,19 @@ func update_animations(move_input):
 			torso_anim = "LarpUzi" if stats.current_weapon != "" else "Larp"
 		legs_anim = "Larp"
 	
-	if Torso_sprite.animation != torso_anim and Torso_sprite.animation != "ShootUzi" and Torso_sprite.animation != "ReloadUzi" and Torso_sprite.animation != "ShootAxe" and Torso_sprite.animation != "EmptyUzi" and Torso_sprite.animation != "HolstUzi" and Torso_sprite.animation != "UnHolstUzi" and Torso_sprite.animation != "HolstAxe" and Torso_sprite.animation != "UnHolstAxe":
+	if Torso_sprite.animation != torso_anim and Torso_sprite.animation != "ShootUzi" and Torso_sprite.animation != "ReloadUzi" and Torso_sprite.animation != "ShootAxe" and Torso_sprite.animation != "EmptyUzi" and Torso_sprite.animation != "HolstUzi" and Torso_sprite.animation != "UnHolstUzi" and Torso_sprite.animation != "HolstAxe" and Torso_sprite.animation != "UnHolstAxe" and Torso_sprite.animation != "Dead":
 		Torso_sprite.play(torso_anim)
-	if Legs_sprite.animation != legs_anim:
+	if Legs_sprite.animation != legs_anim and Torso_sprite.animation != "Dead":
 		Legs_sprite.play(legs_anim)
 
 func interact():
-	# Сначала проверяем предметы
+	if dead:
+		return
 	var nearby_item = get_nearest_item()
 	if nearby_item:
 		pickup_item(nearby_item)
 		return
 	
-	# Потом оружие
 	var nearby_weapon = get_nearest_weapon()
 	if nearby_weapon:
 		pickup_weapon(nearby_weapon)
@@ -357,7 +382,8 @@ func get_nearest_item():
 	return nearest
 
 func pickup_item(item):
-	# Если есть оружие в руках — НЕЛЬЗЯ взять предмет
+	if dead:
+		return
 	if stats.current_weapon != "":
 		return
 	
@@ -384,11 +410,11 @@ func drop_item():
 	item_speed_multiplier = 1.0
 
 func pickup_weapon(pickup):
-	
+	if dead:
+		return
 	if is_carrying_item:
 		return
 	
-	# Если руки заняты оружием — выкидываем
 	if stats.current_weapon != "":
 		drop_weapon()
 	

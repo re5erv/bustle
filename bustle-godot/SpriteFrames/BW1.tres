@@ -1,6 +1,7 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://bqcbp88n16rdu"]
 
 [ext_resource type="Texture2D" uid="uid://ds6mwf0ir3ej" path="res://textures/basetexs/BasWar.png" id="1_n8no0"]
+[ext_resource type="Texture2D" uid="uid://cnm5n7p1mti2c" path="res://textures/basetexs/DeadSW.png" id="2_njq60"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gv3ub"]
 atlas = ExtResource("1_n8no0")
@@ -9,6 +10,10 @@ region = Rect2(120, 540, 60, 60)
 [sub_resource type="AtlasTexture" id="AtlasTexture_6nhbw"]
 atlas = ExtResource("1_n8no0")
 region = Rect2(180, 540, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjg8r"]
+atlas = ExtResource("2_njq60")
+region = Rect2(0, 0, 28, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q8hb4"]
 atlas = ExtResource("1_n8no0")
@@ -192,6 +197,14 @@ animations = [{
 "loop": 1,
 "name": &"Axe",
 "speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjg8r")
+}],
+"loop": 1,
+"name": &"Dead",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
