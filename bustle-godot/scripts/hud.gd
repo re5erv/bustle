@@ -26,6 +26,6 @@ func update_hud():
 	m_num.text = ": " + str(stats.moneys)
 	
 	if player.current_datagun:
-		b_num.text = ": " + str(player.current_datagun.ammo_in_mag) + "/" + str(player.current_datagun.in_mag_max)
+		b_num.text = ": " + str(player.current_datagun.ammo_in_mag + stats.ammo_in_pocket)
 	else:
-		b_num.text = ": 0/0"
+		b_num.text = ": " + str(stats.ammo_in_pocket)

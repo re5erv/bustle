@@ -40,7 +40,7 @@ var item_speed_multiplier: float = 1.0
 
 func _ready():
 	add_to_group("player")
-	DisplayServer.window_set_current_screen(0)
+	DisplayServer.window_set_current_screen(1)
 	Torso_sprite.play("Larp")
 	Legs_sprite.play("Larp")
 	stats.current_weapon = ""
