@@ -84,4 +84,4 @@ collide_with_areas = true
 
 [node name="HitShot" type="AudioStreamPlayer" parent="." unique_id=1655434680]
 stream = ExtResource("14_vo3rx")
-volume_db = -7.393
+volume_db = -10.0
