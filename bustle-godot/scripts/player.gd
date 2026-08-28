@@ -465,6 +465,9 @@ func drop_weapon():
 	stats.current_weapon = ""
 	can_axe_attack = true
 	
+func play_hit_sound():
+	$HitShot.play()
+
 func play_collision_sound():
 	$Collision.play()
 	

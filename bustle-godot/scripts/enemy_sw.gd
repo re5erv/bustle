@@ -142,3 +142,6 @@ func die():
 	var collision = get_node_or_null("CollisionShape2D")
 	if collision:
 		collision.queue_free()
+		
+func play_hit_sound():
+	$HitShot.play()

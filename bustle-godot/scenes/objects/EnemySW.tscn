@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://r4uj5heiku57" path="res://sounds/Empty1.mp3" id="11_u7ehy"]
 [ext_resource type="Script" uid="uid://dbtjtsepxdbcb" path="res://scripts/holster.gd" id="12_8w016"]
 [ext_resource type="AudioStream" uid="uid://cphap6g0jqn76" path="res://sounds/Cash.mp3" id="12_rg74s"]
+[ext_resource type="AudioStream" uid="uid://0lyrvgvrndgs" path="res://sounds/HitShot.mp3" id="14_vo3rx"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
 radius = 6.0
@@ -80,3 +81,7 @@ stream = ExtResource("12_rg74s")
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1519322407]
 target_position = Vector2(0, -250)
 collide_with_areas = true
+
+[node name="HitShot" type="AudioStreamPlayer" parent="." unique_id=1655434680]
+stream = ExtResource("14_vo3rx")
+volume_db = -7.393

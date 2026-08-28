@@ -49,10 +49,21 @@ func _on_hit_area_body_entered(body):
 			body.play_collision_sound()
 		if body.has_method("take_damage"):
 			body.take_damage(10)
+		if body.has_method("play_hit_sound"):
+			body.play_hit_sound()
 	
-	if body.is_in_group("enemie"):
+	elif body.is_in_group("enemies"):
 		if body.has_method("take_damage"):
 			body.take_damage(10)
+		if body.has_method("play_hit_sound"):
+			body.play_hit_sound()
+	
+	else:
+		# Любой другой объект (стены, деревья, здания, тайлы)
+		var players = get_tree().get_nodes_in_group("player")
+		for player in players:
+			if player.has_method("play_collision_sound"):
+				player.play_collision_sound()
 	
 	queue_free()
 
@@ -66,5 +77,14 @@ func _on_hit_area_area_entered(area):
 	if parent and parent.is_in_group("enemies"):
 		if parent.has_method("take_damage"):
 			parent.take_damage(10)
+		if parent.has_method("play_hit_sound"):
+			parent.play_hit_sound()
+	
+	else:
+		# Любой другой объект
+		var players = get_tree().get_nodes_in_group("player")
+		for player in players:
+			if player.has_method("play_collision_sound"):
+				player.play_collision_sound()
 	
 	queue_free()
