@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://lglnlp11m3vq"]
+
+[ext_resource type="Texture2D" uid="uid://jpu1xktmd3va" path="res://textures/basetexs/Food.png" id="1_a3ntt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3mip"]
+atlas = ExtResource("1_a3ntt")
+region = Rect2(0, 0, 28, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sonsm"]
+atlas = ExtResource("1_a3ntt")
+region = Rect2(28, 0, 28, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4j5h"]
+atlas = ExtResource("1_a3ntt")
+region = Rect2(56, 0, 28, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4js8y"]
+atlas = ExtResource("1_a3ntt")
+region = Rect2(112, 0, 28, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q4agk"]
+atlas = ExtResource("1_a3ntt")
+region = Rect2(84, 0, 28, 31)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3mip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sonsm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4j5h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4js8y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q4agk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4j5h")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="Health" type="AnimatedSprite2D" unique_id=1316753688]
+sprite_frames = SubResource("SpriteFrames_bhunq")
+autoplay = "default"
+frame_progress = 0.2963937

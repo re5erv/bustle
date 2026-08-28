@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dgsj14yf8pmy1"]
+
+[ext_resource type="Texture2D" uid="uid://cxhyd750exa6q" path="res://textures/basetexs/Money.png" id="1_obwji"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4oku8"]
+atlas = ExtResource("1_obwji")
+region = Rect2(0, 0, 28, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lmc6"]
+atlas = ExtResource("1_obwji")
+region = Rect2(28, 0, 28, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txv47"]
+atlas = ExtResource("1_obwji")
+region = Rect2(56, 0, 28, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8ihr"]
+atlas = ExtResource("1_obwji")
+region = Rect2(112, 0, 28, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ry4wi"]
+atlas = ExtResource("1_obwji")
+region = Rect2(84, 0, 28, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fb0dn"]
+atlas = ExtResource("1_obwji")
+region = Rect2(140, 0, 28, 31)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4oku8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lmc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txv47")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8ihr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ry4wi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fb0dn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="Money" type="AnimatedSprite2D" unique_id=1316753688]
+sprite_frames = SubResource("SpriteFrames_bhunq")
+autoplay = "default"
+frame_progress = 0.21319605

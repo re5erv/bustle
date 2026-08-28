@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b6qqu0bidlrc2"]
+
+[ext_resource type="Texture2D" uid="uid://dgw1pkxkmf05e" path="res://textures/basetexs/Bullets.png" id="1_ngyyh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uef2b"]
+atlas = ExtResource("1_ngyyh")
+region = Rect2(0, 0, 28, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1a0t"]
+atlas = ExtResource("1_ngyyh")
+region = Rect2(28, 0, 28, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgq8h"]
+atlas = ExtResource("1_ngyyh")
+region = Rect2(56, 0, 28, 31)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uef2b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1a0t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qgq8h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uef2b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1a0t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qgq8h")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="Bullet" type="AnimatedSprite2D" unique_id=1316753688]
+sprite_frames = SubResource("SpriteFrames_bhunq")
+autoplay = "default"
+frame_progress = 0.8265335

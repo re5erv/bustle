@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var fire_rate = 0.1
-@export var attack_range = 500
+@export var attack_range = 250
 @export var view_range = 600
 @export var reaction_delay = 0.3
 

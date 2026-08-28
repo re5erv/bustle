@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bm4h1qvtqfuuc"]
+
+[ext_resource type="Texture2D" uid="uid://c8w4x1xq5ltes" path="res://textures/basetexs/Health.png" id="1_3r0p2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4oku8"]
+atlas = ExtResource("1_3r0p2")
+region = Rect2(0, 0, 28, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lmc6"]
+atlas = ExtResource("1_3r0p2")
+region = Rect2(28, 0, 28, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txv47"]
+atlas = ExtResource("1_3r0p2")
+region = Rect2(56, 0, 28, 31)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4oku8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lmc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txv47")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4oku8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lmc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txv47")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="Health" type="AnimatedSprite2D" unique_id=1316753688]
+sprite_frames = SubResource("SpriteFrames_bhunq")
+autoplay = "default"
+frame_progress = 0.52301544

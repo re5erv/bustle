@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="BustleGodot"
-run/main_scene="uid://dep7c0k5buvus"
+run/main_scene="uid://bocdi6u2sc2nc"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0.09724771, 0.00964669, 1)
 boot_splash/image="uid://b1cyv37551aj5"

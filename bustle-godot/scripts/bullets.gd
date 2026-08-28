@@ -5,17 +5,17 @@ extends CharacterBody2D
 var pos: Vector2
 var dir: float
 var speed = 500
-var max_distance = 500
+var max_distance = 250
 var start_pos: Vector2
 var can_hit = true
-var aim_accuracy = 0.05
-var target_dir: float = 0
+var current_dir: float = 0
+var wobble_timer: float = 0.0
 
 func _ready():
 	global_position = pos
 	rotation = dir
 	start_pos = global_position
-	target_dir = dir
+	current_dir = dir
 	
 	hit_area.body_entered.connect(_on_hit_area_body_entered)
 	hit_area.area_entered.connect(_on_hit_area_area_entered)
@@ -24,18 +24,26 @@ func _ready():
 	collision_mask = 0
 
 func _physics_process(delta):
-	if randf() < 0.95:
-		target_dir += randf_range(-aim_accuracy, aim_accuracy)
+	var distance_traveled = global_position.distance_to(start_pos)
+	
+	# Первые 150 единиц летим прямо
+	if distance_traveled < 150:
+		current_dir = dir
 	else:
-		target_dir = dir
+		# После 150 начинается разброс
+		wobble_timer += delta
+		if wobble_timer >= 0.05:
+			wobble_timer = 0.0
+			current_dir += randf_range(-0.05, 0.05)
+		
+		# Ограничиваем отклонение
+		current_dir = clamp(current_dir, dir - 0.2, dir + 0.2)
 	
-	target_dir = clamp(target_dir, dir - aim_accuracy, dir + aim_accuracy)
-	
-	rotation = target_dir
+	rotation = current_dir
 	
 	position += Vector2(0, -speed).rotated(rotation) * delta
 	
-	if global_position.distance_to(start_pos) > max_distance:
+	if distance_traveled > max_distance:
 		queue_free()
 
 func _on_hit_area_body_entered(body):
@@ -59,7 +67,6 @@ func _on_hit_area_body_entered(body):
 			body.play_hit_sound()
 	
 	else:
-		# Любой другой объект (стены, деревья, здания, тайлы)
 		var players = get_tree().get_nodes_in_group("player")
 		for player in players:
 			if player.has_method("play_collision_sound"):
@@ -81,7 +88,6 @@ func _on_hit_area_area_entered(area):
 			parent.play_hit_sound()
 	
 	else:
-		# Любой другой объект
 		var players = get_tree().get_nodes_in_group("player")
 		for player in players:
 			if player.has_method("play_collision_sound"):

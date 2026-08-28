@@ -35,7 +35,8 @@ func die():
 	await get_tree().create_timer(0.5).timeout
 	
 	var timber = preload("res://scenes/objects/TimberPick.tscn").instantiate()
-	timber.global_position = global_position + Vector2(20, 0)
+	timber.global_position = global_position + Vector2(20, 0).rotated(global_rotation)
+	timber.rotation = global_rotation
 	get_parent().add_child(timber)
 	
 	await get_tree().create_timer(1.5).timeout
