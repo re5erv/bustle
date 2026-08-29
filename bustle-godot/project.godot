@@ -20,9 +20,7 @@ config/windows_native_icon="res://pictures/BIcon.ico"
 
 [display]
 
-window/size/mode=3
 window/size/initial_position_type=0
-window/size/borderless=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 mouse_cursor/custom_image="uid://bkgf76g1dhlks"
@@ -48,7 +46,6 @@ folder_colors={
 Civil=""
 talkative=""
 ToolTrader=""
-player=""
 GunTrader=""
 FoodTrader=""
 AidTrader=""
@@ -56,6 +53,8 @@ enemie=""
 vincible=""
 friendlies=""
 AllyWar=""
+Mariner=""
+player=""
 
 [input]
 

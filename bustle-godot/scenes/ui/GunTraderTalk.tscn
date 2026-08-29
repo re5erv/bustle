@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crt1dlqqba2u1"]
 
-[ext_resource type="Script" uid="uid://838w3rqgeav8" path="res://scripts/foodshop.gd" id="1_2qety"]
+[ext_resource type="Script" uid="uid://001tw1o411pq" path="res://scripts/gunshop.gd" id="1_rrco3"]
 [ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="2_uyrrt"]
 [ext_resource type="Texture2D" uid="uid://umpuk3j50g50" path="res://textures/basetexs/FoodButton.png" id="3_rrco3"]
 [ext_resource type="Texture2D" uid="uid://ysnsgw22jxca" path="res://textures/basetexs/KHCinderIC.png" id="3_uyrrt"]
@@ -16,7 +16,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_2qety")
+script = ExtResource("1_rrco3")
 
 [node name="ColorRect" type="ColorRect" parent="Control" unique_id=2043973972]
 layout_mode = 1

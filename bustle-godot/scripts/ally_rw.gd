@@ -24,6 +24,8 @@ var reaction_timer = 0.0
 var dead = false
 var is_shooting = false
 
+var start_position = Vector2.ZERO
+
 func _ready():
 	add_to_group("friendlies")
 	Torso_sprite.play("Larp")
@@ -35,6 +37,7 @@ func _ready():
 	
 	stats.max_health = 100
 	stats.health = 100
+	start_position = global_position
 
 func _physics_process(delta):
 	if dead:
@@ -45,6 +48,8 @@ func _physics_process(delta):
 	
 	if not player:
 		return
+	
+	global_position = start_position
 	
 	var player_innocent = player.innocent
 	var player_distance = global_position.distance_to(player.global_position)

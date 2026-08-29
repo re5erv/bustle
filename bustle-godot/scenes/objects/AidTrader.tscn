@@ -589,12 +589,12 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="Trader" type="CharacterBody2D" unique_id=697022508 groups=["AidTrader", "talkative", "vincible"]]
+[node name="AidTrader" type="CharacterBody2D" unique_id=697022508 groups=["AidTrader", "talkative", "vincible"]]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_ye5l6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1611413304 groups=["player"]]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1611413304]
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_hyrlu")
 

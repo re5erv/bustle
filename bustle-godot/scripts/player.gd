@@ -49,7 +49,10 @@ var item_speed_multiplier: float = 1.0
 var footstep_timer = 0.0
 var footstep_interval = 0.4  # Интервал между шагами
 
+
+
 func _ready():
+	
 	add_to_group("player")
 	DisplayServer.window_set_current_screen(1)
 	Torso_sprite.play("Larp")
@@ -57,7 +60,11 @@ func _ready():
 	stats.current_weapon = ""
 	stats.hunger = 100
 	
+	
 func _process(_delta):
+	
+	var fps = Engine.get_frames_per_second()
+	print("FPS: ", fps)
 	if dead:
 		return
 	var mouse_angle = global_position.direction_to(get_global_mouse_position()).angle()
@@ -66,6 +73,7 @@ func _process(_delta):
 func _physics_process(_delta):
 	if dead:
 		return
+	
 	
 	var move_input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
@@ -543,6 +551,8 @@ func talk():
 		talk_scene = preload("res://scenes/ui/FoodTraderTalk.tscn")
 	elif nearest_npc.is_in_group("GunTrader"):
 		talk_scene = preload("res://scenes/ui/GunTraderTalk.tscn")
+	elif nearest_npc.is_in_group("Mariner"):
+		talk_scene = preload("res://scenes/ui/MarinerTalk.tscn")
 	elif nearest_npc.is_in_group("ToolTrader"):
 		talk_scene = preload("res://scenes/ui/ToolTraderTalk.tscn")
 	elif nearest_npc.is_in_group("AllyWar"):
