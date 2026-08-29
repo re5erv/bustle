@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c55iit3oagv7s" path="res://scripts/main_menu.gd" id="1_2wh52"]
 [ext_resource type="Texture2D" uid="uid://clke05ppmy3jw" path="res://textures/basetexs/background.png" id="2_4g3rc"]
-[ext_resource type="PackedScene" uid="uid://d3l6e8ewojp1i" path="res://scenes/objects/spinhelmet.tscn" id="3_hyrlu"]
+[ext_resource type="PackedScene" uid="uid://d3l6e8ewojp1i" path="res://scenes/ui/spinhelmet.tscn" id="3_hyrlu"]
 [ext_resource type="AudioStream" uid="uid://bm2w7i28o868c" path="res://sounds/music/Stalking file.mp3" id="4_agb1x"]
 
 [node name="Control" type="Control" unique_id=1435854175]
@@ -56,8 +56,6 @@ text = "levels"
 [node name="AnimatedSprite2D" parent="CenterContainer" unique_id=1728286412 instance=ExtResource("3_hyrlu")]
 position = Vector2(563, 164)
 scale = Vector2(2.8800006, 2.8800006)
-animation = &"new_animation"
-autoplay = "new_animation"
 frame = 16
 frame_progress = 0.32810143
 

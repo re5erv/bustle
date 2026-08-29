@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://dbkvu3th2gbqc"]
+
+[ext_resource type="Script" uid="uid://838w3rqgeav8" path="res://scripts/foodshop.gd" id="1_l430q"]
+[ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="2_serf3"]
+[ext_resource type="Texture2D" uid="uid://umpuk3j50g50" path="res://textures/basetexs/FoodButton.png" id="3_vnf24"]
+[ext_resource type="Texture2D" uid="uid://byy0jbu6viydc" path="res://textures/basetexs/Faces/Trader.png" id="4_2w061"]
+
+[node name="FoodShop" type="CanvasLayer" unique_id=631655495]
+
+[node name="Control" type="Control" parent="." unique_id=1146913760]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l430q")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=2043973972]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2901961, 0.2901961, 0.2901961, 0.25882354)
+
+[node name="ShopName" type="Label" parent="Control" unique_id=1656049673]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -62.5
+offset_top = 88.0
+offset_right = 62.5
+offset_bottom = 131.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_serf3")
+theme_override_font_sizes/font_size = 50
+text = "Shop"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="Control" unique_id=1284720179]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -160.0
+offset_right = 100.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Panel" unique_id=1197744927]
+position = Vector2(100, 100)
+scale = Vector2(4, 4)
+texture = ExtResource("3_vnf24")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Panel" unique_id=842679372]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -159.5
+offset_top = 6.0
+offset_right = 159.5
+offset_bottom = 143.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ObjectName" type="Label" parent="Control/Panel/VBoxContainer" unique_id=312272140]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_serf3")
+theme_override_font_sizes/font_size = 35
+text = "Canned food"
+horizontal_alignment = 1
+
+[node name="ObjectName2" type="Label" parent="Control/Panel/VBoxContainer" unique_id=1332830382]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_serf3")
+theme_override_font_sizes/font_size = 35
+text = "20 satiety"
+horizontal_alignment = 1
+
+[node name="ObjectName3" type="Label" parent="Control/Panel/VBoxContainer" unique_id=1488853817]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_serf3")
+theme_override_font_sizes/font_size = 35
+text = "Cost: 10 $"
+horizontal_alignment = 1
+
+[node name="Buy" type="Button" parent="Control" unique_id=239210904]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -63.0
+offset_top = 157.0
+offset_right = 63.0
+offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 1, 0.3019608, 1)
+theme_override_colors/font_focus_color = Color(0.058078557, 0.6186435, 0.2208243, 1)
+theme_override_colors/font_pressed_color = Color(0.014805254, 0.29160684, 0.0880071, 1)
+theme_override_colors/font_hover_color = Color(0, 0.8094001, 0.23747215, 1)
+theme_override_fonts/font = ExtResource("2_serf3")
+theme_override_font_sizes/font_size = 35
+theme_override_icons/icon = ExtResource("3_vnf24")
+text = "Buy"
+
+[node name="Exit" type="Button" parent="Control" unique_id=1074579129]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -341.0
+offset_top = -237.0
+offset_right = -215.0
+offset_bottom = -189.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.76706624, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.57925403, 1.0348111e-06, 3.85046e-07, 1)
+theme_override_colors/font_pressed_color = Color(0.5803922, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.474797, 8.4830447e-07, 2.4065375e-07, 1)
+theme_override_fonts/font = ExtResource("2_serf3")
+theme_override_font_sizes/font_size = 35
+text = "X"
+
+[node name="TraderFace" type="VBoxContainer" parent="." unique_id=1188560555]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -245.0
+offset_top = -256.0
+offset_right = -22.0
+offset_bottom = -216.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Face" type="Sprite2D" parent="TraderFace" unique_id=1873912095]
+position = Vector2(109, 133)
+texture = ExtResource("4_2w061")
+
+[node name="TraderName" type="Label" parent="TraderFace" unique_id=2142337282]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_serf3")
+theme_override_font_sizes/font_size = 35
+text = "Food trader"
+horizontal_alignment = 1

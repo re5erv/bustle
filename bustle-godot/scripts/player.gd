@@ -12,6 +12,7 @@ extends CharacterBody2D
 @onready var axe_sound = $ProAxe
 @onready var empty_sound = $Empty
 @onready var cash_sound = $Cash
+@onready var footstep_sound = $Step
 
 @onready var holster = $Holster
 
@@ -37,6 +38,10 @@ var is_holster_animating = false
 var carried_item: String = ""
 var is_carrying_item: bool = false
 var item_speed_multiplier: float = 1.0
+
+# Для звука шагов
+var footstep_timer = 0.0
+var footstep_interval = 0.4  # Интервал между шагами
 
 func _ready():
 	add_to_group("player")
@@ -71,6 +76,14 @@ func _physics_process(_delta):
 	velocity = final_dir * current_speed_final
 	move_and_slide()
 	
+	# Звук шагов
+	var is_moving = move_input.length() > 0.1
+	if is_moving and not dead:
+		if not footstep_sound.is_playing():
+			footstep_sound.play()
+	else:
+		footstep_sound.stop()
+	
 	update_animations(move_input)
 	
 	if InputMap.has_action("holster") and Input.is_action_just_pressed("holster"):
@@ -87,6 +100,9 @@ func _physics_process(_delta):
 	if InputMap.has_action("interact") and Input.is_action_just_pressed("interact"):
 		interact()
 	
+	if InputMap.has_action("talk") and Input.is_action_just_pressed("talk"):
+		talk()
+		
 	if InputMap.has_action("reload") and Input.is_action_just_pressed("reload") and stats.current_weapon != "" and not is_reloading and current_datagun and current_datagun.ammo_in_mag < current_datagun.in_mag_max and stats.ammo_in_pocket > 0:
 		reload()
 		
@@ -272,17 +288,13 @@ func die():
 	dead = true
 	Torso_sprite.play("Dead")
 	Legs_sprite.play("Larp")
-	# Возвращаем нормальный цвет
 	Torso_sprite.modulate = Color(1, 1, 1)
 	Legs_sprite.modulate = Color(1, 1, 1)
 	print("Игрок умер")
 
 func update_hp_color():
 	var health_percent = float(stats.health) / float(stats.max_health)
-	
-	
 	var red_intensity = 0.1 + (1.0 - health_percent) * 0.5
-	
 	Torso_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
 	Legs_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
 
@@ -400,9 +412,10 @@ func drop_item():
 	if not is_carrying_item:
 		return
 	
-	var drop_pos = global_position + Vector2(20, 0)
+	var drop_pos = global_position + Vector2(20, 0).rotated(rotation)
 	var pickup = load("res://scenes/objects/TimberPick.tscn").instantiate()
 	pickup.global_position = drop_pos
+	pickup.rotation = rotation
 	get_parent().add_child(pickup)
 	
 	carried_item = ""
@@ -473,3 +486,57 @@ func play_collision_sound():
 	
 func play_cash_sound():
 	cash_sound.play()
+	
+var is_dialog_open = false
+
+func set_dialog_open(value):
+	is_dialog_open = value
+
+func talk():
+	if is_dialog_open:
+		return
+	
+	var nearest_dist = 30
+	var nearest_npc = null
+	
+	var npcs = get_tree().get_nodes_in_group("talkative")
+	for npc in npcs:
+		var dist = global_position.distance_to(npc.global_position)
+		if dist < nearest_dist:
+			nearest_dist = dist
+			nearest_npc = npc
+	
+	if not nearest_npc:
+		return
+	
+	# Получаем лицо NPC
+	var face_number = 1
+	var face_node = nearest_npc.get_node_or_null("Face")
+	if face_node:
+		face_number = face_node.face
+		print("Лицо NPC: ", face_number)
+	
+	var talk_scene = null
+	
+	if nearest_npc.is_in_group("Civil"):
+		talk_scene = preload("res://scenes/ui/BarCivTalk.tscn")
+	elif nearest_npc.is_in_group("FoodTrader"):
+		talk_scene = preload("res://scenes/ui/FoodTraderTalk.tscn")
+	elif nearest_npc.is_in_group("GunTrader"):
+		talk_scene = preload("res://scenes/ui/GunTraderTalk.tscn")
+	elif nearest_npc.is_in_group("ToolTrader"):
+		talk_scene = preload("res://scenes/ui/ToolTraderTalk.tscn")
+	elif nearest_npc.is_in_group("AidTrader"):
+		talk_scene = preload("res://scenes/ui/AidTraderTalk.tscn")
+	else:
+		return
+	
+	var talk_ui = talk_scene.instantiate()
+# Ищем Control внутри CanvasLayer
+	var control = talk_ui.get_node("Control")
+	if control:
+		control.face_number = face_number
+	add_child(talk_ui)
+
+func play_talk_sound():
+	$TalkSound.play()

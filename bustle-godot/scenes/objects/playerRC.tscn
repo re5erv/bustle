@@ -14,7 +14,9 @@
 [ext_resource type="Texture2D" uid="uid://bw1jg0ogs2hab" path="res://textures/basetexs/AxeHolster.png" id="11_2lybl"]
 [ext_resource type="AudioStream" uid="uid://cphap6g0jqn76" path="res://sounds/Cash.mp3" id="12_8ejm2"]
 [ext_resource type="AudioStream" uid="uid://0lyrvgvrndgs" path="res://sounds/HitShot.mp3" id="14_xgkn1"]
-[ext_resource type="PackedScene" uid="uid://f0es2bbvavqt" path="res://scenes/objects/hudlayer.tscn" id="15_nsted"]
+[ext_resource type="PackedScene" uid="uid://f0es2bbvavqt" path="res://scenes/ui/hudlayer.tscn" id="15_nsted"]
+[ext_resource type="AudioStream" uid="uid://bu8i0rxblpv28" path="res://sounds/Step.mp3" id="16_e561f"]
+[ext_resource type="AudioStream" uid="uid://c4gptqxa62jtg" path="res://sounds/TalkSound.mp3" id="17_rf5e2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
 radius = 6.0
@@ -621,7 +623,7 @@ editor_draw_drag_margin = true
 [node name="Torso" type="AnimatedSprite2D" parent="." unique_id=905244071]
 z_index = 2
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"ShootUzi"
+animation = &"Larp"
 
 [node name="Legs" type="AnimatedSprite2D" parent="Torso" unique_id=927699904]
 z_index = -1
@@ -662,3 +664,10 @@ stream = ExtResource("14_xgkn1")
 volume_db = -10.0
 
 [node name="CanvasLayer" parent="." unique_id=2061645113 instance=ExtResource("15_nsted")]
+
+[node name="Step" type="AudioStreamPlayer" parent="." unique_id=1434628332]
+stream = ExtResource("16_e561f")
+
+[node name="TalkSound" type="AudioStreamPlayer" parent="." unique_id=1167551419]
+process_mode = 3
+stream = ExtResource("17_rf5e2")

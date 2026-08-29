@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dkhbrlso177us"]
 
 [ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="1_leamy"]
-[ext_resource type="PackedScene" uid="uid://d3l6e8ewojp1i" path="res://scenes/objects/spinhelmet.tscn" id="2_721jg"]
+[ext_resource type="PackedScene" uid="uid://d3l6e8ewojp1i" path="res://scenes/ui/spinhelmet.tscn" id="2_721jg"]
 
 [sub_resource type="Theme" id="Theme_bhunq"]
 

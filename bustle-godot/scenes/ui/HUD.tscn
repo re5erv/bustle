@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://pcpyema0evsy" path="res://scripts/hud.gd" id="1_c33wq"]
 [ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="2_sc73m"]
-[ext_resource type="PackedScene" uid="uid://bm4h1qvtqfuuc" path="res://scenes/objects/HealthIcon.tscn" id="3_gx47a"]
-[ext_resource type="PackedScene" uid="uid://lglnlp11m3vq" path="res://scenes/objects/FoodIcon.tscn" id="4_yv8n8"]
-[ext_resource type="PackedScene" uid="uid://dgsj14yf8pmy1" path="res://scenes/objects/MoneyIcon.tscn" id="5_16okk"]
-[ext_resource type="PackedScene" uid="uid://b6qqu0bidlrc2" path="res://scenes/objects/BulletIcon.tscn" id="6_qb43i"]
+[ext_resource type="PackedScene" uid="uid://bm4h1qvtqfuuc" path="res://scenes/ui/HealthIcon.tscn" id="3_gx47a"]
+[ext_resource type="PackedScene" uid="uid://lglnlp11m3vq" path="res://scenes/ui/FoodIcon.tscn" id="4_yv8n8"]
+[ext_resource type="PackedScene" uid="uid://dgsj14yf8pmy1" path="res://scenes/ui/MoneyIcon.tscn" id="5_16okk"]
+[ext_resource type="PackedScene" uid="uid://b6qqu0bidlrc2" path="res://scenes/ui/BulletIcon.tscn" id="6_qb43i"]
+[ext_resource type="Texture2D" uid="uid://ysnsgw22jxca" path="res://textures/basetexs/KHCinderIC.png" id="7_sc73m"]
 
 [node name="Control" type="Control" unique_id=1331306042]
 layout_mode = 3
@@ -66,6 +67,50 @@ theme_override_fonts/font = ExtResource("2_sc73m")
 theme_override_font_sizes/font_size = 25
 text = "Bullets"
 uppercase = true
+
+[node name="ItemName" type="VBoxContainer" parent="." unique_id=1392178635]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -56.5
+offset_top = -58.0
+offset_right = 56.5
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Name" type="Label" parent="ItemName" unique_id=1953915843]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.7294118)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_sc73m")
+theme_override_font_sizes/font_size = 18
+text = "Uzi"
+horizontal_alignment = 1
+
+[node name="Bullets" type="Label" parent="ItemName" unique_id=52153585]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.7294118)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_sc73m")
+theme_override_font_sizes/font_size = 18
+text = "0/0"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="ItemName" unique_id=670611543]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.7294118)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_sc73m")
+theme_override_font_sizes/font_size = 11
+text = "Good choise"
+horizontal_alignment = 1
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="." unique_id=781865350]
 layout_mode = 1
@@ -148,3 +193,21 @@ frame_progress = 0.27371052
 position = Vector2(12, 169)
 scale = Vector2(0.8, 0.8)
 frame_progress = 0.7039075
+
+[node name="WeaponContainer" type="VBoxContainer" parent="." unique_id=1309731318]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -109.0
+offset_right = 20.0
+offset_bottom = -69.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="WeaponIcon" type="Sprite2D" parent="WeaponContainer" unique_id=1161724052]
+position = Vector2(20, 15)
+texture = ExtResource("7_sc73m")

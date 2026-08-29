@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://f0es2bbvavqt"]
 
-[ext_resource type="PackedScene" uid="uid://dsxg7i02bycci" path="res://scenes/objects/HUD.tscn" id="1_cclyj"]
+[ext_resource type="PackedScene" uid="uid://dsxg7i02bycci" path="res://scenes/ui/HUD.tscn" id="1_cclyj"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=2061645113]
 
