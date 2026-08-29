@@ -524,6 +524,11 @@ func talk():
 	if not nearest_npc:
 		return
 	
+	# Проверяем, можно ли говорить с этим NPC
+	if nearest_npc.is_in_group("AllyWar") and not innocent:
+		print("Вы виновны! Военные не будут с вами говорить.")
+		return
+	
 	var face_number = 1
 	var face_node = nearest_npc.get_node_or_null("Face")
 	if face_node:
@@ -540,6 +545,8 @@ func talk():
 		talk_scene = preload("res://scenes/ui/GunTraderTalk.tscn")
 	elif nearest_npc.is_in_group("ToolTrader"):
 		talk_scene = preload("res://scenes/ui/ToolTraderTalk.tscn")
+	elif nearest_npc.is_in_group("AllyWar"):
+		talk_scene = preload("res://scenes/ui/AllyWarTalk.tscn")
 	elif nearest_npc.is_in_group("AidTrader"):
 		talk_scene = preload("res://scenes/ui/AidTraderTalk.tscn")
 	else:

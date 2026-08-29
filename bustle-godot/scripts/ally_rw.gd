@@ -106,7 +106,6 @@ func _physics_process(delta):
 		var target_dir = global_position.direction_to(target.global_position)
 		rotation = target_dir.angle() + PI/2.0
 	else:
-		# Если нет цели — смотрим на игрока
 		if can_see_player:
 			var dir = global_position.direction_to(player.global_position)
 			rotation = dir.angle() + PI/2.0
@@ -126,9 +125,9 @@ func _physics_process(delta):
 	if target and target_distance < attack_range:
 		reaction_timer += delta
 		if reaction_timer >= reaction_delay:
-			if not is_shooting:
-				is_shooting = true
-				Torso_sprite.play("ShootUzi")
+			# ВСЕГДА ставим ShootUzi при стрельбе
+			Torso_sprite.play("ShootUzi")
+			is_shooting = true
 			
 			shoot_timer += delta
 			if shoot_timer >= fire_rate and ammo > 0:
@@ -136,6 +135,11 @@ func _physics_process(delta):
 				shoot()
 			elif ammo <= 0:
 				reload()
+		else:
+			# Если реакция ещё не прошла — показываем LarpUzi
+			if is_shooting:
+				is_shooting = false
+				Torso_sprite.play("LarpUzi")
 	else:
 		reaction_timer = 0.0
 		if is_shooting:
@@ -172,7 +176,6 @@ func reload():
 	ammo = max_ammo
 	is_reloading = false
 	Torso_sprite.play("LarpUzi")
-
 
 func update_hp_color():
 	var health_percent = float(stats.health) / float(stats.max_health)

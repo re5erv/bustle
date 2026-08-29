@@ -11,7 +11,7 @@ region = Rect2(120, 540, 60, 60)
 atlas = ExtResource("1_n8no0")
 region = Rect2(180, 540, 60, 60)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fqsba"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xymk"]
 atlas = ExtResource("2_8xymk")
 region = Rect2(0, 0, 28, 40)
 
@@ -59,7 +59,7 @@ region = Rect2(270, 90, 30, 30)
 atlas = ExtResource("1_n8no0")
 region = Rect2(270, 120, 30, 30)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqsba"]
 atlas = ExtResource("1_n8no0")
 region = Rect2(0, 120, 30, 30)
 
@@ -200,7 +200,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fqsba")
+"texture": SubResource("AtlasTexture_8xymk")
 }],
 "loop": 1,
 "name": &"Dead",
@@ -256,7 +256,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tuyoq")
+"texture": SubResource("AtlasTexture_fqsba")
 }],
 "loop": 1,
 "name": &"Larp",

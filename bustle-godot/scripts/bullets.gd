@@ -65,21 +65,12 @@ func _on_hit_area_body_entered(body):
 			body.play_hit_sound()
 			
 	elif body.is_in_group("vincible"):
-		# Если пуля вражеская — не делаем игрока виновным
-		if not enemy_bullet:
-			if body.has_method("die"):
-				body.die()
-			# Или вызываем take_damage с флагом
 		if body.has_method("take_damage"):
-			body.take_damage(10, enemy_bullet)
+			body.take_damage(100, enemy_bullet)
 		if body.has_method("play_hit_sound"):
 			body.play_hit_sound()
 
 	elif body.is_in_group("friendlies"):
-		# Если пуля вражеская — не делаем игрока виновным
-		if not enemy_bullet:
-			if body.has_method("die"):
-				body.die()
 		if body.has_method("take_damage"):
 			body.take_damage(10, enemy_bullet)
 		if body.has_method("play_hit_sound"):

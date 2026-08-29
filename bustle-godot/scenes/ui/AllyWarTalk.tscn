@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cl0kapj0op3sn"]
+
+[ext_resource type="Script" uid="uid://bv1jmn0ptl8ii" path="res://scripts/barwartalk.gd" id="1_6aavd"]
+[ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="2_6aavd"]
+[ext_resource type="Texture2D" uid="uid://6floronaqeti" path="res://textures/basetexs/Faces/BrWar.png" id="3_bt45g"]
+
+[node name="BarWarTalk" type="CanvasLayer" unique_id=631655495]
+
+[node name="Control" type="Control" parent="." unique_id=1146913760]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6aavd")
+
+[node name="ShopName" type="Label" parent="Control" unique_id=1656049673]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -62.5
+offset_top = 466.0
+offset_right = 62.5
+offset_bottom = 509.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_6aavd")
+theme_override_font_sizes/font_size = 50
+text = "- You're safe sir"
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1052203699]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2901961, 0.2901961, 0.2901961, 0.25882354)
+
+[node name="Exit" type="Button" parent="Control" unique_id=1074579129]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -105.0
+offset_right = 120.0
+offset_bottom = -57.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_6aavd")
+theme_override_font_sizes/font_size = 35
+text = "- Thank you"
+
+[node name="TraderFace" type="VBoxContainer" parent="Control" unique_id=1188560555]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -245.0
+offset_top = -279.0
+offset_right = -22.0
+offset_bottom = -239.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Face" type="Sprite2D" parent="Control/TraderFace" unique_id=1873912095]
+position = Vector2(109, 156)
+texture = ExtResource("3_bt45g")
+
+[node name="TraderName" type="Label" parent="Control/TraderFace" unique_id=2142337282]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_6aavd")
+theme_override_font_sizes/font_size = 35
+text = "Military"
+horizontal_alignment = 1

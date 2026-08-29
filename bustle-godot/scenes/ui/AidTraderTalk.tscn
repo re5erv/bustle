@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ct4v0bhvh0eeb"]
 
-[ext_resource type="Script" uid="uid://838w3rqgeav8" path="res://scripts/foodshop.gd" id="1_op7l0"]
+[ext_resource type="Script" uid="uid://din8ntf6q2bj7" path="res://scripts/aidshop.gd" id="1_op7l0"]
 [ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="2_epgxl"]
 [ext_resource type="Texture2D" uid="uid://c685ksekcumlr" path="res://textures/basetexs/AidButton.png" id="3_op7l0"]
 [ext_resource type="Texture2D" uid="uid://byy0jbu6viydc" path="res://textures/basetexs/Faces/Trader.png" id="4_5c36x"]
