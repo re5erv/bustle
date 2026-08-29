@@ -39,5 +39,5 @@ func die():
 	timber.rotation = global_rotation
 	get_parent().add_child(timber)
 	
-	await get_tree().create_timer(1.5).timeout
+	
 	queue_free()

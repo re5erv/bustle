@@ -54,6 +54,7 @@ FoodTrader=""
 AidTrader=""
 enemie=""
 vincible=""
+friendlies=""
 
 [input]
 

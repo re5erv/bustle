@@ -4,13 +4,13 @@ extends Control
 @onready var face_sprite = $TraderFace/Face
 
 var player = null
-var face_number = 1  # ← СНАЧАЛА 1, НО ПОТОМ ПЕРЕЗАПИШЕТСЯ
+var face_number = 1
 
 func _ready():
 	process_mode = PROCESS_MODE_ALWAYS
 	
 	# face_number УЖЕ ПЕРЕЗАПИСАН до вызова _ready()
-	print("face_number в _ready: ", face_number)  # ← БУДЕТ 2 ИЛИ 3
+	print("face_number в _ready: ", face_number)
 	
 	player = get_tree().get_first_node_in_group("player")
 	

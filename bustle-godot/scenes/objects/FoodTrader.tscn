@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://drog36t1rbsyq"]
 
+[ext_resource type="Script" uid="uid://dhr4u08363vo6" path="res://scripts/vinciblebody.gd" id="1_dchdc"]
 [ext_resource type="Texture2D" uid="uid://q1gayqqswmvo" path="res://textures/basetexs/BarCivil.png" id="4_6nmok"]
 [ext_resource type="Texture2D" uid="uid://txcri55ymj5f" path="res://textures/basetexs/DeadRC.png" id="5_bqmnh"]
 [ext_resource type="AudioStream" uid="uid://dpt17xgvon3kl" path="res://sounds/UziShoot.mp3" id="6_68hts"]
@@ -8,7 +9,6 @@
 [ext_resource type="AudioStream" uid="uid://bryx0wqboh5sk" path="res://sounds/Collision.mp3" id="9_uc1vi"]
 [ext_resource type="Script" uid="uid://t3ufalcwpww5" path="res://scripts/stats.gd" id="10_ftsv7"]
 [ext_resource type="AudioStream" uid="uid://r4uj5heiku57" path="res://sounds/Empty1.mp3" id="11_xwtaq"]
-[ext_resource type="Script" uid="uid://dbtjtsepxdbcb" path="res://scripts/holster.gd" id="12_mu53m"]
 [ext_resource type="AudioStream" uid="uid://cphap6g0jqn76" path="res://sounds/Cash.mp3" id="13_bpghf"]
 [ext_resource type="AudioStream" uid="uid://0lyrvgvrndgs" path="res://sounds/HitShot.mp3" id="14_2xiav"]
 [ext_resource type="AudioStream" uid="uid://bu8i0rxblpv28" path="res://sounds/Step.mp3" id="16_cqq3p"]
@@ -589,10 +589,10 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="Trader" type="CharacterBody2D" unique_id=697022508 groups=["FoodTrader", "talkative"]]
-z_index = 1
+[node name="Trader" type="CharacterBody2D" unique_id=697022508 groups=["FoodTrader", "talkative", "vincible"]]
 collision_layer = 2
 collision_mask = 3
+script = ExtResource("1_dchdc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1611413304 groups=["player"]]
 rotation = -1.5707964
@@ -627,9 +627,6 @@ script = ExtResource("10_ftsv7")
 [node name="Empty" type="AudioStreamPlayer" parent="." unique_id=1062824003]
 stream = ExtResource("11_xwtaq")
 volume_db = -5.474
-
-[node name="Holster" type="Node" parent="." unique_id=1091609429]
-script = ExtResource("12_mu53m")
 
 [node name="Cash" type="AudioStreamPlayer" parent="." unique_id=1020809995]
 stream = ExtResource("13_bpghf")

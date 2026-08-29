@@ -15,13 +15,6 @@ func _ready():
 	Torso_sprite.play("Larp")
 	Legs_sprite.play("Larp")
 
-func take_damage(dmg):
-	if dead:
-		return
-	stats.health -= dmg
-	update_hp_color()
-	if stats.health <= 0:
-		die()
 
 func update_hp_color():
 	var health_percent = float(stats.health) / float(stats.max_health)
@@ -29,7 +22,15 @@ func update_hp_color():
 	Torso_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
 	Legs_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
 
-func die():
+func take_damage(dmg, from_enemy = false):
+	if dead:
+		return
+	stats.health -= dmg
+	update_hp_color()
+	if stats.health <= 0:
+		die(from_enemy)
+
+func die(from_enemy = false):
 	if dead:
 		return
 	dead = true
@@ -42,11 +43,12 @@ func die():
 	if collision:
 		collision.queue_free()
 	
-	# Меняем innocent у игрока
-	var players = get_tree().get_nodes_in_group("player")
-	for player in players:
-		if player.has_method("set_innocent"):
-			player.set_innocent(false)
+	# Если убил не враг — делаем игрока виновным
+	if not from_enemy:
+		var players = get_tree().get_nodes_in_group("player")
+		for player in players:
+			if player.has_method("set_innocent"):
+				player.set_innocent(false)
 
 func play_hit_sound():
 	$HitShot.play()

@@ -10,6 +10,7 @@ var start_pos: Vector2
 var can_hit = true
 var current_dir: float = 0
 var wobble_timer: float = 0.0
+var enemy_bullet = false  # ← НОВАЯ ПЕРЕМЕННАЯ
 
 func _ready():
 	global_position = pos
@@ -26,17 +27,14 @@ func _ready():
 func _physics_process(delta):
 	var distance_traveled = global_position.distance_to(start_pos)
 	
-	# Первые 150 единиц летим прямо
 	if distance_traveled < 150:
 		current_dir = dir
 	else:
-		# После 150 начинается разброс
 		wobble_timer += delta
 		if wobble_timer >= 0.05:
 			wobble_timer = 0.0
 			current_dir += randf_range(-0.05, 0.05)
 		
-		# Ограничиваем отклонение
 		current_dir = clamp(current_dir, dir - 0.2, dir + 0.2)
 	
 	rotation = current_dir
@@ -67,8 +65,23 @@ func _on_hit_area_body_entered(body):
 			body.play_hit_sound()
 			
 	elif body.is_in_group("vincible"):
+		# Если пуля вражеская — не делаем игрока виновным
+		if not enemy_bullet:
+			if body.has_method("die"):
+				body.die()
+			# Или вызываем take_damage с флагом
 		if body.has_method("take_damage"):
-			body.take_damage(10)
+			body.take_damage(10, enemy_bullet)
+		if body.has_method("play_hit_sound"):
+			body.play_hit_sound()
+
+	elif body.is_in_group("friendlies"):
+		# Если пуля вражеская — не делаем игрока виновным
+		if not enemy_bullet:
+			if body.has_method("die"):
+				body.die()
+		if body.has_method("take_damage"):
+			body.take_damage(10, enemy_bullet)
 		if body.has_method("play_hit_sound"):
 			body.play_hit_sound()
 	
@@ -89,8 +102,11 @@ func _on_hit_area_area_entered(area):
 	var parent = area.get_parent()
 	
 	if parent and parent.is_in_group("vincible"):
+		if not enemy_bullet:
+			if parent.has_method("die"):
+				parent.die()
 		if parent.has_method("take_damage"):
-			parent.take_damage(10)
+			parent.take_damage(10, enemy_bullet)
 		if parent.has_method("play_hit_sound"):
 			parent.play_hit_sound()
 	

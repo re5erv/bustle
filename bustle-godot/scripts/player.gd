@@ -4,6 +4,9 @@ extends CharacterBody2D
 @export var strafe_speed = 100
 @export var innocent: bool = true
 @onready var stats = $Stats
+@export var satisfied: bool = true  # для дебага
+var hunger_timer = 0.0
+var hunger_interval = 10.0  # каждые 10 секунд -1 голод
 
 @onready var Legs_sprite = $Torso/Legs
 @onready var Torso_sprite = $Torso
@@ -52,7 +55,8 @@ func _ready():
 	Torso_sprite.play("Larp")
 	Legs_sprite.play("Larp")
 	stats.current_weapon = ""
-
+	stats.hunger = 100
+	
 func _process(_delta):
 	if dead:
 		return
@@ -125,6 +129,14 @@ func _physics_process(_delta):
 					empty_sound.play()
 					await get_tree().create_timer(0.3).timeout
 					is_empty_sound_playing = false
+	if not dead and satisfied:
+		hunger_timer += _delta
+		if hunger_timer >= hunger_interval:
+			hunger_timer = 0.0
+			stats.hunger -= 1
+			if stats.hunger <= 0:
+				stats.hunger = 0
+				die()
 
 func toggle_holster():
 	if is_holster_animating:
@@ -511,8 +523,6 @@ func talk():
 	
 	if not nearest_npc:
 		return
-	if nearest_npc.has_method("is_alive") and not nearest_npc.is_alive():
-		return
 	
 	var face_number = 1
 	var face_node = nearest_npc.get_node_or_null("Face")
@@ -536,7 +546,6 @@ func talk():
 		return
 	
 	var talk_ui = talk_scene.instantiate()
-# Ищем Control внутри CanvasLayer
 	var control = talk_ui.get_node("Control")
 	if control:
 		control.face_number = face_number
@@ -545,7 +554,8 @@ func talk():
 func play_talk_sound():
 	$TalkSound.play()
 
-
+func play_error_sound():
+	$Error.play()
 
 
 func set_innocent(value):

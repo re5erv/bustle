@@ -18,6 +18,7 @@
 [ext_resource type="AudioStream" uid="uid://bu8i0rxblpv28" path="res://sounds/Step.mp3" id="16_e561f"]
 [ext_resource type="AudioStream" uid="uid://c4gptqxa62jtg" path="res://sounds/TalkSound.mp3" id="17_rf5e2"]
 [ext_resource type="AudioStream" uid="uid://deta5kwo30wyn" path="res://sounds/Siren.mp3" id="18_rgeqi"]
+[ext_resource type="AudioStream" uid="uid://cjgfjj0h477vq" path="res://sounds/Error.mp3" id="19_8n1dp"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
 radius = 6.0
@@ -675,3 +676,7 @@ stream = ExtResource("17_rf5e2")
 
 [node name="Siren" type="AudioStreamPlayer" parent="." unique_id=753084279]
 stream = ExtResource("18_rgeqi")
+
+[node name="Error" type="AudioStreamPlayer" parent="." unique_id=1729526554]
+process_mode = 3
+stream = ExtResource("19_8n1dp")

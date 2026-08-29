@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" format=3 uid="uid://bqcbp88n16rdu"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://c0wru616crj1d"]
 
 [ext_resource type="Texture2D" uid="uid://ds6mwf0ir3ej" path="res://textures/basetexs/BasWar.png" id="1_n8no0"]
 [ext_resource type="Texture2D" uid="uid://cnm5n7p1mti2c" path="res://textures/basetexs/DeadSW.png" id="2_njq60"]
