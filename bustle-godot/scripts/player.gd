@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @export var move_speed = 120
 @export var strafe_speed = 100
+@export var innocent: bool = true
 @onready var stats = $Stats
 
 @onready var Legs_sprite = $Torso/Legs
@@ -27,6 +28,8 @@ var zoom_step = 0.1
 var dead = false
 var shoot_timer = 0.0
 var fire_rate = 0.08
+
+var siren_played = false
 
 var is_reloading = false
 var can_axe_attack = true
@@ -508,8 +511,9 @@ func talk():
 	
 	if not nearest_npc:
 		return
+	if nearest_npc.has_method("is_alive") and not nearest_npc.is_alive():
+		return
 	
-	# Получаем лицо NPC
 	var face_number = 1
 	var face_node = nearest_npc.get_node_or_null("Face")
 	if face_node:
@@ -540,3 +544,13 @@ func talk():
 
 func play_talk_sound():
 	$TalkSound.play()
+
+
+
+
+func set_innocent(value):
+	innocent = value
+	if not siren_played and not innocent:
+		siren_played = true
+		$Siren.play()
+	print("innocent = ", innocent)

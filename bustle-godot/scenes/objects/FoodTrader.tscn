@@ -589,7 +589,7 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="Trader" type="CharacterBody2D" unique_id=697022508 groups=["player"]]
+[node name="Trader" type="CharacterBody2D" unique_id=697022508 groups=["FoodTrader", "talkative"]]
 z_index = 1
 collision_layer = 2
 collision_mask = 3

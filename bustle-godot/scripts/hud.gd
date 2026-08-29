@@ -63,7 +63,7 @@ func update_hud():
 		icon_path = "res://textures/basetexs/TimberIC.png"
 	
 	else:
-		weapon_name = "Empty"
+		weapon_name = ""
 		ammo_text = ": " + str(stats.ammo_in_pocket)
 		icon_path = ""
 	

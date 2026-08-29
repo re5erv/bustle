@@ -65,6 +65,12 @@ func _on_hit_area_body_entered(body):
 			body.take_damage(10)
 		if body.has_method("play_hit_sound"):
 			body.play_hit_sound()
+			
+	elif body.is_in_group("vincible"):
+		if body.has_method("take_damage"):
+			body.take_damage(10)
+		if body.has_method("play_hit_sound"):
+			body.play_hit_sound()
 	
 	else:
 		var players = get_tree().get_nodes_in_group("player")
@@ -81,7 +87,14 @@ func _on_hit_area_area_entered(area):
 	can_hit = false
 	
 	var parent = area.get_parent()
-	if parent and parent.is_in_group("enemies"):
+	
+	if parent and parent.is_in_group("vincible"):
+		if parent.has_method("take_damage"):
+			parent.take_damage(10)
+		if parent.has_method("play_hit_sound"):
+			parent.play_hit_sound()
+	
+	elif parent and parent.is_in_group("enemies"):
 		if parent.has_method("take_damage"):
 			parent.take_damage(10)
 		if parent.has_method("play_hit_sound"):

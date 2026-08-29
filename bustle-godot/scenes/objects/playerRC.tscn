@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://f0es2bbvavqt" path="res://scenes/ui/hudlayer.tscn" id="15_nsted"]
 [ext_resource type="AudioStream" uid="uid://bu8i0rxblpv28" path="res://sounds/Step.mp3" id="16_e561f"]
 [ext_resource type="AudioStream" uid="uid://c4gptqxa62jtg" path="res://sounds/TalkSound.mp3" id="17_rf5e2"]
+[ext_resource type="AudioStream" uid="uid://deta5kwo30wyn" path="res://sounds/Siren.mp3" id="18_rgeqi"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
 radius = 6.0
@@ -671,3 +672,6 @@ stream = ExtResource("16_e561f")
 [node name="TalkSound" type="AudioStreamPlayer" parent="." unique_id=1167551419]
 process_mode = 3
 stream = ExtResource("17_rf5e2")
+
+[node name="Siren" type="AudioStreamPlayer" parent="." unique_id=753084279]
+stream = ExtResource("18_rgeqi")

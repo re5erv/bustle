@@ -53,6 +53,7 @@ GunTrader=""
 FoodTrader=""
 AidTrader=""
 enemie=""
+vincible=""
 
 [input]
 

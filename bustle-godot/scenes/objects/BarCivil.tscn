@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://245ybn0g6tqk"]
 
 [ext_resource type="Texture2D" uid="uid://q1gayqqswmvo" path="res://textures/basetexs/BarCivil.png" id="1_0qtiq"]
+[ext_resource type="Script" uid="uid://dhr4u08363vo6" path="res://scripts/vinciblebody.gd" id="1_etjro"]
 [ext_resource type="Texture2D" uid="uid://txcri55ymj5f" path="res://textures/basetexs/DeadRC.png" id="2_etjro"]
 [ext_resource type="AudioStream" uid="uid://dpt17xgvon3kl" path="res://sounds/UziShoot.mp3" id="3_y3rja"]
 [ext_resource type="AudioStream" uid="uid://7dtrtvghwy08" path="res://sounds/UziReload.mp3" id="4_2ci06"]
@@ -589,10 +590,10 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="Civil" type="CharacterBody2D" unique_id=697022508 groups=["Civil", "enemie", "talkative"]]
-z_index = 1
+[node name="Civil" type="CharacterBody2D" unique_id=697022508 groups=["Civil", "talkative", "vincible"]]
 collision_layer = 2
 collision_mask = 3
+script = ExtResource("1_etjro")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1611413304 groups=["player"]]
 rotation = -1.5707964
