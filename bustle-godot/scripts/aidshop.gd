@@ -27,8 +27,9 @@ func _on_buy_food_pressed():
 		return
 	if player.stats.moneys >= 30:
 		player.stats.moneys -= 30
-		player.stats.hunger = min(player.stats.health + 50, 100)
+		player.stats.health = min(player.stats.health + 50, 100)
 		player.play_cash_sound()
+		player.update_hp_color()
 	else:
 		print("Недостаточно денег!")
 		player.play_error_sound()

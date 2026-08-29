@@ -105,6 +105,7 @@ func _physics_process(delta):
 	if target:
 		var target_dir = global_position.direction_to(target.global_position)
 		rotation = target_dir.angle() + PI/2.0
+		
 	else:
 		if can_see_player:
 			var dir = global_position.direction_to(player.global_position)
@@ -147,6 +148,7 @@ func _physics_process(delta):
 			Torso_sprite.play("LarpUzi")
 		velocity = Vector2.ZERO
 		move_and_slide()
+		
 
 func shoot():
 	ammo -= 1
