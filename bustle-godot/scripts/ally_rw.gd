@@ -168,6 +168,7 @@ func shoot():
 	bullet.visible = true
 	bullet.pos = shoot_pos.global_position
 	bullet.dir = rotation
+	bullet.enemy_bullet = true
 	get_parent().add_child(bullet)
 	
 	shoot_sound.play()
@@ -212,11 +213,12 @@ func die(from_enemy = false):
 		collision.queue_free()
 	
 	# Если убил не враг — делаем игрока виновным
+	# Если убил не враг — делаем игрока виновным
 	if not from_enemy:
 		var players = get_tree().get_nodes_in_group("player")
-		for player in players:
-			if player.has_method("set_innocent"):
-				player.set_innocent(false)
+		for p in players:
+			if p.has_method("set_innocent"):
+				p.set_innocent(false)
 			
 
 func play_hit_sound():

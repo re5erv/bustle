@@ -601,6 +601,7 @@ z_index = 1
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_g0usk")
+satisfied = false
 
 [node name="AxeHolster" type="Sprite2D" parent="." unique_id=1233121640]
 z_index = 2

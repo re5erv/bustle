@@ -2,9 +2,11 @@ extends CharacterBody2D
 
 @export var move_speed = 120
 @export var strafe_speed = 100
+@export var time_played = 0.0
 @export var innocent: bool = true
 @onready var stats = $Stats
-@export var satisfied: bool = true  # для дебага
+@export var satisfied: bool = true
+@export var military: bool = false
 var hunger_timer = 0.0
 var hunger_interval = 10.0  # каждые 10 секунд -1 голод
 
@@ -63,10 +65,11 @@ func _ready():
 	
 func _process(_delta):
 	
-	var fps = Engine.get_frames_per_second()
+	
 	#print("FPS: ", fps)
 	if dead:
 		return
+	time_played += _delta
 	var mouse_angle = global_position.direction_to(get_global_mouse_position()).angle()
 	rotation = mouse_angle + PI/2.0
 
@@ -533,8 +536,12 @@ func talk():
 		return
 	
 	# Проверяем, можно ли говорить с этим NPC
-	if nearest_npc.is_in_group("AllyWar") and not innocent:
+	if (nearest_npc.is_in_group("AllyWar") or nearest_npc.is_in_group("Recruiter")) and not innocent:
 		print("Вы виновны! Военные не будут с вами говорить.")
+		return
+	
+	if nearest_npc.is_in_group("Recruiter") and military:
+		print("Ты уже военный, вербовщик тебе не нужен.")
 		return
 	
 	var face_number = 1
@@ -557,6 +564,8 @@ func talk():
 		talk_scene = preload("res://scenes/ui/ToolTraderTalk.tscn")
 	elif nearest_npc.is_in_group("AllyWar"):
 		talk_scene = preload("res://scenes/ui/AllyWarTalk.tscn")
+	elif nearest_npc.is_in_group("Recruiter"):
+		talk_scene = preload("res://scenes/ui/RecruiterTalk.tscn")
 	elif nearest_npc.is_in_group("AidTrader"):
 		talk_scene = preload("res://scenes/ui/AidTraderTalk.tscn")
 	else:

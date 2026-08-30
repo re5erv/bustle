@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bf7qttpr5chm3"]
 
-[ext_resource type="Script" uid="uid://838w3rqgeav8" path="res://scripts/foodshop.gd" id="1_dodha"]
+[ext_resource type="Script" uid="uid://c3mv2k84f3ovh" path="res://scenes/ui/recruit.gd" id="1_ynabt"]
 [ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="2_exvaj"]
 [ext_resource type="Texture2D" uid="uid://umpuk3j50g50" path="res://textures/basetexs/FoodButton.png" id="3_mxli6"]
 [ext_resource type="Texture2D" uid="uid://crh5n17a3e1j2" path="res://textures/basetexs/Contract.png" id="3_ynabt"]
@@ -17,7 +17,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_dodha")
+script = ExtResource("1_ynabt")
 
 [node name="ColorRect" type="ColorRect" parent="Control" unique_id=2043973972]
 layout_mode = 1

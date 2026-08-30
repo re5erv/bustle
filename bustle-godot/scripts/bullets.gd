@@ -10,7 +10,7 @@ var start_pos: Vector2
 var can_hit = true
 var current_dir: float = 0
 var wobble_timer: float = 0.0
-var enemy_bullet = false  # ← НОВАЯ ПЕРЕМЕННАЯ
+var enemy_bullet = false  
 
 func _ready():
 	global_position = pos

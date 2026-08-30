@@ -4,7 +4,7 @@ extends Control
 @onready var f_num = $VBoxContainer3/Fnumb
 @onready var m_num = $VBoxContainer3/Mnumb
 @onready var b_num = $VBoxContainer3/Bnumb
-
+@onready var time_label = $Time/TimeL
 @onready var wname = $ItemName/Name
 @onready var wbullets = $ItemName/Bullets
 @onready var wtitle = $ItemName/Title
@@ -28,6 +28,11 @@ func update_hud():
 	h_num.text = ": " + str(stats.health)
 	f_num.text = ": " + str(stats.hunger)
 	m_num.text = ": " + str(stats.moneys)
+	
+	var time_seconds = int(player.time_played)  # ← преобразование здесь
+	var minutes = floor(time_seconds / 60)
+	var seconds = time_seconds % 60
+	time_label.text = "%02d:%02d" % [minutes, seconds]
 	
 	var weapon_name = ""
 	var ammo_text = ": 0"

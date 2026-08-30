@@ -113,6 +113,30 @@ theme_override_font_sizes/font_size = 11
 text = "Good choise"
 horizontal_alignment = 1
 
+[node name="Time" type="VBoxContainer" parent="." unique_id=832395240]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -56.5
+offset_top = -635.0
+offset_right = 56.5
+offset_bottom = -531.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TimeL" type="Label" parent="Time" unique_id=1752921818]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.7294118)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_l20r4")
+theme_override_font_sizes/font_size = 30
+text = "00:00"
+horizontal_alignment = 1
+
 [node name="VBoxContainer3" type="VBoxContainer" parent="." unique_id=781865350]
 layout_mode = 1
 anchors_preset = 2

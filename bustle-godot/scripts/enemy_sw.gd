@@ -14,6 +14,7 @@ extends CharacterBody2D
 @onready var bullet_scene = preload("res://scenes/objects/Bullet.tscn")
 @onready var liner_scene = preload("res://scenes/objects/Liner.tscn")
 @onready var stats = $Stats
+var from_enemy = false
 
 var player = null
 var shoot_timer = 0.0
@@ -174,6 +175,13 @@ func reload():
 	is_reloading = false
 	Torso_sprite.play("LarpUzi")
 
+
+func update_hp_color():
+	var health_percent = float(stats.health) / float(stats.max_health)
+	var red_intensity = 0.1 + (1.0 - health_percent) * 0.5
+	Torso_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
+	Legs_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
+
 func take_damage(dmg):
 	if dead:
 		return
@@ -181,12 +189,6 @@ func take_damage(dmg):
 	update_hp_color()
 	if stats.health <= 0:
 		die()
-
-func update_hp_color():
-	var health_percent = float(stats.health) / float(stats.max_health)
-	var red_intensity = 0.1 + (1.0 - health_percent) * 0.5
-	Torso_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
-	Legs_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
 
 func die():
 	if dead:
@@ -200,6 +202,14 @@ func die():
 	var collision = get_node_or_null("CollisionShape2D")
 	if collision:
 		collision.queue_free()
+	
+	# За убийство врага даём деньги игроку (если он военный)
+	var players = get_tree().get_nodes_in_group("player")
+	# За убийство врага даём деньги игроку (если он военный)
+	for p in players:
+		if p.military:  # ← прямое обращение к переменной
+			p.stats.moneys += 30
+			print("+30$ за убийство врага!")
 		
 func play_hit_sound():
 	$HitShot.play()
