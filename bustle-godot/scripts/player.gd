@@ -64,7 +64,7 @@ func _ready():
 func _process(_delta):
 	
 	var fps = Engine.get_frames_per_second()
-	print("FPS: ", fps)
+	#print("FPS: ", fps)
 	if dead:
 		return
 	var mouse_angle = global_position.direction_to(get_global_mouse_position()).angle()
