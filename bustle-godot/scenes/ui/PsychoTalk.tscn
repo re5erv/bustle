@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dpq64huyc7b2e"]
 
-[ext_resource type="Script" uid="uid://bxddyag28k1lk" path="res://scenes/ui/psychotalk.gd" id="1_dpnub"]
+[ext_resource type="Script" uid="uid://bxddyag28k1lk" path="res://scripts/psychotalk.gd" id="1_dpnub"]
 [ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="2_dpnub"]
 [ext_resource type="Texture2D" uid="uid://d1ittj1u1oq0i" path="res://textures/basetexs/Faces/Psycho.png" id="3_6vw63"]
 

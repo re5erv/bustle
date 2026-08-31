@@ -99,4 +99,4 @@ wait_time = 0.2
 [node name="Boom" type="AudioStreamPlayer2D" parent="." unique_id=1946879610]
 process_mode = 3
 stream = ExtResource("4_u0fhi")
-max_distance = 100.0
+max_distance = 500.0

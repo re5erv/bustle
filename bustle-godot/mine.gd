@@ -13,10 +13,11 @@ func _ready():
 func _on_body_entered(body):
 	if exploded:
 		return
-	if body.is_in_group("player") or body.is_in_group("enemies") or body.is_in_group("friendlies"):
-		print("niggergs")
+	if body.is_in_group("player") or body.is_in_group("enemies") or body.is_in_group("friendlies") or body.is_in_group("Psycho") or body.is_in_group("vincible"):
+		print("nipgergs")
 		victim = body
 		explode()
+
 
 func explode():
 	exploded = true
@@ -25,9 +26,11 @@ func explode():
 	
 	await get_tree().create_timer(0.3).timeout
 	
-	# Убиваем того, кто наступил
-	if victim and victim.has_method("die"):
-		victim.die()
+	if victim:
+		if victim.is_in_group("player"):
+			victim.die()  # игрок умирает без параметров
+		else:
+			victim.die(true)  # остальные с параметром
 	
 	timer.start()
 

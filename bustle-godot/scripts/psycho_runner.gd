@@ -48,6 +48,8 @@ func _physics_process(_delta):
 	Legs_sprite.play("Walk")
 	
 	if distance < 30:
+		player.play_psycho_sound()
+		player.play_dead_sound()
 		player.die()
 
 func take_damage(dmg, _from_enemy = false):

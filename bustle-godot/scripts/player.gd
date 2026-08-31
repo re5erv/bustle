@@ -595,12 +595,14 @@ func talk():
 	
 	
 	var talk_ui = talk_scene.instantiate()
-	add_child(talk_ui)  # ← сначала добавляем
+	add_child(talk_ui)
 
-	if is_psycho:
-		var control = talk_ui.get_node("Control")
-		if control:
-			control.psycho_npc = nearest_npc
+	var talk_control = talk_ui.get_node("Control")
+	if talk_control:
+		talk_control.face_number = face_number
+	
+		if is_psycho:
+			talk_control.psycho_npc = nearest_npc
 
 	var control = talk_ui.get_node("Control")
 	if control:

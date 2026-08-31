@@ -127,7 +127,7 @@ func _physics_process(delta):
 	var target_distance = 0
 	
 	# Если психопат виден и находится между игроком и союзником
-	var should_shoot_psycho = false
+
 	if visible_psycho:
 		# Проверяем, не стоит ли игрок перед психопатом
 		var player_in_front = false
