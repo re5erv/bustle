@@ -48,6 +48,8 @@ func die(from_enemy = false):
 		var players = get_tree().get_nodes_in_group("player")
 		for player in players:
 			if player.has_method("set_innocent"):
+				player.stats.total_kills += 1
+				print("убил мирного игрок")
 				player.set_innocent(false)
 
 func play_hit_sound():

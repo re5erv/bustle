@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhr4u08363vo6" path="res://scripts/vinciblebody.gd" id="1_ye5l6"]
 [ext_resource type="Texture2D" uid="uid://q1gayqqswmvo" path="res://textures/basetexs/BarCivil.png" id="2_1wvv2"]
-[ext_resource type="Texture2D" uid="uid://txcri55ymj5f" path="res://textures/basetexs/DeadRC.png" id="3_csixd"]
+[ext_resource type="Texture2D" uid="uid://txcri55ymj5f" path="res://textures/basetexs/Deads/DeadRC.png" id="3_csixd"]
 [ext_resource type="AudioStream" uid="uid://dpt17xgvon3kl" path="res://sounds/UziShoot.mp3" id="4_tax4n"]
 [ext_resource type="AudioStream" uid="uid://7dtrtvghwy08" path="res://sounds/UziReload.mp3" id="5_tdc7y"]
 [ext_resource type="AudioStream" uid="uid://ewj77tvclkt" path="res://sounds/ProAxe.mp3" id="6_xa80b"]

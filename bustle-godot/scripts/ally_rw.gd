@@ -212,13 +212,13 @@ func die(from_enemy = false):
 	if collision:
 		collision.queue_free()
 	
-	# Если убил не враг — делаем игрока виновным
-	# Если убил не враг — делаем игрока виновным
 	if not from_enemy:
 		var players = get_tree().get_nodes_in_group("player")
 		for p in players:
 			if p.has_method("set_innocent"):
 				p.set_innocent(false)
+				p.stats.total_kills += 1
+				print("игрок убил союзника")
 			
 
 func play_hit_sound():

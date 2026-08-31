@@ -1,0 +1,266 @@
+[gd_scene format=3 uid="uid://0va6f5du8exh"]
+
+[ext_resource type="Script" uid="uid://001tw1o411pq" path="res://scripts/gunshop.gd" id="1_smcg4"]
+[ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="2_po4yr"]
+[ext_resource type="Texture2D" uid="uid://ysnsgw22jxca" path="res://textures/basetexs/KHCinderIC.png" id="3_cj1nx"]
+[ext_resource type="Texture2D" uid="uid://cqkkgh7pjmgfa" path="res://textures/basetexs/BulletsButton.png" id="4_ve05g"]
+[ext_resource type="Texture2D" uid="uid://umpuk3j50g50" path="res://textures/basetexs/FoodButton.png" id="5_jiwyp"]
+[ext_resource type="Texture2D" uid="uid://3ryobj4im02i" path="res://textures/basetexs/Faces/Barbar2.png" id="6_smcg4"]
+
+[node name="FoodShop" type="CanvasLayer" unique_id=631655495]
+
+[node name="Control" type="Control" parent="." unique_id=1146913760]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_smcg4")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=2043973972]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2901961, 0.2901961, 0.2901961, 0.25882354)
+
+[node name="ShopName" type="Label" parent="Control" unique_id=1656049673]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -62.5
+offset_top = 88.0
+offset_right = 62.5
+offset_bottom = 131.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_po4yr")
+theme_override_font_sizes/font_size = 50
+text = "Shop"
+horizontal_alignment = 1
+
+[node name="Gun" type="Panel" parent="Control" unique_id=1284720179]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -223.0
+offset_top = -160.0
+offset_right = -23.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Gun" unique_id=1197744927]
+position = Vector2(100, 100)
+scale = Vector2(4, 4)
+texture = ExtResource("3_cj1nx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Gun" unique_id=842679372]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -159.5
+offset_top = 6.0
+offset_right = 159.5
+offset_bottom = 143.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ObjectName" type="Label" parent="Control/Gun/VBoxContainer" unique_id=312272140]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_po4yr")
+theme_override_font_sizes/font_size = 35
+text = "KH-9 Cinder"
+horizontal_alignment = 1
+
+[node name="ObjectName2" type="Label" parent="Control/Gun/VBoxContainer" unique_id=1332830382]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_po4yr")
+theme_override_font_sizes/font_size = 35
+text = "Machine pistol"
+horizontal_alignment = 1
+
+[node name="ObjectName3" type="Label" parent="Control/Gun/VBoxContainer" unique_id=1488853817]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_po4yr")
+theme_override_font_sizes/font_size = 35
+text = "Cost: 100 $"
+horizontal_alignment = 1
+
+[node name="Bullets" type="Panel" parent="Control" unique_id=2079434504]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 20.0
+offset_top = -160.0
+offset_right = 220.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Bullets" unique_id=486388914]
+position = Vector2(100, 100)
+scale = Vector2(4, 4)
+texture = ExtResource("4_ve05g")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Bullets" unique_id=1282651898]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -159.5
+offset_top = 6.0
+offset_right = 159.5
+offset_bottom = 143.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ObjectName" type="Label" parent="Control/Bullets/VBoxContainer" unique_id=1470998280]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_po4yr")
+theme_override_font_sizes/font_size = 35
+text = "9х19mm"
+horizontal_alignment = 1
+
+[node name="ObjectName2" type="Label" parent="Control/Bullets/VBoxContainer" unique_id=1311422814]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_po4yr")
+theme_override_font_sizes/font_size = 35
+text = "x64"
+horizontal_alignment = 1
+
+[node name="ObjectName3" type="Label" parent="Control/Bullets/VBoxContainer" unique_id=1850147414]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_po4yr")
+theme_override_font_sizes/font_size = 35
+text = "Cost: 20 $"
+horizontal_alignment = 1
+
+[node name="Buy" type="Button" parent="Control" unique_id=239210904]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = 157.0
+offset_right = -64.0
+offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 1, 0.3019608, 1)
+theme_override_colors/font_focus_color = Color(0.058078557, 0.6186435, 0.2208243, 1)
+theme_override_colors/font_pressed_color = Color(0.014805254, 0.29160684, 0.0880071, 1)
+theme_override_colors/font_hover_color = Color(0, 0.8094001, 0.23747215, 1)
+theme_override_fonts/font = ExtResource("2_po4yr")
+theme_override_font_sizes/font_size = 35
+theme_override_icons/icon = ExtResource("5_jiwyp")
+text = "Buy"
+icon = ExtResource("3_cj1nx")
+
+[node name="Buy2" type="Button" parent="Control" unique_id=684188810]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 56.0
+offset_top = 157.0
+offset_right = 182.0
+offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 1, 0.3019608, 1)
+theme_override_colors/font_focus_color = Color(0.058078557, 0.6186435, 0.2208243, 1)
+theme_override_colors/font_pressed_color = Color(0.014805254, 0.29160684, 0.0880071, 1)
+theme_override_colors/font_hover_color = Color(0, 0.8094001, 0.23747215, 1)
+theme_override_fonts/font = ExtResource("2_po4yr")
+theme_override_font_sizes/font_size = 35
+theme_override_icons/icon = ExtResource("5_jiwyp")
+text = "Buy"
+icon = ExtResource("4_ve05g")
+
+[node name="Exit" type="Button" parent="Control" unique_id=1074579129]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -341.0
+offset_top = -237.0
+offset_right = -215.0
+offset_bottom = -189.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.76706624, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.57925403, 1.0348111e-06, 3.85046e-07, 1)
+theme_override_colors/font_pressed_color = Color(0.5803922, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.474797, 8.4830447e-07, 2.4065375e-07, 1)
+theme_override_fonts/font = ExtResource("2_po4yr")
+theme_override_font_sizes/font_size = 35
+text = "X"
+
+[node name="TraderFace" type="VBoxContainer" parent="." unique_id=1188560555]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -245.0
+offset_top = -297.0
+offset_right = -22.0
+offset_bottom = -257.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Face" type="Sprite2D" parent="TraderFace" unique_id=1873912095]
+position = Vector2(109, 168)
+texture = ExtResource("6_smcg4")
+
+[node name="TraderName" type="Label" parent="TraderFace" unique_id=2142337282]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_po4yr")
+theme_override_font_sizes/font_size = 35
+text = "Gun trader"
+horizontal_alignment = 1

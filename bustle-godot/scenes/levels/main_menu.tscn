@@ -1,9 +1,56 @@
 [gd_scene format=3 uid="uid://dkhbrlso177us"]
 
+[ext_resource type="Script" uid="uid://c55iit3oagv7s" path="res://scripts/main_menu.gd" id="1_keln3"]
 [ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="1_leamy"]
 [ext_resource type="PackedScene" uid="uid://d3l6e8ewojp1i" path="res://scenes/ui/spinhelmet.tscn" id="2_721jg"]
+[ext_resource type="Texture2D" uid="uid://clke05ppmy3jw" path="res://textures/basetexs/background.png" id="3_721jg"]
+[ext_resource type="Texture2D" uid="uid://qpf1y2gwqdj1" path="res://textures/basetexs/Faces/Mariner.png" id="4_geflf"]
+[ext_resource type="Texture2D" uid="uid://bk1cv1nss4ymv" path="res://textures/basetexs/Faces/Striker.png" id="5_wko7x"]
+[ext_resource type="Texture2D" uid="uid://rawfao1edu8y" path="res://textures/basetexs/Deads/DeadMariner.png" id="6_crctu"]
+[ext_resource type="AudioStream" uid="uid://bk04dvxon2eht" path="res://sounds/music/MainMenuBustle.mp3" id="7_crctu"]
+[ext_resource type="Theme" uid="uid://cnjnj6mkyxxhv" path="res://SpriteFrames/new_theme.tres" id="7_fwnpy"]
+[ext_resource type="Script" uid="uid://ytqkfhky77ed" path="res://scenes/levels/dead_sprite.gd" id="7_sn5u3"]
+[ext_resource type="SpriteFrames" uid="uid://c0wru616crj1d" path="res://SpriteFrames/SW1.tres" id="9_cn35j"]
+[ext_resource type="Texture2D" uid="uid://bg7n2qsejgy3y" path="res://textures/basetexs/BarbarEmblem.png" id="11_ohdsy"]
+[ext_resource type="Texture2D" uid="uid://conw2gxhnp15e" path="res://textures/basetexs/BasterEmblem.png" id="12_fwnpy"]
 
-[sub_resource type="Theme" id="Theme_bhunq"]
+[sub_resource type="Animation" id="Animation_crctu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-2.0333085]
+}
+
+[sub_resource type="Animation" id="Animation_sn5u3"]
+resource_name = "new_animation"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.01, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 6.2831855]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cn35j"]
+_data = {
+&"RESET": SubResource("Animation_crctu"),
+&"new_animation": SubResource("Animation_sn5u3")
+}
 
 [node name="MainMenu" type="Control" unique_id=825803997]
 layout_mode = 3
@@ -12,31 +59,166 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_keln3")
 
-[node name="Button" type="Button" parent="." unique_id=829531069]
+[node name="AnimatedSprite2D" parent="." unique_id=1728286412 instance=ExtResource("2_721jg")]
+process_mode = 3
+position = Vector2(576, 193)
+scale = Vector2(2, 2)
+frame_progress = 0.34629607
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1074150619]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_721jg")
+expand_mode = 1
+
+[node name="Mariner" type="Sprite2D" parent="." unique_id=1621745661]
+modulate = Color(1, 1, 1, 0.8784314)
+position = Vector2(105, 154)
+texture = ExtResource("4_geflf")
+flip_h = true
+
+[node name="Mariner2" type="Sprite2D" parent="." unique_id=221130715]
+modulate = Color(1, 1, 1, 0.8784314)
+position = Vector2(1028, 154)
+texture = ExtResource("5_wko7x")
+
+[node name="ShopName" type="Label" parent="." unique_id=142168248]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -62.5
+offset_top = 88.0
+offset_right = 62.5
+offset_bottom = 131.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.22352941, 0.34117648, 0.105882354, 1)
+theme_override_constants/outline_size = 14
+theme_override_fonts/font = ExtResource("1_leamy")
+theme_override_font_sizes/font_size = 50
+text = "Bustle: The prologue"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=781348937]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -34.0
-offset_top = -15.0
-offset_right = 34.0
-offset_bottom = 16.0
+offset_left = -94.0
+offset_top = -20.0
+offset_right = 94.0
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Play" type="Button" parent="VBoxContainer" unique_id=437034444]
+process_mode = 3
+layout_mode = 2
+theme = ExtResource("7_fwnpy")
+theme_override_colors/font_color = Color(0.4392157, 0.4745098, 0.043137256, 1)
+theme_override_colors/font_focus_color = Color(0.22352941, 0.34117648, 0.105882354, 1)
+theme_override_colors/font_pressed_color = Color(0.31764707, 0.3372549, 0, 1)
+theme_override_colors/font_hover_color = Color(0.14509805, 0.24705882, 0.0627451, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("1_leamy")
-text = "TEST
-"
+theme_override_font_sizes/font_size = 35
+text = "Offline play"
 
-[node name="AnimatedSprite2D" parent="." unique_id=1728286412 instance=ExtResource("2_721jg")]
-position = Vector2(576, 193)
-scale = Vector2(2, 2)
-frame_progress = 0.3948857
+[node name="Tutor" type="Button" parent="VBoxContainer" unique_id=1091056150]
+process_mode = 3
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4392157, 0.4745098, 0.043137256, 1)
+theme_override_colors/font_focus_color = Color(0.22352941, 0.34117648, 0.105882354, 1)
+theme_override_colors/font_pressed_color = Color(0.31764707, 0.3372549, 0, 1)
+theme_override_colors/font_hover_color = Color(0.14509805, 0.24705882, 0.0627451, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("1_leamy")
+theme_override_font_sizes/font_size = 35
+text = "Tutorial"
 
-[node name="Panel" type="Panel" parent="." unique_id=1174193382]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme = SubResource("Theme_bhunq")
+[node name="Coop" type="Button" parent="VBoxContainer" unique_id=1455992384]
+process_mode = 3
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(0.70796657, 0.7079665, 0.7079665, 1)
+theme_override_colors/font_pressed_color = Color(0.6862745, 0.6862745, 0.6862745, 1)
+theme_override_colors/font_hover_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
+theme_override_fonts/font = ExtResource("1_leamy")
+theme_override_font_sizes/font_size = 35
+text = "Co-op"
+
+[node name="Exit3" type="Button" parent="VBoxContainer" unique_id=851343432]
+process_mode = 3
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76706624, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.57925403, 1.0348111e-06, 3.85046e-07, 1)
+theme_override_colors/font_pressed_color = Color(0.5803922, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.474797, 8.4830447e-07, 2.4065375e-07, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("1_leamy")
+theme_override_font_sizes/font_size = 35
+text = "Exit"
+
+[node name="DeadSprite" type="Sprite2D" parent="." unique_id=1371185876]
+position = Vector2(988, 498.00006)
+rotation = -2.0333085
+scale = Vector2(5, 5)
+texture = ExtResource("6_crctu")
+script = ExtResource("7_sn5u3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="DeadSprite" unique_id=615451291]
+process_mode = 3
+libraries/ = SubResource("AnimationLibrary_cn35j")
+autoplay = &"new_animation"
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1715608546]
+stream = ExtResource("7_crctu")
+volume_db = -7.298
+parameters/looping = true
+
+[node name="Torso" type="AnimatedSprite2D" parent="." unique_id=502429177]
+process_mode = 3
+z_index = 2
+position = Vector2(154, 487.00003)
+rotation = 1.5707964
+scale = Vector2(5, 5)
+sprite_frames = ExtResource("9_cn35j")
+animation = &"ShootUzi"
+autoplay = "ShootUzi"
+frame_progress = 0.43420178
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=515429937]
+z_index = 2
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -42.0
+offset_top = -613.0
+offset_right = 42.0
+offset_bottom = -573.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Texture2" type="TextureRect" parent="HBoxContainer" unique_id=993275732]
+layout_mode = 2
+texture = ExtResource("11_ohdsy")
+
+[node name="Texture" type="TextureRect" parent="HBoxContainer" unique_id=1485676175]
+layout_mode = 2
+texture = ExtResource("12_fwnpy")

@@ -60,7 +60,7 @@ func _on_hit_area_body_entered(body):
 	
 	elif body.is_in_group("enemies"):
 		if body.has_method("take_damage"):
-			body.take_damage(10)
+			body.take_damage(10, enemy_bullet)
 		if body.has_method("play_hit_sound"):
 			body.play_hit_sound()
 			

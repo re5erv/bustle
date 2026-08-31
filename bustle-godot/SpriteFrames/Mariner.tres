@@ -1,7 +1,7 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://ykv6nagsocuk"]
 
 [ext_resource type="Texture2D" uid="uid://bs2yl3rv6yjn6" path="res://textures/basetexs/BarWar.png" id="1_ra22s"]
-[ext_resource type="Texture2D" uid="uid://rawfao1edu8y" path="res://textures/basetexs/DeadMariner.png" id="2_mk51b"]
+[ext_resource type="Texture2D" uid="uid://rawfao1edu8y" path="res://textures/basetexs/Deads/DeadMariner.png" id="2_mk51b"]
 [ext_resource type="Texture2D" uid="uid://c1li8t4fcq128" path="res://textures/basetexs/Mariner.png" id="3_6assb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gv3ub"]

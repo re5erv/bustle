@@ -1,47 +1,30 @@
 extends Control
 
-@onready var play_button = $CenterContainer/PanelContainer/VBoxContainer/Play
-@onready var developers_button = $CenterContainer/PanelContainer/VBoxContainer/Developers
+@onready var play_button = $VBoxContainer/Play
+@onready var coop_button = $VBoxContainer/Coop
+@onready var exit_button = $VBoxContainer/Exit3
+@onready var tutor_button = $VBoxContainer/Tutor
+@onready var music = $Music
 
 func _ready():
-	await get_tree().process_frame
+	if music and not music.playing:
+		music.play()
 	
-	if play_button:
-		play_button.pressed.connect(_on_play_pressed)
-	else:
-		print("ERROR: Play button is null!")
-		
-	if developers_button:
-		developers_button.pressed.connect(_on_developers_pressed)
-	else:
-		print("ERROR: Developers button is null!")
+	play_button.pressed.connect(_on_play_pressed)
+	coop_button.pressed.connect(_on_coop_pressed)
+	exit_button.pressed.connect(_on_exit_pressed)
+	tutor_button.pressed.connect(_on_tut_pressed)
 
 func _on_play_pressed():
-	print("Play button pressed!")
+	get_tree().change_scene_to_file("res://scenes/levels/world.scn")
 	
-	# Уведомляем LevelManager что переходим в меню выбора уровней
-	var level_manager = get_node_or_null("/root/LevelManager")
-	if level_manager:
-		# Очищаем мобильные кнопки если они есть
-		level_manager.mobile_controls = null
-	
-	get_tree().change_scene_to_file("res://scenes/LevelsMenu.tscn")
 
-func _on_developers_pressed():
-	print("Developers button pressed!")
-	get_tree().change_scene_to_file("res://scenes/DevelopersMenu.tscn")
+func _on_tut_pressed():
+	get_tree().change_scene_to_file("res://scenes/levels/oldworld.tscn")
 
-# Новая функция для перехода в игру напрямую
-func start_game_directly():
-	print("Начинаем игру напрямую")
-	
-	# Уведомляем LevelManager
-	var level_manager = get_node_or_null("/root/LevelManager")
-	if level_manager:
-		# Очищаем старые кнопки
-		if level_manager.mobile_controls:
-			level_manager.mobile_controls.queue_free()
-			level_manager.mobile_controls = null
-	
-	# Загружаем первый уровень
-	get_tree().change_scene_to_file("res://scenes/level1.tscn")
+func _on_coop_pressed():
+	# Пока ничего не делает
+	pass
+
+func _on_exit_pressed():
+	get_tree().quit()

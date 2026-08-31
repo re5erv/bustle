@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://b7eaitbw5bxbh"]
+
+[ext_resource type="Script" uid="uid://dhr4u08363vo6" path="res://scripts/vinciblebody.gd" id="1_451y6"]
+[ext_resource type="Texture2D" uid="uid://bw1jg0ogs2hab" path="res://textures/basetexs/AxeHolster.png" id="2_5we10"]
+[ext_resource type="Texture2D" uid="uid://dgidwll40t3us" path="res://textures/basetexs/Holster.png" id="3_1052r"]
+[ext_resource type="SpriteFrames" uid="uid://dtsjlq1crk5up" path="res://SpriteFrames/BarbarCiv.tres" id="4_451y6"]
+[ext_resource type="SpriteFrames" uid="uid://bkcp6teq0xshh" path="res://SpriteFrames/RWL1.tres" id="5_p53yd"]
+[ext_resource type="AudioStream" uid="uid://dpt17xgvon3kl" path="res://sounds/UziShoot.mp3" id="6_rntsy"]
+[ext_resource type="AudioStream" uid="uid://7dtrtvghwy08" path="res://sounds/UziReload.mp3" id="7_jls1q"]
+[ext_resource type="AudioStream" uid="uid://ewj77tvclkt" path="res://sounds/ProAxe.mp3" id="8_hrp8v"]
+[ext_resource type="AudioStream" uid="uid://bryx0wqboh5sk" path="res://sounds/Collision.mp3" id="9_lpjk4"]
+[ext_resource type="Script" uid="uid://t3ufalcwpww5" path="res://scripts/stats.gd" id="10_co2mv"]
+[ext_resource type="AudioStream" uid="uid://r4uj5heiku57" path="res://sounds/Empty1.mp3" id="11_mdkd8"]
+[ext_resource type="Script" uid="uid://dbtjtsepxdbcb" path="res://scripts/holster.gd" id="12_r62ad"]
+[ext_resource type="AudioStream" uid="uid://cphap6g0jqn76" path="res://sounds/Cash.mp3" id="13_ka6k8"]
+[ext_resource type="AudioStream" uid="uid://0lyrvgvrndgs" path="res://sounds/HitShot.mp3" id="14_g1pd5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
+radius = 6.0
+height = 22.0
+
+[node name="GunTrader" type="CharacterBody2D" unique_id=697022508 groups=["AmmoTrader", "talkative", "vincible"]]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_451y6")
+
+[node name="AxeHolster" type="Sprite2D" parent="." unique_id=1233121640]
+z_index = 2
+position = Vector2(0.5, 7)
+texture = ExtResource("2_5we10")
+
+[node name="UziHolster" type="Sprite2D" parent="." unique_id=857038638]
+visible = false
+z_index = 2
+position = Vector2(6.5, -0.5)
+texture = ExtResource("3_1052r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1611413304]
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_hyrlu")
+
+[node name="Torso" type="AnimatedSprite2D" parent="." unique_id=905244071]
+z_index = 2
+sprite_frames = ExtResource("4_451y6")
+animation = &"Larp"
+
+[node name="Legs" type="AnimatedSprite2D" parent="Torso" unique_id=927699904]
+z_index = -1
+sprite_frames = ExtResource("5_p53yd")
+animation = &"Walk"
+frame = 3
+frame_progress = 0.32739693
+
+[node name="ShootPos" type="Node2D" parent="." unique_id=602663810]
+position = Vector2(3.5, -16)
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="." unique_id=1671742828]
+stream = ExtResource("6_rntsy")
+
+[node name="ReloadSound" type="AudioStreamPlayer" parent="." unique_id=951387462]
+stream = ExtResource("7_jls1q")
+
+[node name="ProAxe" type="AudioStreamPlayer" parent="." unique_id=541548528]
+stream = ExtResource("8_hrp8v")
+
+[node name="Collision" type="AudioStreamPlayer" parent="." unique_id=1807588461]
+stream = ExtResource("9_lpjk4")
+volume_db = -20.982
+
+[node name="Stats" type="Node" parent="." unique_id=1845216679]
+script = ExtResource("10_co2mv")
+
+[node name="Empty" type="AudioStreamPlayer" parent="." unique_id=1062824003]
+stream = ExtResource("11_mdkd8")
+volume_db = -5.474
+
+[node name="Holster" type="Node" parent="." unique_id=1091609429]
+script = ExtResource("12_r62ad")
+
+[node name="Cash" type="AudioStreamPlayer" parent="." unique_id=1020809995]
+stream = ExtResource("13_ka6k8")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1519322407]
+target_position = Vector2(0, -250)
+collide_with_areas = true
+
+[node name="HitShot" type="AudioStreamPlayer" parent="." unique_id=1655434680]
+stream = ExtResource("14_g1pd5")
+volume_db = -10.0

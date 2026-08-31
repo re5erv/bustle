@@ -34,7 +34,8 @@ func _on_join_pressed():
 	
 	# Даём 150 денег
 	player.stats.moneys += 150
-	player.play_cash_sound()
+	player.stats.total_moneys += 150
+	player.play_apply_sound()
 	
 	# Меняем спрайты на военные
 	player.Torso_sprite.sprite_frames = load("res://SpriteFrames/RW1.tres")
@@ -44,6 +45,7 @@ func _on_join_pressed():
 	player.military = true
 	
 	print("Ты стал военным! +150$")
+	player.military_music_sound()
 	
 	# Закрываем диалог
 	_on_exit_pressed()

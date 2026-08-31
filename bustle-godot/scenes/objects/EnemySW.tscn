@@ -42,12 +42,14 @@ shape = SubResource("CapsuleShape2D_hyrlu")
 [node name="Torso" type="AnimatedSprite2D" parent="." unique_id=905244071]
 z_index = 2
 sprite_frames = ExtResource("4_vo3rx")
-animation = &"Larp"
+animation = &"Uzi"
+frame_progress = 0.22618242
 
 [node name="Legs" type="AnimatedSprite2D" parent="Torso" unique_id=927699904]
 z_index = -1
 sprite_frames = ExtResource("5_fbt7u")
-animation = &"Larp"
+animation = &"Walk"
+frame_progress = 0.12222509
 
 [node name="ShootPos" type="Node2D" parent="." unique_id=602663810]
 position = Vector2(3.5, -16)

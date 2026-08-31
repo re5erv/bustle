@@ -29,9 +29,9 @@ func update_hud():
 	f_num.text = ": " + str(stats.hunger)
 	m_num.text = ": " + str(stats.moneys)
 	
-	var time_seconds = int(player.time_played)  # ← преобразование здесь
-	var minutes = floor(time_seconds / 60)
-	var seconds = time_seconds % 60
+	var time_seconds = int(player.time_played)
+	var minutes = int(time_seconds / 60.0)  # ← деление с float
+	var seconds = int(time_seconds % 60)
 	time_label.text = "%02d:%02d" % [minutes, seconds]
 	
 	var weapon_name = ""

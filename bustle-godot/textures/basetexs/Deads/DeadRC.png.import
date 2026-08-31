@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccwfocxxvxyw1"
-path="res://.godot/imported/DeadRW.png-1adc7065622c1cb5c42807eeb5ef8717.ctex"
+uid="uid://txcri55ymj5f"
+path="res://.godot/imported/DeadRC.png-75f380eeabc6baa5361a9e91f38e1f7a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/basetexs/DeadRW.png"
-dest_files=["res://.godot/imported/DeadRW.png-1adc7065622c1cb5c42807eeb5ef8717.ctex"]
+source_file="res://textures/basetexs/Deads/DeadRC.png"
+dest_files=["res://.godot/imported/DeadRC.png-75f380eeabc6baa5361a9e91f38e1f7a.ctex"]
 
 [params]
 

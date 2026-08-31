@@ -14,7 +14,7 @@ extends CharacterBody2D
 @onready var bullet_scene = preload("res://scenes/objects/Bullet.tscn")
 @onready var liner_scene = preload("res://scenes/objects/Liner.tscn")
 @onready var stats = $Stats
-var from_enemy = false
+
 
 var player = null
 var shoot_timer = 0.0
@@ -55,7 +55,7 @@ func _physics_process(delta):
 		ray_cast.force_raycast_update()
 		if ray_cast.is_colliding():
 			var collider = ray_cast.get_collider()
-			if collider == player or collider.is_in_group("player"):
+			if collider.is_in_group("player"):
 				can_see_player = true
 			else:
 				can_see_player = false
@@ -182,15 +182,16 @@ func update_hp_color():
 	Torso_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
 	Legs_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
 
-func take_damage(dmg):
+
+func take_damage(dmg, from_enemy = false):
 	if dead:
 		return
 	stats.health -= dmg
 	update_hp_color()
 	if stats.health <= 0:
-		die()
+		die(from_enemy)
 
-func die():
+func die(from_enemy = false):
 	if dead:
 		return
 	dead = true
@@ -203,13 +204,15 @@ func die():
 	if collision:
 		collision.queue_free()
 	
-	# За убийство врага даём деньги игроку (если он военный)
-	var players = get_tree().get_nodes_in_group("player")
-	# За убийство врага даём деньги игроку (если он военный)
-	for p in players:
-		if p.military:  # ← прямое обращение к переменной
-			p.stats.moneys += 30
-			print("+30$ за убийство врага!")
-		
+	# Если убил не враг — значит игрок
+	if not from_enemy:
+		var players = get_tree().get_nodes_in_group("player")
+		for p in players:
+			p.stats.total_kills += 1
+			print("убил врага игрок")
+			if p.military:
+				p.stats.moneys += 30
+				p.stats.total_moneys += 30
+				print("+30$ за убийство врага!")
 func play_hit_sound():
 	$HitShot.play()

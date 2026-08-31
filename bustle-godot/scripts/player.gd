@@ -7,6 +7,9 @@ extends CharacterBody2D
 @onready var stats = $Stats
 @export var satisfied: bool = true
 @export var military: bool = false
+@onready var Music = $Music
+
+
 var hunger_timer = 0.0
 var hunger_interval = 10.0  # каждые 10 секунд -1 голод
 
@@ -56,7 +59,7 @@ var footstep_interval = 0.4  # Интервал между шагами
 func _ready():
 	
 	add_to_group("player")
-	DisplayServer.window_set_current_screen(1)
+	
 	Torso_sprite.play("Larp")
 	Legs_sprite.play("Larp")
 	stats.current_weapon = ""
@@ -106,6 +109,9 @@ func _physics_process(_delta):
 	
 	if InputMap.has_action("holster") and Input.is_action_just_pressed("holster"):
 		toggle_holster()
+		
+	if InputMap.has_action("exit") and Input.is_action_just_pressed("exit"):
+		pause_menu()
 	
 	if Input.is_action_pressed("cam_plus"):
 		zoom_level = clamp(zoom_level + zoom_step, min_zoom, max_zoom)
@@ -316,7 +322,14 @@ func die():
 	Legs_sprite.play("Larp")
 	Torso_sprite.modulate = Color(1, 1, 1)
 	Legs_sprite.modulate = Color(1, 1, 1)
+	
+	z_index = 0
 	print("Игрок умер")
+	var final_scene = preload("res://scenes/ui/FinalScene.tscn").instantiate()
+	add_child(final_scene)
+	
+	# Ставим игру на паузу
+	get_tree().paused = true
 
 func update_hp_color():
 	var health_percent = float(stats.health) / float(stats.max_health)
@@ -556,6 +569,8 @@ func talk():
 		talk_scene = preload("res://scenes/ui/BarCivTalk.tscn")
 	elif nearest_npc.is_in_group("FoodTrader"):
 		talk_scene = preload("res://scenes/ui/FoodTraderTalk.tscn")
+	elif nearest_npc.is_in_group("AmmoTrader"):
+		talk_scene = preload("res://scenes/ui/GunTrnotStrikerTalk.tscn")
 	elif nearest_npc.is_in_group("GunTrader"):
 		talk_scene = preload("res://scenes/ui/GunTraderTalk.tscn")
 	elif nearest_npc.is_in_group("Mariner"):
@@ -579,6 +594,15 @@ func talk():
 
 func play_talk_sound():
 	$TalkSound.play()
+	
+func play_ship_sound():
+	$EndShip.play()
+func play_apply_sound():
+	$Apply.play()
+	
+func military_music_sound():
+	Music.stream = load("res://sounds/music/G9key.mp3")
+	Music.play()
 
 func play_error_sound():
 	$Error.play()
@@ -590,3 +614,8 @@ func set_innocent(value):
 		siren_played = true
 		$Siren.play()
 	print("innocent = ", innocent)
+
+func pause_menu():
+	get_tree().paused = true
+	var pause_ui = preload("res://scenes/ui/PauseMenu.tscn").instantiate()
+	add_child(pause_ui)

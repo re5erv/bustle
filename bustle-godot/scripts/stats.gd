@@ -6,3 +6,5 @@ extends Node
 @export var health: int = 100
 @export var max_health: int = 100
 @export var hunger: int = 100
+@export var total_moneys = 0
+@export var total_kills = 0

@@ -1,7 +1,7 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://eiielvdto3wr"]
 
 [ext_resource type="Texture2D" uid="uid://bs2yl3rv6yjn6" path="res://textures/basetexs/BarWar.png" id="1_n8no0"]
-[ext_resource type="Texture2D" uid="uid://ccwfocxxvxyw1" path="res://textures/basetexs/DeadRW.png" id="2_8xymk"]
+[ext_resource type="Texture2D" uid="uid://ccwfocxxvxyw1" path="res://textures/basetexs/Deads/DeadRW.png" id="2_8xymk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gv3ub"]
 atlas = ExtResource("1_n8no0")

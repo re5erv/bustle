@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bf7qttpr5chm3"]
 
-[ext_resource type="Script" uid="uid://c3mv2k84f3ovh" path="res://scenes/ui/recruit.gd" id="1_ynabt"]
+[ext_resource type="Script" uid="uid://c3mv2k84f3ovh" path="res://scripts/recruit.gd" id="1_ynabt"]
 [ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="2_exvaj"]
 [ext_resource type="Texture2D" uid="uid://umpuk3j50g50" path="res://textures/basetexs/FoodButton.png" id="3_mxli6"]
 [ext_resource type="Texture2D" uid="uid://crh5n17a3e1j2" path="res://textures/basetexs/Contract.png" id="3_ynabt"]
@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://desnstkxmj00i" path="res://textures/basetexs/BarbarPrint.png" id="6_2lfo0"]
 [ext_resource type="Texture2D" uid="uid://6floronaqeti" path="res://textures/basetexs/Faces/BrWar.png" id="7_1jex1"]
 
-[node name="FoodShop" type="CanvasLayer" unique_id=631655495]
+[node name="RecruitShop" type="CanvasLayer" unique_id=631655495]
 
 [node name="Control" type="Control" parent="." unique_id=1146913760]
 layout_mode = 3

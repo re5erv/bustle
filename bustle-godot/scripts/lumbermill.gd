@@ -1,6 +1,6 @@
 extends Sprite2D
 
-@export var money_per_log: int = 10
+@export var money_per_log: int = 20
 @onready var area = $Area2D
 
 func _ready():
@@ -14,6 +14,7 @@ func _on_area_entered(area_entered):
 		if players.size() > 0:
 			var player = players[0]
 			player.stats.moneys += money_per_log
+			player.stats.total_moneys += money_per_log
 			player.play_cash_sound()
 		
 		parent.queue_free()

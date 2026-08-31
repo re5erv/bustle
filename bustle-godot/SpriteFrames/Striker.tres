@@ -1,7 +1,7 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://cesfrb64wd7rp"]
 
 [ext_resource type="Texture2D" uid="uid://bs2yl3rv6yjn6" path="res://textures/basetexs/BarWar.png" id="1_lntor"]
-[ext_resource type="Texture2D" uid="uid://d1kv86fem2tvl" path="res://textures/basetexs/DeadStriker.png" id="2_7j3rt"]
+[ext_resource type="Texture2D" uid="uid://d1kv86fem2tvl" path="res://textures/basetexs/Deads/DeadStriker.png" id="2_7j3rt"]
 [ext_resource type="Texture2D" uid="uid://d3ctms5rgtrki" path="res://textures/basetexs/StrikerBar.png" id="3_ypej5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gv3ub"]

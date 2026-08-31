@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c4fjvv2egnrwf" path="res://scripts/player.gd" id="1_g0usk"]
 [ext_resource type="AudioStream" uid="uid://dpt17xgvon3kl" path="res://sounds/UziShoot.mp3" id="3_h5uus"]
 [ext_resource type="AudioStream" uid="uid://7dtrtvghwy08" path="res://sounds/UziReload.mp3" id="4_54rde"]
-[ext_resource type="Texture2D" uid="uid://txcri55ymj5f" path="res://textures/basetexs/DeadRC.png" id="5_hcn2g"]
+[ext_resource type="Texture2D" uid="uid://txcri55ymj5f" path="res://textures/basetexs/Deads/DeadRC.png" id="5_hcn2g"]
 [ext_resource type="AudioStream" uid="uid://ewj77tvclkt" path="res://sounds/ProAxe.mp3" id="5_q8hb4"]
 [ext_resource type="Texture2D" uid="uid://q1gayqqswmvo" path="res://textures/basetexs/BarCivil.png" id="5_qlg0r"]
 [ext_resource type="AudioStream" uid="uid://bryx0wqboh5sk" path="res://sounds/Collision.mp3" id="6_ksjmp"]
@@ -19,6 +19,10 @@
 [ext_resource type="AudioStream" uid="uid://c4gptqxa62jtg" path="res://sounds/TalkSound.mp3" id="17_rf5e2"]
 [ext_resource type="AudioStream" uid="uid://deta5kwo30wyn" path="res://sounds/Siren.mp3" id="18_rgeqi"]
 [ext_resource type="AudioStream" uid="uid://cjgfjj0h477vq" path="res://sounds/Error.mp3" id="19_8n1dp"]
+[ext_resource type="AudioStream" uid="uid://by8840l1il8gg" path="res://sounds/Apply.mp3" id="20_1ekbm"]
+[ext_resource type="AudioStream" uid="uid://dusg1okrbg1c1" path="res://sounds/EndShip.mp3" id="21_d0d1o"]
+[ext_resource type="AudioStream" uid="uid://dk2rtvp5frhw0" path="res://sounds/sintart.mp3" id="22_nq54x"]
+[ext_resource type="AudioStream" uid="uid://copwjadyupleu" path="res://sounds/music/Wildsavageryloop1.mp3" id="23_nq54x"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
 radius = 6.0
@@ -601,7 +605,6 @@ z_index = 1
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_g0usk")
-satisfied = false
 
 [node name="AxeHolster" type="Sprite2D" parent="." unique_id=1233121640]
 z_index = 2
@@ -626,7 +629,7 @@ editor_draw_drag_margin = true
 [node name="Torso" type="AnimatedSprite2D" parent="." unique_id=905244071]
 z_index = 2
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"Larp"
+animation = &"Dead"
 
 [node name="Legs" type="AnimatedSprite2D" parent="Torso" unique_id=927699904]
 z_index = -1
@@ -651,6 +654,7 @@ volume_db = -20.982
 
 [node name="Stats" type="Node" parent="." unique_id=1845216679]
 script = ExtResource("7_2rlf8")
+ammo_in_pocket = 0
 
 [node name="Empty" type="AudioStreamPlayer" parent="." unique_id=1062824003]
 stream = ExtResource("8_0ay4w")
@@ -681,3 +685,24 @@ stream = ExtResource("18_rgeqi")
 [node name="Error" type="AudioStreamPlayer" parent="." unique_id=1729526554]
 process_mode = 3
 stream = ExtResource("19_8n1dp")
+
+[node name="Apply" type="AudioStreamPlayer" parent="." unique_id=806249245]
+process_mode = 3
+stream = ExtResource("20_1ekbm")
+
+[node name="EndShip" type="AudioStreamPlayer" parent="." unique_id=1821718312]
+process_mode = 3
+stream = ExtResource("21_d0d1o")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1992108151]
+stream = ExtResource("22_nq54x")
+volume_db = -5.474
+autoplay = true
+parameters/looping = true
+
+[node name="Diag" type="AudioStreamPlayer" parent="." unique_id=763233107]
+process_mode = 2
+stream = ExtResource("23_nq54x")
+volume_db = -16.086
+autoplay = true
+parameters/looping = true
