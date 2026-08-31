@@ -23,6 +23,8 @@
 [ext_resource type="AudioStream" uid="uid://dusg1okrbg1c1" path="res://sounds/EndShip.mp3" id="21_d0d1o"]
 [ext_resource type="AudioStream" uid="uid://dk2rtvp5frhw0" path="res://sounds/sintart.mp3" id="22_nq54x"]
 [ext_resource type="AudioStream" uid="uid://copwjadyupleu" path="res://sounds/music/Wildsavageryloop1.mp3" id="23_nq54x"]
+[ext_resource type="AudioStream" uid="uid://c6g35e3lg1fss" path="res://sounds/Psycho.mp3" id="24_55v1y"]
+[ext_resource type="AudioStream" uid="uid://b1w4641tf86ix" path="res://sounds/Dead.mp3" id="25_xtcbk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
 radius = 6.0
@@ -706,3 +708,11 @@ stream = ExtResource("23_nq54x")
 volume_db = -16.086
 autoplay = true
 parameters/looping = true
+
+[node name="PsychoTalk" type="AudioStreamPlayer" parent="." unique_id=1320950774]
+process_mode = 3
+stream = ExtResource("24_55v1y")
+
+[node name="Dead" type="AudioStreamPlayer" parent="." unique_id=1326920590]
+process_mode = 3
+stream = ExtResource("25_xtcbk")

@@ -64,6 +64,12 @@ func _on_hit_area_body_entered(body):
 		if body.has_method("play_hit_sound"):
 			body.play_hit_sound()
 			
+	elif body.is_in_group("Psycho"):
+		if body.has_method("take_damage"):
+			body.take_damage(20, enemy_bullet)
+		if body.has_method("play_hit_sound"):
+			body.play_hit_sound()
+			
 	elif body.is_in_group("vincible"):
 		if body.has_method("take_damage"):
 			body.take_damage(100, enemy_bullet)

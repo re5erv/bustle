@@ -23,6 +23,7 @@ var is_reloading = false
 var reaction_timer = 0.0
 var dead = false
 var is_shooting = false
+var current_target = null
 
 var start_position = Vector2.ZERO
 
@@ -54,7 +55,6 @@ func _physics_process(delta):
 	var player_innocent = player.innocent
 	var player_distance = global_position.distance_to(player.global_position)
 	
-	# Проверяем видимость игрока
 	var can_see_player = false
 	if player_distance < view_range:
 		ray_cast.target_position = to_local(player.global_position)
@@ -72,6 +72,11 @@ func _physics_process(delta):
 	var enemies = get_tree().get_nodes_in_group("enemies")
 	var visible_enemy = null
 	var visible_enemy_dist = attack_range
+	
+	# Поиск видимого психопата
+	var psychos = get_tree().get_nodes_in_group("Psycho")
+	var visible_psycho = null
+	var visible_psycho_dist = attack_range
 	
 	for enemy in enemies:
 		if enemy == self or enemy.dead:
@@ -95,22 +100,82 @@ func _physics_process(delta):
 			visible_enemy_dist = dist
 			visible_enemy = enemy
 	
-	# Определяем цель
+	for psycho in psychos:
+		if psycho == self or psycho.dead:
+			continue
+		var dist = global_position.distance_to(psycho.global_position)
+		
+		var psycho_visible = false
+		if dist < view_range:
+			ray_cast.target_position = to_local(psycho.global_position)
+			ray_cast.force_raycast_update()
+			if ray_cast.is_colliding():
+				var collider = ray_cast.get_collider()
+				if collider == psycho or collider.is_in_group("Psycho"):
+					psycho_visible = true
+				else:
+					psycho_visible = false
+			else:
+				psycho_visible = true
+		
+		if psycho_visible and dist < visible_psycho_dist:
+			visible_psycho_dist = dist
+			visible_psycho = psycho
+	
+	# Определяем цель (ПСИХОПАТ В ПРИОРИТЕТЕ!)
 	var target = null
 	var target_distance = 0
 	
-	if visible_enemy:
+	if visible_psycho:
+		target = visible_psycho
+		target_distance = visible_psycho_dist
+	elif visible_enemy:
 		target = visible_enemy
 		target_distance = visible_enemy_dist
 	elif can_see_player and not player_innocent:
 		target = player
 		target_distance = player_distance
 	
-	# Если есть цель — смотрим на неё
+	# Если цель изменилась — сбрасываем анимацию
+	if target != current_target:
+		current_target = target
+		if is_shooting:
+			is_shooting = false
+			Torso_sprite.play("LarpUzi")
+	
 	if target:
 		var target_dir = global_position.direction_to(target.global_position)
 		rotation = target_dir.angle() + PI/2.0
 		
+		if is_reloading:
+			velocity = Vector2.ZERO
+			move_and_slide()
+			return
+		
+		if target_distance < attack_range:
+			reaction_timer += delta
+			if reaction_timer >= reaction_delay:
+				if not is_shooting:
+					is_shooting = true
+					Torso_sprite.play("ShootUzi")
+				
+				shoot_timer += delta
+				if shoot_timer >= fire_rate and ammo > 0:
+					shoot_timer = 0.0
+					shoot()
+				elif ammo <= 0:
+					reload()
+			else:
+				if is_shooting:
+					is_shooting = false
+					Torso_sprite.play("LarpUzi")
+		else:
+			reaction_timer = 0.0
+			if is_shooting:
+				is_shooting = false
+				Torso_sprite.play("LarpUzi")
+			velocity = Vector2.ZERO
+			move_and_slide()
 	else:
 		if can_see_player:
 			var dir = global_position.direction_to(player.global_position)
@@ -121,39 +186,6 @@ func _physics_process(delta):
 			velocity = Vector2.ZERO
 			move_and_slide()
 			return
-	
-	if is_reloading:
-		velocity = Vector2.ZERO
-		move_and_slide()
-		return
-	
-	# Если есть цель и она в радиусе атаки — стреляем
-	if target and target_distance < attack_range:
-		reaction_timer += delta
-		if reaction_timer >= reaction_delay:
-			# ВСЕГДА ставим ShootUzi при стрельбе
-			Torso_sprite.play("ShootUzi")
-			is_shooting = true
-			
-			shoot_timer += delta
-			if shoot_timer >= fire_rate and ammo > 0:
-				shoot_timer = 0.0
-				shoot()
-			elif ammo <= 0:
-				reload()
-		else:
-			# Если реакция ещё не прошла — показываем LarpUzi
-			if is_shooting:
-				is_shooting = false
-				Torso_sprite.play("LarpUzi")
-	else:
-		reaction_timer = 0.0
-		if is_shooting:
-			is_shooting = false
-			Torso_sprite.play("LarpUzi")
-		velocity = Vector2.ZERO
-		move_and_slide()
-		
 
 func shoot():
 	ammo -= 1

@@ -85,7 +85,10 @@ script = ExtResource("1_36i77")
 light_mask = 3
 visibility_layer = 3
 sprite_frames = SubResource("SpriteFrames_bhunq")
+animation = &"Boom"
 autoplay = "default"
+frame = 6
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1860960670]
 shape = SubResource("CircleShape2D_bhunq")
@@ -93,6 +96,7 @@ shape = SubResource("CircleShape2D_bhunq")
 [node name="Timer" type="Timer" parent="." unique_id=362430414]
 wait_time = 0.2
 
-[node name="Boom" type="AudioStreamPlayer" parent="." unique_id=1999491695]
+[node name="Boom" type="AudioStreamPlayer2D" parent="." unique_id=1946879610]
 process_mode = 3
 stream = ExtResource("4_u0fhi")
+max_distance = 100.0

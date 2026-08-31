@@ -519,6 +519,9 @@ func drop_weapon():
 	
 func play_hit_sound():
 	$HitShot.play()
+	
+func play_dead_sound():
+	$Dead.play()
 
 func play_collision_sound():
 	$Collision.play()
@@ -564,11 +567,15 @@ func talk():
 		print("Лицо NPC: ", face_number)
 	
 	var talk_scene = null
+	var is_psycho = false
 	
 	if nearest_npc.is_in_group("Civil"):
 		talk_scene = preload("res://scenes/ui/BarCivTalk.tscn")
 	elif nearest_npc.is_in_group("FoodTrader"):
 		talk_scene = preload("res://scenes/ui/FoodTraderTalk.tscn")
+	elif nearest_npc.is_in_group("Psycho"):
+		talk_scene = preload("res://scenes/ui/PsychoTalk.tscn")
+		is_psycho = true
 	elif nearest_npc.is_in_group("AmmoTrader"):
 		talk_scene = preload("res://scenes/ui/GunTrnotStrikerTalk.tscn")
 	elif nearest_npc.is_in_group("GunTrader"):
@@ -586,14 +593,25 @@ func talk():
 	else:
 		return
 	
+	
 	var talk_ui = talk_scene.instantiate()
+	add_child(talk_ui)  # ← сначала добавляем
+
+	if is_psycho:
+		var control = talk_ui.get_node("Control")
+		if control:
+			control.psycho_npc = nearest_npc
+
 	var control = talk_ui.get_node("Control")
 	if control:
 		control.face_number = face_number
-	add_child(talk_ui)
 
 func play_talk_sound():
 	$TalkSound.play()
+	
+func play_psycho_sound():
+	$PsychoTalk.play()
+
 	
 func play_ship_sound():
 	$EndShip.play()
