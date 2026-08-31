@@ -45,7 +45,7 @@ func _physics_process(_delta):
 	move_and_slide()
 	
 	Torso_sprite.play("Axe")
-	Legs_sprite.play("Axe")
+	Legs_sprite.play("Walk")
 	
 	if distance < 30:
 		player.die()

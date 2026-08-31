@@ -126,13 +126,29 @@ func _physics_process(delta):
 	var target = null
 	var target_distance = 0
 	
+	# Если психопат виден и находится между игроком и союзником
+	var should_shoot_psycho = false
 	if visible_psycho:
-		target = visible_psycho
-		target_distance = visible_psycho_dist
-	elif visible_enemy:
+		# Проверяем, не стоит ли игрок перед психопатом
+		var player_in_front = false
+		if can_see_player:
+			var dir_to_psycho = global_position.direction_to(visible_psycho.global_position)
+			var dir_to_player = global_position.direction_to(player.global_position)
+			var angle_diff = abs(dir_to_psycho.angle() - dir_to_player.angle())
+			if angle_diff < 0.5 and player_distance < visible_psycho_dist:
+				player_in_front = true
+		
+		if not player_in_front:
+			target = visible_psycho
+			target_distance = visible_psycho_dist
+		else:
+			# Если игрок перед психопатом — не стреляем
+			target = null
+	
+	if not target and visible_enemy:
 		target = visible_enemy
 		target_distance = visible_enemy_dist
-	elif can_see_player and not player_innocent:
+	elif not target and can_see_player and not player_innocent:
 		target = player
 		target_distance = player_distance
 	
