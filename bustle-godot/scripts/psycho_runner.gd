@@ -66,7 +66,7 @@ func update_hp_color():
 	Torso_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
 	Legs_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
 
-func die():
+func die(_from_enemy = false):
 	if dead:
 		return
 	dead = true
@@ -74,7 +74,9 @@ func die():
 	Legs_sprite.play("Larp")
 	Torso_sprite.modulate = Color(1, 1, 1)
 	Legs_sprite.modulate = Color(1, 1, 1)
-	
+	if is_in_group("talkative"):
+		remove_from_group("talkative")
+		
 	var collision = get_node_or_null("CollisionShape2D")
 	if collision:
 		collision.queue_free()

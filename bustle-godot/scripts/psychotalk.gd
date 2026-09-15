@@ -30,3 +30,6 @@ func _on_exit_pressed():
 	
 	get_tree().paused = false
 	get_parent().queue_free()
+
+func set_psycho(npc):
+	psycho_npc = npc

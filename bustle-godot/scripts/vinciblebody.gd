@@ -43,7 +43,10 @@ func die(from_enemy = false):
 	if collision:
 		collision.queue_free()
 	
-	# Если убил не враг — делаем игрока виновным
+	# Убираем из группы talkative, чтобы нельзя было говорить с мёртвым
+	if is_in_group("talkative"):
+		remove_from_group("talkative")
+	
 	if not from_enemy:
 		var players = get_tree().get_nodes_in_group("player")
 		for player in players:

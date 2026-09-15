@@ -255,7 +255,9 @@ func die(from_enemy = false):
 	Legs_sprite.play("Larp")
 	Torso_sprite.modulate = Color(1, 1, 1)
 	Legs_sprite.modulate = Color(1, 1, 1)
-	
+	if is_in_group("talkative"):
+		remove_from_group("talkative")
+		
 	var collision = get_node_or_null("CollisionShape2D")
 	if collision:
 		collision.queue_free()

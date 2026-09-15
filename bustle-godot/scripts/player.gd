@@ -154,7 +154,10 @@ func _physics_process(_delta):
 			if stats.hunger <= 0:
 				stats.hunger = 0
 				die()
-
+				
+func die_with_enemy(_from_enemy = false):
+	die()
+	
 func toggle_holster():
 	if is_holster_animating:
 		return
@@ -551,6 +554,11 @@ func talk():
 	if not nearest_npc:
 		return
 	
+	# Проверяем, жив ли NPC
+	if nearest_npc.has_method("is_alive") and not nearest_npc.is_alive():
+		print("Этот NPC мёртв!")
+		return
+	
 	# Проверяем, можно ли говорить с этим NPC
 	if (nearest_npc.is_in_group("AllyWar") or nearest_npc.is_in_group("Recruiter")) and not innocent:
 		print("Вы виновны! Военные не будут с вами говорить.")
@@ -597,16 +605,18 @@ func talk():
 	var talk_ui = talk_scene.instantiate()
 	add_child(talk_ui)
 
-	var talk_control = talk_ui.get_node("Control")
-	if talk_control:
-		talk_control.face_number = face_number
-	
-		if is_psycho:
-			talk_control.psycho_npc = nearest_npc
-
 	var control = talk_ui.get_node("Control")
 	if control:
-		control.face_number = face_number
+		if control.has_method("set_face"):
+			control.set_face(face_number)
+		else:
+			control.face_number = face_number
+	
+		if is_psycho:
+			if control.has_method("set_psycho"):
+				control.set_psycho(nearest_npc)
+			else:
+				control.psycho_npc = nearest_npc
 
 func play_talk_sound():
 	$TalkSound.play()
@@ -621,7 +631,7 @@ func play_apply_sound():
 	$Apply.play()
 	
 func military_music_sound():
-	Music.stream = load("res://sounds/music/G9key.mp3")
+	Music.stream = load("res://sounds/music/G9key.ogg")
 	Music.play()
 
 func play_error_sound():

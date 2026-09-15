@@ -18,7 +18,6 @@ func _on_body_entered(body):
 		victim = body
 		explode()
 
-
 func explode():
 	exploded = true
 	animated_sprite.play("Boom")
@@ -28,9 +27,10 @@ func explode():
 	
 	if victim:
 		if victim.is_in_group("player"):
-			victim.die()  # игрок умирает без параметров
+			victim.die()  # игрок без параметров
 		else:
-			victim.die(true)  # остальные с параметром
+			if victim.has_method("die"):
+				victim.die(true)  # все остальные с параметром
 	
 	timer.start()
 
