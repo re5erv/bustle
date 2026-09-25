@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rawfao1edu8y"
-path="res://.godot/imported/DeadMariner.png-96fdb6b2b8bc0b967f9572b0eb91d61a.ctex"
+uid="uid://bblrsiqeetjt6"
+path="res://.godot/imported/DeadMariner.png-bf5f7187e48431008d9fe13e4c7f0951.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/basetexs/Deads/DeadMariner.png"
-dest_files=["res://.godot/imported/DeadMariner.png-96fdb6b2b8bc0b967f9572b0eb91d61a.ctex"]
+source_file="res://textures/basetexs/DeadMariner.png"
+dest_files=["res://.godot/imported/DeadMariner.png-bf5f7187e48431008d9fe13e4c7f0951.ctex"]
 
 [params]
 

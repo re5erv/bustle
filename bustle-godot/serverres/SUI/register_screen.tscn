@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://c1l7ccvya2ego"]
+
+[ext_resource type="Script" uid="uid://bvs8dgnnpj0vi" path="res://serverres/Sscripts/RegisterScreen.gd" id="1_bie5b"]
+
+[node name="RegisterScreen" type="Control" unique_id=845214764]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bie5b")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2006347793]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10747976, 0.10747973, 0.10747973, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=192466944]
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -158.0
+offset_top = -91.0
+offset_right = 158.0
+offset_bottom = 91.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoginText" type="Label" parent="VBoxContainer" unique_id=542319067]
+layout_mode = 2
+text = "Log In / Sign Up"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="StatusText" type="Label" parent="VBoxContainer" unique_id=121322668]
+layout_mode = 2
+text = "                                                                            "
+horizontal_alignment = 1
+
+[node name="Nickname" type="LineEdit" parent="VBoxContainer" unique_id=1565597534]
+layout_mode = 2
+placeholder_text = "Nickname"
+alignment = 1
+
+[node name="Password" type="LineEdit" parent="VBoxContainer" unique_id=1825493833]
+layout_mode = 2
+placeholder_text = "Password"
+alignment = 1
+emoji_menu_enabled = false
+secret_character = "$"
+
+[node name="EnterButton" type="Button" parent="VBoxContainer" unique_id=1257884049]
+layout_mode = 2
+text = "ENTER"
+
+[node name="StatusText2" type="Label" parent="VBoxContainer" unique_id=2047445576]
+layout_mode = 2
+horizontal_alignment = 1

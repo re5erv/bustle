@@ -23,8 +23,8 @@ func _on_tut_pressed():
 	get_tree().change_scene_to_file("res://scenes/levels/oldworld.tscn")
 
 func _on_coop_pressed():
-	# Пока ничего не делает
-	pass
+	get_tree().change_scene_to_file("res://serverres/SUI/lobby.tscn")
+	
 
 func _on_exit_pressed():
 	get_tree().quit()

@@ -9,9 +9,8 @@ extends CharacterBody2D
 @export var military: bool = false
 @onready var Music = $Music
 
-
 var hunger_timer = 0.0
-var hunger_interval = 10.0  # каждые 10 секунд -1 голод
+var hunger_interval = 10.0
 
 @onready var Legs_sprite = $Torso/Legs
 @onready var Torso_sprite = $Torso
@@ -45,41 +44,43 @@ var current_datagun = null
 var is_empty_sound_playing = false
 var is_holster_animating = false
 
-# Для предметов (бревно и т.д.)
 var carried_item: String = ""
 var is_carrying_item: bool = false
 var item_speed_multiplier: float = 1.0
 
-# Для звука шагов
 var footstep_timer = 0.0
-var footstep_interval = 0.4  # Интервал между шагами
+var footstep_interval = 0.4
 
-
+func _enter_tree():
+	set_multiplayer_authority(name.to_int())
 
 func _ready():
-	
 	add_to_group("player")
+	
+	# Камера — только для своего игрока
+	camera.enabled = is_multiplayer_authority()
 	
 	Torso_sprite.play("Larp")
 	Legs_sprite.play("Larp")
 	stats.current_weapon = ""
 	stats.hunger = 100
-	
-	
+
 func _process(_delta):
-	
-	
-	#print("FPS: ", fps)
 	if dead:
 		return
-	time_played += _delta
-	var mouse_angle = global_position.direction_to(get_global_mouse_position()).angle()
-	rotation = mouse_angle + PI/2.0
+	
+	if is_multiplayer_authority():
+		var mouse_angle = global_position.direction_to(get_global_mouse_position()).angle()
+		rotation = mouse_angle + PI/2.0
+		time_played += _delta
+	else:
+		$AnimSync.apply_from_index()
 
 func _physics_process(_delta):
 	if dead:
 		return
-	
+	if not is_multiplayer_authority():
+		return
 	
 	var move_input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
@@ -97,7 +98,6 @@ func _physics_process(_delta):
 	velocity = final_dir * current_speed_final
 	move_and_slide()
 	
-	# Звук шагов
 	var is_moving = move_input.length() > 0.1
 	if is_moving and not dead:
 		if not footstep_sound.is_playing():
@@ -146,6 +146,7 @@ func _physics_process(_delta):
 					empty_sound.play()
 					await get_tree().create_timer(0.3).timeout
 					is_empty_sound_playing = false
+	
 	if not dead and satisfied:
 		hunger_timer += _delta
 		if hunger_timer >= hunger_interval:
@@ -154,11 +155,13 @@ func _physics_process(_delta):
 			if stats.hunger <= 0:
 				stats.hunger = 0
 				die()
-				
+
 func die_with_enemy(_from_enemy = false):
 	die()
-	
+
 func toggle_holster():
+	if not is_multiplayer_authority():
+		return
 	if is_holster_animating:
 		return
 	if is_carrying_item:
@@ -236,6 +239,9 @@ func toggle_holster():
 	is_holster_animating = false
 
 func shoot_nigg():
+	if not is_multiplayer_authority():
+		return
+	
 	if current_datagun:
 		current_datagun.ammo_in_mag -= 1
 	else:
@@ -262,6 +268,8 @@ func shoot_nigg():
 		Torso_sprite.play("Uzi")
 
 func axe_attack():
+	if not is_multiplayer_authority():
+		return
 	if not can_axe_attack or is_carrying_item:
 		return
 	
@@ -285,6 +293,8 @@ func axe_attack():
 	can_axe_attack = true
 
 func reload():
+	if not is_multiplayer_authority():
+		return
 	if is_reloading or is_carrying_item:
 		return
 	if stats.ammo_in_pocket <= 0:
@@ -328,11 +338,12 @@ func die():
 	
 	z_index = 0
 	print("Игрок умер")
-	var final_scene = preload("res://scenes/ui/FinalScene.tscn").instantiate()
-	add_child(final_scene)
 	
-	# Ставим игру на паузу
-	get_tree().paused = true
+	# Финальный экран — только для своего игрока
+	if is_multiplayer_authority():
+		var final_scene = preload("res://scenes/ui/FinalScene.tscn").instantiate()
+		add_child(final_scene)
+		get_tree().paused = true
 
 func update_hp_color():
 	var health_percent = float(stats.health) / float(stats.max_health)
@@ -393,6 +404,8 @@ func update_animations(move_input):
 		Legs_sprite.play(legs_anim)
 
 func interact():
+	if not is_multiplayer_authority():
+		return
 	if dead:
 		return
 	var nearby_item = get_nearest_item()
@@ -436,6 +449,8 @@ func get_nearest_item():
 	return nearest
 
 func pickup_item(item):
+	if not is_multiplayer_authority():
+		return
 	if dead:
 		return
 	if stats.current_weapon != "":
@@ -451,6 +466,8 @@ func pickup_item(item):
 	item.queue_free()
 
 func drop_item():
+	if not is_multiplayer_authority():
+		return
 	if not is_carrying_item:
 		return
 	
@@ -465,6 +482,8 @@ func drop_item():
 	item_speed_multiplier = 1.0
 
 func pickup_weapon(pickup):
+	if not is_multiplayer_authority():
+		return
 	if dead:
 		return
 	if is_carrying_item:
@@ -490,6 +509,8 @@ func pickup_weapon(pickup):
 	pickup.queue_free()
 
 func drop_weapon():
+	if not is_multiplayer_authority():
+		return
 	if stats.current_weapon == "":
 		return
 	
@@ -519,7 +540,7 @@ func drop_weapon():
 	
 	stats.current_weapon = ""
 	can_axe_attack = true
-	
+
 func play_hit_sound():
 	$HitShot.play()
 	
@@ -531,13 +552,15 @@ func play_collision_sound():
 	
 func play_cash_sound():
 	cash_sound.play()
-	
+
 var is_dialog_open = false
 
 func set_dialog_open(value):
 	is_dialog_open = value
 
 func talk():
+	if not is_multiplayer_authority():
+		return
 	if is_dialog_open:
 		return
 	
@@ -554,12 +577,10 @@ func talk():
 	if not nearest_npc:
 		return
 	
-	# Проверяем, жив ли NPC
 	if nearest_npc.has_method("is_alive") and not nearest_npc.is_alive():
 		print("Этот NPC мёртв!")
 		return
 	
-	# Проверяем, можно ли говорить с этим NPC
 	if (nearest_npc.is_in_group("AllyWar") or nearest_npc.is_in_group("Recruiter")) and not innocent:
 		print("Вы виновны! Военные не будут с вами говорить.")
 		return
@@ -601,7 +622,6 @@ func talk():
 	else:
 		return
 	
-	
 	var talk_ui = talk_scene.instantiate()
 	add_child(talk_ui)
 
@@ -624,9 +644,9 @@ func play_talk_sound():
 func play_psycho_sound():
 	$PsychoTalk.play()
 
-	
 func play_ship_sound():
 	$EndShip.play()
+	
 func play_apply_sound():
 	$Apply.play()
 	
@@ -637,7 +657,6 @@ func military_music_sound():
 func play_error_sound():
 	$Error.play()
 
-
 func set_innocent(value):
 	innocent = value
 	if not siren_played and not innocent:
@@ -646,6 +665,8 @@ func set_innocent(value):
 	print("innocent = ", innocent)
 
 func pause_menu():
+	if not is_multiplayer_authority():
+		return
 	get_tree().paused = true
 	var pause_ui = preload("res://scenes/ui/PauseMenu.tscn").instantiate()
 	add_child(pause_ui)

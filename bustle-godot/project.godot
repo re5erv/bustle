@@ -11,12 +11,18 @@ config_version=5
 [application]
 
 config/name="BustleGodot"
-run/main_scene="uid://dkhbrlso177us"
+run/main_scene="uid://c1l7ccvya2ego"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-boot_splash/bg_color=Color(0, 0.09724771, 0.00964669, 1)
-boot_splash/image="uid://b1cyv37551aj5"
-config/icon="uid://b1cyv37551aj5"
-config/windows_native_icon="res://pictures/BIcon.ico"
+boot_splash/bg_color=Color(0.08500192, 0.08500192, 0.08500192, 1)
+boot_splash/stretch_mode=0
+boot_splash/image="uid://bwtwo1qmwb1j7"
+config/icon="uid://bwtwo1qmwb1j7"
+config/windows_native_icon="res://BarbarC7 (1).ico"
+
+[autoload]
+
+NetworkManager="*uid://qo2t0txhntv"
+PlayerData="*uid://dur8qbwvkqpe1"
 
 [display]
 
@@ -34,9 +40,10 @@ movie_writer/movie_file="D:/Bustle/bustle/bustle-godot/devclips/devclip.avi"
 [file_customization]
 
 folder_colors={
-"res://pictures/": "green",
+"res://pictures/": "gray",
 "res://scenes/": "red",
-"res://scripts/": "blue",
+"res://scripts/": "orange",
+"res://serverres/": "blue",
 "res://sounds/": "purple",
 "res://textures/": "yellow",
 "res://textures/basetexs/": "yellow",
@@ -60,6 +67,10 @@ player=""
 Recruiter=""
 AmmoTrader=""
 Psycho=""
+
+[gui]
+
+theme/custom_font="uid://4pg72bpn401j"
 
 [input]
 

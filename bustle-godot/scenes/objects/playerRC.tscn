@@ -26,6 +26,18 @@
 [ext_resource type="AudioStream" uid="uid://c6g35e3lg1fss" path="res://sounds/Psycho.mp3" id="24_55v1y"]
 [ext_resource type="Script" uid="uid://baalbpmgxnpak" path="res://scenes/objects/diagmusic.gd" id="24_yo4l2"]
 [ext_resource type="AudioStream" uid="uid://b1w4641tf86ix" path="res://sounds/Dead.mp3" id="25_xtcbk"]
+[ext_resource type="Script" uid="uid://c2o450njyb7mh" path="res://scenes/objects/anim_sync.gd" id="27_gj1ce"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gj1ce"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("AnimSync:anim_index")
+properties/2/spawn = true
+properties/2/replication_mode = 2
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
 radius = 6.0
@@ -609,6 +621,11 @@ collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_g0usk")
 
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1666718273]
+process_mode = 3
+auto_translate_mode = 1
+replication_config = SubResource("SceneReplicationConfig_gj1ce")
+
 [node name="AxeHolster" type="Sprite2D" parent="." unique_id=1233121640]
 z_index = 2
 position = Vector2(0.5, 7)
@@ -632,7 +649,7 @@ editor_draw_drag_margin = true
 [node name="Torso" type="AnimatedSprite2D" parent="." unique_id=905244071]
 z_index = 2
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"Dead"
+animation = &"ShootAxe"
 
 [node name="Legs" type="AnimatedSprite2D" parent="Torso" unique_id=927699904]
 z_index = -1
@@ -641,6 +658,18 @@ animation = &"Larp"
 
 [node name="ShootPos" type="Node2D" parent="." unique_id=602663810]
 position = Vector2(3.5, -16)
+
+[node name="Stats" type="Node" parent="." unique_id=1845216679]
+script = ExtResource("7_2rlf8")
+ammo_in_pocket = 0
+
+[node name="Holster" type="Node" parent="." unique_id=1091609429]
+script = ExtResource("9_dunks")
+
+[node name="AnimSync" type="Node" parent="." unique_id=1501558039]
+script = ExtResource("27_gj1ce")
+
+[node name="CanvasLayer" parent="." unique_id=2061645113 instance=ExtResource("15_nsted")]
 
 [node name="ShootSound" type="AudioStreamPlayer" parent="." unique_id=1671742828]
 stream = ExtResource("3_h5uus")
@@ -655,16 +684,9 @@ stream = ExtResource("5_q8hb4")
 stream = ExtResource("6_ksjmp")
 volume_db = -20.982
 
-[node name="Stats" type="Node" parent="." unique_id=1845216679]
-script = ExtResource("7_2rlf8")
-ammo_in_pocket = 0
-
 [node name="Empty" type="AudioStreamPlayer" parent="." unique_id=1062824003]
 stream = ExtResource("8_0ay4w")
 volume_db = -5.474
-
-[node name="Holster" type="Node" parent="." unique_id=1091609429]
-script = ExtResource("9_dunks")
 
 [node name="Cash" type="AudioStreamPlayer" parent="." unique_id=1020809995]
 stream = ExtResource("12_8ejm2")
@@ -672,8 +694,6 @@ stream = ExtResource("12_8ejm2")
 [node name="HitShot" type="AudioStreamPlayer" parent="." unique_id=217832073]
 stream = ExtResource("14_xgkn1")
 volume_db = -10.0
-
-[node name="CanvasLayer" parent="." unique_id=2061645113 instance=ExtResource("15_nsted")]
 
 [node name="Step" type="AudioStreamPlayer" parent="." unique_id=1434628332]
 stream = ExtResource("16_e561f")

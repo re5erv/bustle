@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1kv86fem2tvl"
-path="res://.godot/imported/DeadStriker.png-7290bf3f6d89821fc0720af0f2fa7c9e.ctex"
+uid="uid://bwtwo1qmwb1j7"
+path="res://.godot/imported/BarbarC7.png-71335407e4e07fa7203635810457e1b9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/basetexs/Deads/DeadStriker.png"
-dest_files=["res://.godot/imported/DeadStriker.png-7290bf3f6d89821fc0720af0f2fa7c9e.ctex"]
+source_file="res://BarbarC7.png"
+dest_files=["res://.godot/imported/BarbarC7.png-71335407e4e07fa7203635810457e1b9.ctex"]
 
 [params]
 

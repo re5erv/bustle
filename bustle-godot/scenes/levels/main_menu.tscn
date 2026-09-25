@@ -3,16 +3,10 @@
 [ext_resource type="Script" uid="uid://c55iit3oagv7s" path="res://scripts/main_menu.gd" id="1_keln3"]
 [ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="1_leamy"]
 [ext_resource type="PackedScene" uid="uid://d3l6e8ewojp1i" path="res://scenes/ui/spinhelmet.tscn" id="2_721jg"]
-[ext_resource type="Texture2D" uid="uid://clke05ppmy3jw" path="res://textures/basetexs/background.png" id="3_721jg"]
-[ext_resource type="Texture2D" uid="uid://qpf1y2gwqdj1" path="res://textures/basetexs/Faces/Mariner.png" id="4_geflf"]
-[ext_resource type="Texture2D" uid="uid://bk1cv1nss4ymv" path="res://textures/basetexs/Faces/Striker.png" id="5_wko7x"]
-[ext_resource type="Texture2D" uid="uid://rawfao1edu8y" path="res://textures/basetexs/Deads/DeadMariner.png" id="6_crctu"]
+[ext_resource type="Theme" uid="uid://buscpxh7rx0hr" path="res://textures/themes/fontth.tres" id="4_sn5u3"]
 [ext_resource type="AudioStream" uid="uid://bk04dvxon2eht" path="res://sounds/music/MainMenuBustle.mp3" id="7_crctu"]
-[ext_resource type="Theme" uid="uid://cnjnj6mkyxxhv" path="res://SpriteFrames/new_theme.tres" id="7_fwnpy"]
 [ext_resource type="Script" uid="uid://ytqkfhky77ed" path="res://scenes/levels/dead_sprite.gd" id="7_sn5u3"]
 [ext_resource type="SpriteFrames" uid="uid://c0wru616crj1d" path="res://SpriteFrames/SW1.tres" id="9_cn35j"]
-[ext_resource type="Texture2D" uid="uid://bg7n2qsejgy3y" path="res://textures/basetexs/BarbarEmblem.png" id="11_ohdsy"]
-[ext_resource type="Texture2D" uid="uid://conw2gxhnp15e" path="res://textures/basetexs/BasterEmblem.png" id="12_fwnpy"]
 
 [sub_resource type="Animation" id="Animation_crctu"]
 length = 0.001
@@ -61,11 +55,20 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_keln3")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=491529500]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18717614, 0.18717614, 0.18717614, 1)
+
 [node name="AnimatedSprite2D" parent="." unique_id=1728286412 instance=ExtResource("2_721jg")]
 process_mode = 3
-position = Vector2(576, 193)
+position = Vector2(580, 300)
 scale = Vector2(2, 2)
-frame_progress = 0.34629607
+frame_progress = 0.018477954
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1074150619]
 z_index = -1
@@ -75,36 +78,29 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_721jg")
 expand_mode = 1
-
-[node name="Mariner" type="Sprite2D" parent="." unique_id=1621745661]
-modulate = Color(1, 1, 1, 0.8784314)
-position = Vector2(105, 154)
-texture = ExtResource("4_geflf")
-flip_h = true
-
-[node name="Mariner2" type="Sprite2D" parent="." unique_id=221130715]
-modulate = Color(1, 1, 1, 0.8784314)
-position = Vector2(1028, 154)
-texture = ExtResource("5_wko7x")
 
 [node name="ShopName" type="Label" parent="." unique_id=142168248]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -62.5
-offset_top = 88.0
-offset_right = 62.5
-offset_bottom = 131.0
+offset_left = -81.5
+offset_top = 46.0
+offset_right = 81.5
+offset_bottom = 89.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0.22352941, 0.34117648, 0.105882354, 1)
-theme_override_constants/outline_size = 14
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.7764706, 0.34901962, 0, 1)
+theme_override_constants/line_spacing = 0
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/shadow_offset_x = 9
+theme_override_constants/shadow_offset_y = -6
+theme_override_constants/outline_size = 11
 theme_override_fonts/font = ExtResource("1_leamy")
 theme_override_font_sizes/font_size = 50
-text = "Bustle: The prologue"
+text = "BUSTLE"
 horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=781348937]
@@ -124,12 +120,12 @@ grow_vertical = 2
 [node name="Play" type="Button" parent="VBoxContainer" unique_id=437034444]
 process_mode = 3
 layout_mode = 2
-theme = ExtResource("7_fwnpy")
-theme_override_colors/font_color = Color(0.4392157, 0.4745098, 0.043137256, 1)
-theme_override_colors/font_focus_color = Color(0.22352941, 0.34117648, 0.105882354, 1)
-theme_override_colors/font_pressed_color = Color(0.31764707, 0.3372549, 0, 1)
-theme_override_colors/font_hover_color = Color(0.14509805, 0.24705882, 0.0627451, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme = ExtResource("4_sn5u3")
+theme_override_colors/font_color = Color(1, 0.4745098, 0.043137256, 1)
+theme_override_colors/font_focus_color = Color(1, 0.34117648, 0.105882354, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.3372549, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0.24705882, 0.0627451, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("1_leamy")
 theme_override_font_sizes/font_size = 35
@@ -138,11 +134,12 @@ text = "Offline play"
 [node name="Tutor" type="Button" parent="VBoxContainer" unique_id=1091056150]
 process_mode = 3
 layout_mode = 2
-theme_override_colors/font_color = Color(0.4392157, 0.4745098, 0.043137256, 1)
-theme_override_colors/font_focus_color = Color(0.22352941, 0.34117648, 0.105882354, 1)
-theme_override_colors/font_pressed_color = Color(0.31764707, 0.3372549, 0, 1)
-theme_override_colors/font_hover_color = Color(0.14509805, 0.24705882, 0.0627451, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme = ExtResource("4_sn5u3")
+theme_override_colors/font_color = Color(1, 0.4745098, 0.043137256, 1)
+theme_override_colors/font_focus_color = Color(1, 0.34117648, 0.105882354, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.3372549, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0.24705882, 0.0627451, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("1_leamy")
 theme_override_font_sizes/font_size = 35
@@ -157,7 +154,7 @@ theme_override_colors/font_pressed_color = Color(0.6862745, 0.6862745, 0.6862745
 theme_override_colors/font_hover_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
 theme_override_fonts/font = ExtResource("1_leamy")
 theme_override_font_sizes/font_size = 35
-text = "Co-op"
+text = "Multiplayer"
 
 [node name="Exit3" type="Button" parent="VBoxContainer" unique_id=851343432]
 process_mode = 3
@@ -176,7 +173,6 @@ text = "Exit"
 position = Vector2(988, 498.00006)
 rotation = -2.0333085
 scale = Vector2(5, 5)
-texture = ExtResource("6_crctu")
 script = ExtResource("7_sn5u3")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="DeadSprite" unique_id=615451291]
@@ -214,11 +210,3 @@ offset_right = 42.0
 offset_bottom = -573.0
 grow_horizontal = 2
 grow_vertical = 0
-
-[node name="Texture2" type="TextureRect" parent="HBoxContainer" unique_id=993275732]
-layout_mode = 2
-texture = ExtResource("11_ohdsy")
-
-[node name="Texture" type="TextureRect" parent="HBoxContainer" unique_id=1485676175]
-layout_mode = 2
-texture = ExtResource("12_fwnpy")
