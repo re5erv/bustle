@@ -56,9 +56,16 @@ func _enter_tree():
 
 func _ready():
 	add_to_group("player")
-	
-	# Камера — только для своего игрока
 	camera.enabled = is_multiplayer_authority()
+	
+	var hud_layer = get_node_or_null("HUDLayer")
+	if hud_layer:
+		if is_multiplayer_authority():
+			var hud = hud_layer.get_node_or_null("Control")
+			if hud and hud.has_method("setup"):
+				hud.setup(self)
+		else:
+			hud_layer.queue_free()
 	
 	Torso_sprite.play("Larp")
 	Legs_sprite.play("Larp")
@@ -339,7 +346,6 @@ func die():
 	z_index = 0
 	print("Игрок умер")
 	
-	# Финальный экран — только для своего игрока
 	if is_multiplayer_authority():
 		var final_scene = preload("res://scenes/ui/FinalScene.tscn").instantiate()
 		add_child(final_scene)

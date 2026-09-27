@@ -8,6 +8,8 @@ var peer: ENetMultiplayerPeer = null
 var server_name: String = "My Server"
 var heartbeat_timer: Timer = null
 
+var pending_ip: String = ""
+
 signal server_started
 signal client_connected
 signal connection_failed
@@ -15,8 +17,12 @@ signal player_connected(peer_id)
 signal player_disconnected(peer_id)
 
 func start_server(_name: String = "My Server") -> void:
+	# Закрываем старый peer, если он был
 	if peer != null:
-		return
+		print("WARN: start_server called, closing old peer.")
+		peer.close()
+		peer = null
+		multiplayer.multiplayer_peer = null
 	
 	server_name = _name
 	peer = ENetMultiplayerPeer.new()
@@ -38,8 +44,12 @@ func start_server(_name: String = "My Server") -> void:
 	_start_heartbeat()
 
 func start_client(ip: String) -> void:
+	# Закрываем старый peer, если он был
 	if peer != null:
-		return
+		print("WARN: start_client called, closing old peer.")
+		peer.close()
+		peer = null
+		multiplayer.multiplayer_peer = null
 	
 	peer = ENetMultiplayerPeer.new()
 	var error = peer.create_client(ip, PORT)

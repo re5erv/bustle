@@ -450,12 +450,12 @@ sources/0 = SubResource("TileSetAtlasSource_gy5pc")
 [node name="World" type="Node2D" unique_id=2112511336]
 script = ExtResource("1_ajn21")
 
-[node name="PlayerContainer" type="Node2D" parent="." unique_id=1102122961]
-position = Vector2(544, 88)
-
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=133610477]
 _spawnable_scenes = PackedStringArray("uid://cditcctgy00cd")
 spawn_path = NodePath("../PlayerContainer")
+
+[node name="PlayerContainer" type="Node2D" parent="." unique_id=1102122961]
+position = Vector2(544, 88)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2103702934]
 z_index = -1

@@ -16,8 +16,8 @@ func _ready():
 	refresh_button.pressed.connect(_on_refresh_pressed)
 	
 	NetworkManager.server_started.connect(_on_server_started)
-	NetworkManager.client_connected.connect(_on_client_connected)
 	NetworkManager.connection_failed.connect(_on_connection_failed)
+	# client_connected здесь НЕ подключаем — его слушает World, а не лобби.
 	
 	_on_refresh_pressed()
 
@@ -67,7 +67,10 @@ func _on_server_join(server_data):
 	var ip = server_data.get("ip", "127.0.0.1")
 	status_label.text = "Joining " + server_data.get("name", "server") + "..."
 	print("Joining: ", ip)
-	NetworkManager.start_client(ip)
+	
+	# Запоминаем ip и грузим World. Подключение произойдёт внутри World._ready().
+	NetworkManager.pending_ip = ip
+	get_tree().change_scene_to_file(WORLD_SCENE)
 
 func _on_host_pressed():
 	print("=== HOST PRESSED ===")
@@ -76,11 +79,6 @@ func _on_host_pressed():
 
 func _on_server_started():
 	status_label.text = "Server started! Loading world..."
-	await get_tree().create_timer(0.5).timeout
-	get_tree().change_scene_to_file(WORLD_SCENE)
-
-func _on_client_connected():
-	status_label.text = "Connected! Loading world..."
 	await get_tree().create_timer(0.5).timeout
 	get_tree().change_scene_to_file(WORLD_SCENE)
 
