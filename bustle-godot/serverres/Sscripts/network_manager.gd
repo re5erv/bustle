@@ -81,9 +81,7 @@ func disconnect_all() -> void:
 
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		_unregister_from_master()
-		await get_tree().create_timer(0.3).timeout
-		get_tree().quit()
+		_unregister_and_quit()
 
 # ================== МАСТЕР-СЕРВЕР ==================
 
@@ -139,6 +137,48 @@ func _unregister_from_master():
 	var headers = ["Content-Type: application/json"]
 	var body = JSON.stringify(data)
 	http.request(MASTER_URL + "/unregister", headers, HTTPClient.METHOD_POST, body)
+	
+func _unregister_and_quit():
+	print("[NET] Closing, sending unregister...")
+	
+	if peer == null:
+		print("[NET] no peer, quitting")
+		get_tree().quit()
+		return
+	
+	var http = HTTPClient.new()
+	var err = http.connect_to_host("127.0.0.1", 42070)
+	if err != OK:
+		print("[NET] connect_to_host failed: ", err)
+		get_tree().quit()
+		return
+	
+	# Ждём соединения
+	while http.get_status() == HTTPClient.STATUS_CONNECTING or http.get_status() == HTTPClient.STATUS_RESOLVING:
+		http.poll()
+		OS.delay_msec(10)
+	
+	if http.get_status() != HTTPClient.STATUS_CONNECTED:
+		print("[NET] not connected, status: ", http.get_status())
+		get_tree().quit()
+		return
+	
+	# Шлём POST /unregister
+	var body = JSON.stringify({"ip": "127.0.0.1", "port": PORT})
+	var headers = ["Content-Type: application/json"]
+	http.request(HTTPClient.METHOD_POST, "/unregister", headers, body)
+	
+	# Ждём завершения запроса
+	while http.get_status() == HTTPClient.STATUS_REQUESTING:
+		http.poll()
+		OS.delay_msec(10)
+	
+	if http.has_response():
+		print("[NET] unregister response: ", http.get_response_code())
+	else:
+		print("[NET] no response from master")
+	
+	get_tree().quit()
 
 # ================== СИГНАЛЫ ==================
 

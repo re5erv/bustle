@@ -10,7 +10,7 @@ var start_pos: Vector2
 var can_hit = true
 var current_dir: float = 0
 var wobble_timer: float = 0.0
-var enemy_bullet = false  
+var enemy_bullet = false
 
 func _ready():
 	global_position = pos
@@ -25,6 +25,12 @@ func _ready():
 	collision_mask = 0
 
 func _physics_process(delta):
+	# Двигается и удаляется только на сервере.
+	# У клиента position/rotation приходят через MultiplayerSynchronizer,
+	# а удаление реплицирует MultiplayerSpawner.
+	if not multiplayer.is_server():
+		return
+	
 	var distance_traveled = global_position.distance_to(start_pos)
 	
 	if distance_traveled < 150:
@@ -44,7 +50,11 @@ func _physics_process(delta):
 	if distance_traveled > max_distance:
 		queue_free()
 
+
 func _on_hit_area_body_entered(body):
+	# Коллизии обрабатывает только сервер
+	if not multiplayer.is_server():
+		return
 	if not can_hit:
 		return
 	
@@ -90,7 +100,10 @@ func _on_hit_area_body_entered(body):
 	
 	queue_free()
 
+
 func _on_hit_area_area_entered(area):
+	if not multiplayer.is_server():
+		return
 	if not can_hit:
 		return
 	

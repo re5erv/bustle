@@ -32,7 +32,7 @@ var min_zoom = 1
 var max_zoom = 5
 var zoom_step = 0.1
 
-var dead = false
+@export var dead = false
 var shoot_timer = 0.0
 var fire_rate = 0.08
 
@@ -56,16 +56,14 @@ func _enter_tree():
 
 func _ready():
 	add_to_group("player")
+	print("[PLAYER] name=", name, " groups=", get_groups())
 	camera.enabled = is_multiplayer_authority()
 	
-	var hud_layer = get_node_or_null("HUDLayer")
-	if hud_layer:
-		if is_multiplayer_authority():
-			var hud = hud_layer.get_node_or_null("Control")
-			if hud and hud.has_method("setup"):
-				hud.setup(self)
-		else:
-			hud_layer.queue_free()
+	# HUD — только у своего игрока. У чужих — удаляем локально.
+	var hud_layer = get_node_or_null("HudLayer")
+	if hud_layer and not is_multiplayer_authority():
+		hud_layer.visible = false
+		hud_layer.process_mode = Node.PROCESS_MODE_DISABLED
 	
 	Torso_sprite.play("Larp")
 	Legs_sprite.play("Larp")
@@ -256,23 +254,46 @@ func shoot_nigg():
 		empty_sound.play()
 		return
 	
-	var liner = liner_scene.instantiate()
-	var spawn_offset = Vector2(randf_range(8, 16), randf_range(-10, -20)).rotated(rotation)
-	liner.global_position = global_position + spawn_offset
-	liner.rotation = randf_range(-PI, PI)
-	get_parent().add_child(liner)
-	
-	var bullet = bullet_path.instantiate()
-	bullet.dir = rotation
-	bullet.pos = $ShootPos.global_position
-	get_parent().add_child(bullet)
-	
+	# Визуал и звук — только у стрелка, локально
 	Torso_sprite.play("ShootUzi")
 	shoot_sound.play()
+	
+	# Просим сервер заспавнить пулю и линер
+	var shooter_id = multiplayer.get_unique_id()
+	request_spawn_bullet.rpc_id(1, rotation, $ShootPos.global_position, shooter_id)
 	
 	await get_tree().create_timer(0.1).timeout
 	if not Input.is_action_pressed("shoot"):
 		Torso_sprite.play("Uzi")
+
+
+@rpc("any_peer", "call_local", "reliable")
+func request_spawn_bullet(bullet_rotation: float, bullet_pos: Vector2, shooter_id: int):
+	if not multiplayer.is_server():
+		return
+	
+	# Проверяем, что стрелок — реально подключённый игрок
+	if shooter_id != 1 and not multiplayer.get_peers().has(shooter_id):
+		return
+	
+	# Линер (гильза)
+	var liner = liner_scene.instantiate()
+	var spawn_offset = Vector2(randf_range(8, 16), randf_range(-10, -20)).rotated(bullet_rotation)
+	liner.global_position = bullet_pos + spawn_offset
+	liner.rotation = randf_range(-PI, PI)
+	liner.name = "Liner_" + str(Time.get_ticks_usec())
+	var debris = get_tree().current_scene.get_node_or_null("DebrisContainer")
+	if debris:
+		debris.add_child(liner)
+
+	
+	# Пуля
+	var bullet = bullet_path.instantiate()
+	bullet.dir = bullet_rotation
+	bullet.pos = bullet_pos
+	bullet.name = "Bullet_" + str(Time.get_ticks_usec())
+	get_parent().add_child(bullet)
+
 
 func axe_attack():
 	if not is_multiplayer_authority():
@@ -328,6 +349,13 @@ func reload():
 func take_damage(dmg):
 	if dead:
 		return
+	if not multiplayer.is_server():
+		return   # клиент сам не наносит урон, только сервер
+	apply_damage.rpc(dmg)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func apply_damage(dmg):
 	stats.health -= dmg
 	stats.health = max(stats.health, 0)
 	update_hp_color()

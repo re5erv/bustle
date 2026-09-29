@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://baalbpmgxnpak" path="res://scenes/objects/diagmusic.gd" id="24_yo4l2"]
 [ext_resource type="AudioStream" uid="uid://b1w4641tf86ix" path="res://sounds/Dead.mp3" id="25_xtcbk"]
 [ext_resource type="Script" uid="uid://c2o450njyb7mh" path="res://scripts/anim_sync.gd" id="27_gj1ce"]
+[ext_resource type="Script" uid="uid://btld7tbt5in08" path="res://scripts/DataGun.gd" id="28_xnrrs"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gj1ce"]
 properties/0/path = NodePath(".:position")
@@ -38,10 +39,21 @@ properties/1/replication_mode = 1
 properties/2/path = NodePath("AnimSync:anim_index")
 properties/2/spawn = true
 properties/2/replication_mode = 2
+properties/3/path = NodePath("Stats:health")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("Torso:animation")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+properties/5/path = NodePath("Torso/Legs:animation")
+properties/5/spawn = true
+properties/5/replication_mode = 1
+properties/6/path = NodePath(".:dead")
+properties/6/spawn = true
+properties/6/replication_mode = 2
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_penn4"]
 radius = 6.0
-height = 22.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gv3ub"]
 atlas = ExtResource("5_qlg0r")
@@ -638,8 +650,10 @@ position = Vector2(6.5, -0.5)
 texture = ExtResource("10_68atb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1611413304]
+z_index = 7
+position = Vector2(0, 1)
 rotation = -1.5707964
-shape = SubResource("CapsuleShape2D_hyrlu")
+shape = SubResource("CircleShape2D_penn4")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1427035777]
 zoom = Vector2(5, 5)
@@ -665,6 +679,14 @@ ammo_in_pocket = 0
 
 [node name="Holster" type="Node" parent="." unique_id=1091609429]
 script = ExtResource("9_dunks")
+holsted_weapon = "Uzi"
+
+[node name="DataGunNode" type="Node" parent="Holster" unique_id=1338810883]
+script = ExtResource("28_xnrrs")
+gun_name = "Uzi"
+ammo_in_mag = 32
+in_mag_max = 32
+holsted = true
 
 [node name="AnimSync" type="Node" parent="." unique_id=1501558039]
 script = ExtResource("27_gj1ce")

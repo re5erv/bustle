@@ -2,6 +2,19 @@
 
 [ext_resource type="Texture2D" uid="uid://ttm3ydsk8av8" path="res://textures/basetexs/Liner.png" id="1_cvmpf"]
 
-[node name="Sprite2D" type="Sprite2D" unique_id=1298564898]
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_6g1dt"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Gilza" type="Node2D" unique_id=1371806931]
 scale = Vector2(0.1, 0.1)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1314448264]
+replication_config = SubResource("SceneReplicationConfig_6g1dt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=496320162]
 texture = ExtResource("1_cvmpf")

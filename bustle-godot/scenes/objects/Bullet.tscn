@@ -10,6 +10,14 @@ size = Vector2(2, 2.1666665)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
 size = Vector2(1.6666667, 2.0833335)
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_k3s4m"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
 [node name="Bullet" type="CharacterBody2D" unique_id=496615419]
 collision_mask = 3
 script = ExtResource("1_d4b24")
@@ -32,3 +40,6 @@ collision_mask = 3
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=158071724]
 scale = Vector2(0.3, 0.3)
 shape = SubResource("RectangleShape2D_riqys")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=368425671]
+replication_config = SubResource("SceneReplicationConfig_k3s4m")
