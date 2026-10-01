@@ -19,14 +19,19 @@ boot_splash/image="uid://bwtwo1qmwb1j7"
 config/icon="uid://bwtwo1qmwb1j7"
 config/windows_native_icon="res://BarbarC7 (1).ico"
 
+[audio]
+
+buses/default_bus_layout="uid://3wegrlb0t3bm"
+
 [autoload]
 
 NetworkManager="*uid://qo2t0txhntv"
 PlayerData="*uid://dur8qbwvkqpe1"
+AudioManager="*uid://dsgyfmbw8xwp6"
 
 [display]
 
-window/size/initial_position_type=0
+window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 mouse_cursor/custom_image="uid://bkgf76g1dhlks"

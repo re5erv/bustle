@@ -7,7 +7,7 @@ extends CharacterBody2D
 @onready var stats = $Stats
 @export var satisfied: bool = true
 @export var military: bool = false
-@onready var Music = $Music
+
 
 var hunger_timer = 0.0
 var hunger_interval = 10.0
@@ -684,9 +684,9 @@ func play_ship_sound():
 func play_apply_sound():
 	$Apply.play()
 	
-func military_music_sound():
-	Music.stream = load("res://sounds/music/G9key.ogg")
-	Music.play()
+#func military_music_sound():
+#	Music.stream = load("res://sounds/music/G9key.ogg")
+#	Music.play()
 
 func play_error_sound():
 	$Error.play()

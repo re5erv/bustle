@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://1ybntt2bekja"]
+
+[ext_resource type="Script" uid="uid://db755twrpu8no" path="res://serverres/Sscripts/lobby.gd" id="1_iy7yu"]
+
+[node name="Lobby" type="Control" unique_id=1765580617]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iy7yu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=678233429]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=779983864]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1194087829]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2271716]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "SERVERS"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=190898572]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HostButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1948453953]
+layout_mode = 2
+text = "HOST"
+
+[node name="RefreshButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1760388299]
+layout_mode = 2
+text = "REFRESH"
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=526798617]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1076342254]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ServerList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1391131338]
+layout_mode = 2

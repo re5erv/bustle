@@ -21,10 +21,7 @@
 [ext_resource type="AudioStream" uid="uid://cjgfjj0h477vq" path="res://sounds/Error.mp3" id="19_8n1dp"]
 [ext_resource type="AudioStream" uid="uid://by8840l1il8gg" path="res://sounds/Apply.mp3" id="20_1ekbm"]
 [ext_resource type="AudioStream" uid="uid://dusg1okrbg1c1" path="res://sounds/EndShip.mp3" id="21_d0d1o"]
-[ext_resource type="AudioStream" uid="uid://bh7v0opvxlqyo" path="res://sounds/music/sintart1.ogg" id="22_yo4l2"]
-[ext_resource type="AudioStream" uid="uid://copwjadyupleu" path="res://sounds/music/Wildsavageryloop1.mp3" id="23_nq54x"]
 [ext_resource type="AudioStream" uid="uid://c6g35e3lg1fss" path="res://sounds/Psycho.mp3" id="24_55v1y"]
-[ext_resource type="Script" uid="uid://baalbpmgxnpak" path="res://scenes/objects/diagmusic.gd" id="24_yo4l2"]
 [ext_resource type="AudioStream" uid="uid://b1w4641tf86ix" path="res://sounds/Dead.mp3" id="25_xtcbk"]
 [ext_resource type="Script" uid="uid://c2o450njyb7mh" path="res://scripts/anim_sync.gd" id="27_gj1ce"]
 [ext_resource type="Script" uid="uid://btld7tbt5in08" path="res://scripts/DataGun.gd" id="28_xnrrs"]
@@ -736,18 +733,6 @@ stream = ExtResource("20_1ekbm")
 [node name="EndShip" type="AudioStreamPlayer" parent="." unique_id=1821718312]
 process_mode = 3
 stream = ExtResource("21_d0d1o")
-
-[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1992108151]
-stream = ExtResource("22_yo4l2")
-volume_db = -5.474
-autoplay = true
-parameters/looping = true
-
-[node name="Diag" type="AudioStreamPlayer" parent="." unique_id=763233107]
-stream = ExtResource("23_nq54x")
-volume_db = -16.086
-parameters/looping = true
-script = ExtResource("24_yo4l2")
 
 [node name="PsychoTalk" type="AudioStreamPlayer" parent="." unique_id=1320950774]
 process_mode = 3

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cgjkrea4f81uo" path="res://scripts/world.gd" id="1_ajn21"]
 [ext_resource type="Texture2D" uid="uid://btsfn507v8yl1" path="res://textures/basetexs/world_tileset3.png" id="1_whyby"]
 [ext_resource type="PackedScene" uid="uid://cfgrxohyn7rfh" path="res://scenes/objects/AxePick.tscn" id="2_7jh04"]
+[ext_resource type="AudioStream" uid="uid://dnul4w5upntf8" path="res://sounds/music/Inroaded.mp3" id="5_sqnqy"]
 [ext_resource type="PackedScene" uid="uid://dvmjfbkcd40ij" path="res://scenes/objects/Mine.tscn" id="26_qh335"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k0juu"]
@@ -478,3 +479,10 @@ position = Vector2(674, 29)
 
 [node name="Bomb3" parent="." unique_id=1888224575 instance=ExtResource("26_qh335")]
 position = Vector2(328, 180)
+
+[node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="." unique_id=1828412202]
+stream = ExtResource("5_sqnqy")
+volume_db = -6.035
+autoplay = true
+bus = &"Music"
+parameters/looping = true

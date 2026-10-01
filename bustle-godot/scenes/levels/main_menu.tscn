@@ -156,6 +156,17 @@ theme_override_fonts/font = ExtResource("1_leamy")
 theme_override_font_sizes/font_size = 35
 text = "Multiplayer"
 
+[node name="Settings" type="Button" parent="VBoxContainer" unique_id=116284069]
+process_mode = 3
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7666196, 0.76661956, 0.76661956, 1)
+theme_override_colors/font_focus_color = Color(0.70796657, 0.7079665, 0.7079665, 1)
+theme_override_colors/font_pressed_color = Color(0.6862745, 0.6862745, 0.6862745, 1)
+theme_override_colors/font_hover_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
+theme_override_fonts/font = ExtResource("1_leamy")
+theme_override_font_sizes/font_size = 35
+text = "Settings"
+
 [node name="Exit3" type="Button" parent="VBoxContainer" unique_id=851343432]
 process_mode = 3
 layout_mode = 2
@@ -183,6 +194,7 @@ autoplay = &"new_animation"
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1715608546]
 stream = ExtResource("7_crctu")
 volume_db = -7.298
+bus = &"Music"
 parameters/looping = true
 
 [node name="Torso" type="AnimatedSprite2D" parent="." unique_id=502429177]
