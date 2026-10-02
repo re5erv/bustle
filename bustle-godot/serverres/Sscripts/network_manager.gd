@@ -2,7 +2,7 @@ extends Node
 
 const PORT: int = 42069
 const MAX_PLAYERS: int = 32
-const MASTER_URL: String = "http://127.0.0.1:42070"
+const MASTER_URL: String = "https://ms-bustle.reservdev.ru"
 
 var peer: ENetMultiplayerPeer = null
 var server_name: String = "My Server"

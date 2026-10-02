@@ -6,7 +6,7 @@ extends Control
 @onready var password_field = $VBoxContainer/Password
 @onready var enter_button = $VBoxContainer/EnterButton
 
-const MASTER_URL = "http://127.0.0.1:42070"
+const MASTER_URL = "https://ms-bustle.reservdev.ru"
 
 var is_connecting = false
 var connecting_position = 0

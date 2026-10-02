@@ -5,7 +5,7 @@ extends Control
 @onready var refresh_button = $MarginContainer/VBoxContainer/HBoxContainer/RefreshButton
 @onready var status_label = $MarginContainer/VBoxContainer/StatusLabel
 
-const MASTER_URL = "http://127.0.0.1:42070"
+const MASTER_URL = "https://ms-bustle.reservdev.ru"
 const SERVER_ENTRY = preload("res://serverres/SUI/server_entry.tscn")
 const WORLD_SCENE = "res://scenes/levels/Prevworld.tscn"
 

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://v6ihlhs7yob7"]
+
+[ext_resource type="Script" uid="uid://cpbms0go5ghxc" path="res://serverres/Sscripts/server_entry.gd" id="1_ir2iw"]
+[ext_resource type="Texture2D" uid="uid://bwtwo1qmwb1j7" path="res://BarbarC7.png" id="2_0tvrh"]
+
+[node name="ServerEntry" type="PanelContainer" unique_id=1846682983]
+custom_minimum_size = Vector2(0, 50)
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+script = ExtResource("1_ir2iw")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1174067972]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=2146469442]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=1281579925]
+layout_mode = 2
+texture = ExtResource("2_0tvrh")
+expand_mode = 2
+
+[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1247979312]
+layout_mode = 2
+text = "Player"
+
+[node name="JustText" type="Label" parent="MarginContainer/VBoxContainer" unique_id=660636501]
+layout_mode = 2
+text = "| elo:"
+
+[node name="EloNumb" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1369321480]
+layout_mode = 2
+text = "1000"
+
+[node name="JustText2" type="Label" parent="MarginContainer/VBoxContainer" unique_id=433078144]
+layout_mode = 2
+text = "| fr:"

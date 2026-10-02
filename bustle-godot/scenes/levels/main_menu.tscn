@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://c55iit3oagv7s" path="res://scripts/main_menu.gd" id="1_keln3"]
 [ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="1_leamy"]
 [ext_resource type="PackedScene" uid="uid://d3l6e8ewojp1i" path="res://scenes/ui/spinhelmet.tscn" id="2_721jg"]
-[ext_resource type="Theme" uid="uid://buscpxh7rx0hr" path="res://textures/themes/fontth.tres" id="4_sn5u3"]
 [ext_resource type="AudioStream" uid="uid://bk04dvxon2eht" path="res://sounds/music/MainMenuBustle.mp3" id="7_crctu"]
 [ext_resource type="Script" uid="uid://ytqkfhky77ed" path="res://scenes/levels/dead_sprite.gd" id="7_sn5u3"]
 [ext_resource type="SpriteFrames" uid="uid://c0wru616crj1d" path="res://SpriteFrames/SW1.tres" id="9_cn35j"]
@@ -117,34 +116,6 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Play" type="Button" parent="VBoxContainer" unique_id=437034444]
-process_mode = 3
-layout_mode = 2
-theme = ExtResource("4_sn5u3")
-theme_override_colors/font_color = Color(1, 0.4745098, 0.043137256, 1)
-theme_override_colors/font_focus_color = Color(1, 0.34117648, 0.105882354, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.3372549, 0, 1)
-theme_override_colors/font_hover_color = Color(1, 0.24705882, 0.0627451, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("1_leamy")
-theme_override_font_sizes/font_size = 35
-text = "Offline play"
-
-[node name="Tutor" type="Button" parent="VBoxContainer" unique_id=1091056150]
-process_mode = 3
-layout_mode = 2
-theme = ExtResource("4_sn5u3")
-theme_override_colors/font_color = Color(1, 0.4745098, 0.043137256, 1)
-theme_override_colors/font_focus_color = Color(1, 0.34117648, 0.105882354, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.3372549, 0, 1)
-theme_override_colors/font_hover_color = Color(1, 0.24705882, 0.0627451, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("1_leamy")
-theme_override_font_sizes/font_size = 35
-text = "Tutorial"
-
 [node name="Coop" type="Button" parent="VBoxContainer" unique_id=1455992384]
 process_mode = 3
 layout_mode = 2
@@ -154,7 +125,7 @@ theme_override_colors/font_pressed_color = Color(0.6862745, 0.6862745, 0.6862745
 theme_override_colors/font_hover_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
 theme_override_fonts/font = ExtResource("1_leamy")
 theme_override_font_sizes/font_size = 35
-text = "Multiplayer"
+text = "Play"
 
 [node name="Settings" type="Button" parent="VBoxContainer" unique_id=116284069]
 process_mode = 3

@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://cy70tyhbjfobe"]
+[gd_scene format=3 uid="uid://1ybntt2bekja"]
 
-[ext_resource type="Script" uid="uid://db755twrpu8no" path="res://serverres/Sscripts/lobby.gd" id="1_ccuwt"]
+[ext_resource type="Script" uid="uid://db755twrpu8no" path="res://serverres/Sscripts/lobby.gd" id="1_iy7yu"]
 
 [node name="Lobby" type="Control" unique_id=1765580617]
 layout_mode = 3
@@ -9,7 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_ccuwt")
+script = ExtResource("1_iy7yu")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=678233429]
 layout_mode = 1
