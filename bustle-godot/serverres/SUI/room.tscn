@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://cy70tyhbjfobe"]
 
-[ext_resource type="Script" uid="uid://db755twrpu8no" path="res://serverres/Sscripts/lobby.gd" id="1_ccuwt"]
+[ext_resource type="Script" uid="uid://b1ywye622teoi" path="res://serverres/Sscripts/room.gd" id="1_iy7yu"]
 
-[node name="Lobby" type="Control" unique_id=1765580617]
+[node name="Room" type="Control" unique_id=1765580617]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_ccuwt")
+script = ExtResource("1_iy7yu")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=678233429]
 layout_mode = 1
@@ -58,9 +58,12 @@ text = "Leave"
 [node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=526798617]
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1076342254]
+[node name="PlayerContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=110004578]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ServerList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1391131338]
+[node name="CountdownLabel" type="Label" parent="MarginContainer" unique_id=2113749895]
 layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Reserv's server"
+horizontal_alignment = 1

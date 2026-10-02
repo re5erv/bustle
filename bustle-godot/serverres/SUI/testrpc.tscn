@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bkrf306srt0h0"]
+
+[ext_resource type="Script" uid="uid://puaapitmom8w" path="res://serverres/Sscripts/test_webrtc.gd" id="1_xgq1f"]
+
+[node name="Node2D" type="Node2D" unique_id=2048842140]
+script = ExtResource("1_xgq1f")

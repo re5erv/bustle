@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://v6ihlhs7yob7"]
 
-[ext_resource type="Script" uid="uid://cpbms0go5ghxc" path="res://serverres/Sscripts/server_entry.gd" id="1_ir2iw"]
+[ext_resource type="Script" uid="uid://nmpil7v5vw1q" path="res://serverres/SUI/playerlabel.gd" id="1_0tvrh"]
 [ext_resource type="Texture2D" uid="uid://bwtwo1qmwb1j7" path="res://BarbarC7.png" id="2_0tvrh"]
 
 [node name="ServerEntry" type="PanelContainer" unique_id=1846682983]
@@ -8,7 +8,7 @@ custom_minimum_size = Vector2(0, 50)
 offset_right = 40.0
 offset_bottom = 40.0
 size_flags_horizontal = 3
-script = ExtResource("1_ir2iw")
+script = ExtResource("1_0tvrh")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1174067972]
 layout_mode = 2
@@ -40,3 +40,11 @@ text = "1000"
 [node name="JustText2" type="Label" parent="MarginContainer/VBoxContainer" unique_id=433078144]
 layout_mode = 2
 text = "| fr:"
+
+[node name="FighterNb" type="Label" parent="MarginContainer/VBoxContainer" unique_id=305898720]
+layout_mode = 2
+text = "Fighter"
+
+[node name="JustText3" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1403670046]
+layout_mode = 2
+text = "|"
