@@ -28,8 +28,7 @@ func _ready():
 	
 	if donate_button:
 		donate_button.pressed.connect(_on_donate_pressed)
-	if host_btn_rtc:
-		host_btn_rtc.pressed.connect(_on_host_rtc_pressed)
+
 	if host_btn_enet:
 		host_btn_enet.pressed.connect(_on_host_enet_pressed)
 	

@@ -29,17 +29,9 @@ expand_mode = 2
 layout_mode = 2
 text = "Player"
 
-[node name="JustText" type="Label" parent="MarginContainer/VBoxContainer" unique_id=660636501]
-layout_mode = 2
-text = "| elo:"
-
 [node name="EloNumb" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1369321480]
 layout_mode = 2
 text = "1000"
-
-[node name="JustText2" type="Label" parent="MarginContainer/VBoxContainer" unique_id=433078144]
-layout_mode = 2
-text = "| fr:"
 
 [node name="FighterNb" type="Label" parent="MarginContainer/VBoxContainer" unique_id=305898720]
 layout_mode = 2

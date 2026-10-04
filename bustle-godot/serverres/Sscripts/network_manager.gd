@@ -9,6 +9,7 @@ enum HostMode { WEBRTC, ENET, LAN, RADMIN }
 var host_mode: HostMode = HostMode.WEBRTC
 var radmin_network: String = ""
 var radmin_password: String = ""
+var registered_ip: String = "127.0.0.1"
 
 var peer: ENetMultiplayerPeer = null
 var server_name: String = "My Server"
@@ -25,6 +26,7 @@ signal player_connected(peer_id)
 signal player_disconnected(peer_id)
 signal webrtc_ready()
 signal signaling_ready()
+signal server_disconnected()
 
 # ================== ЗАПУСК ХОСТА ==================
 
@@ -39,7 +41,7 @@ func start_host() -> void:
 			start_webrtc(true, current_room)
 		
 		HostMode.ENET:
-			print("[NET] Host: ENet (direct IP)")
+			print("[NET] Host: ENet")
 			server_name = "ENet Server"
 			start_enet_server("enet", "")
 		
@@ -49,7 +51,7 @@ func start_host() -> void:
 			start_enet_server("lan", _get_lan_ip())
 		
 		HostMode.RADMIN:
-			print("[NET] Host: Radmin ", radmin_network)
+			print("[NET] Host: Radmin")
 			server_name = "Radmin: " + radmin_network
 			start_enet_server("radmin", _get_radmin_ip())
 
@@ -71,7 +73,6 @@ func start_enet_server(mode_name: String, bind_ip: String = "") -> void:
 	
 	multiplayer.multiplayer_peer = peer
 	
-	# Защита от повторного connect
 	if multiplayer.peer_connected.is_connected(_on_peer_connected):
 		multiplayer.peer_connected.disconnect(_on_peer_connected)
 	if multiplayer.peer_disconnected.is_connected(_on_peer_disconnected):
@@ -120,7 +121,8 @@ func disconnect_all() -> void:
 		webrtc_client.queue_free()
 		webrtc_client = null
 	
-	_unregister_from_master()
+	if peer != null and multiplayer.multiplayer_peer != null and multiplayer.is_server():
+		_unregister_from_master()
 	
 	if peer:
 		peer.close()
@@ -177,12 +179,14 @@ func _get_radmin_ip() -> String:
 # ================== МАСТЕР ==================
 
 func _register_on_master(mode: String, server_ip: String = "") -> void:
+	registered_ip = server_ip if server_ip != "" else "127.0.0.1"
+	
 	var http = HTTPRequest.new()
 	add_child(http)
 	http.request_completed.connect(func(_r, _c, _h, _b): http.queue_free())
 	
 	var data = {
-		"ip": server_ip if server_ip != "" else "127.0.0.1",
+		"ip": registered_ip,
 		"port": PORT,
 		"name": server_name,
 		"room": current_room,
@@ -197,11 +201,11 @@ func _register_on_master(mode: String, server_ip: String = "") -> void:
 	var headers = ["Content-Type: application/json"]
 	var body = JSON.stringify(data)
 	http.request(MASTER_URL + "/register", headers, HTTPClient.METHOD_POST, body)
-	print("[NET] Registered: mode=", mode, " ip=", server_ip)
+	print("[NET] Registered: mode=", mode, " ip=", registered_ip)
 
 func _start_heartbeat():
 	heartbeat_timer = Timer.new()
-	heartbeat_timer.wait_time = 5.0
+	heartbeat_timer.wait_time = 3.0
 	heartbeat_timer.autostart = true
 	heartbeat_timer.timeout.connect(_send_heartbeat)
 	add_child(heartbeat_timer)
@@ -212,7 +216,7 @@ func _send_heartbeat():
 	http.request_completed.connect(func(_r, _c, _h, _b): http.queue_free())
 	
 	var data = {
-		"ip": "127.0.0.1",
+		"ip": registered_ip,
 		"port": PORT,
 		"players": multiplayer.get_peers().size() + 1
 	}
@@ -220,6 +224,39 @@ func _send_heartbeat():
 	var headers = ["Content-Type: application/json"]
 	var body = JSON.stringify(data)
 	http.request(MASTER_URL + "/heartbeat", headers, HTTPClient.METHOD_POST, body)
+
+func update_player_count() -> void:
+	if multiplayer.multiplayer_peer == null or not multiplayer.is_server():
+		return
+	
+	var http = HTTPRequest.new()
+	add_child(http)
+	http.request_completed.connect(func(_r, _c, _h, _b): http.queue_free())
+	
+	var data = {
+		"ip": registered_ip,
+		"port": PORT,
+		"players": multiplayer.get_peers().size() + 1
+	}
+	
+	var headers = ["Content-Type: application/json"]
+	var body = JSON.stringify(data)
+	http.request(MASTER_URL + "/heartbeat", headers, HTTPClient.METHOD_POST, body)
+	print("[NET] Player count updated: ", data["players"])
+
+func start_match_and_unlist() -> void:
+	if multiplayer.multiplayer_peer == null or not multiplayer.is_server():
+		return
+	
+	var http = HTTPRequest.new()
+	add_child(http)
+	http.request_completed.connect(func(_r, _c, _h, _b): http.queue_free())
+	
+	var data = {"ip": registered_ip, "port": PORT}
+	var headers = ["Content-Type: application/json"]
+	var body = JSON.stringify(data)
+	http.request(MASTER_URL + "/start_match", headers, HTTPClient.METHOD_POST, body)
+	print("[NET] Server unlisted from master: match started")
 
 func _unregister_from_master():
 	if peer == null and webrtc_client == null:
@@ -229,7 +266,7 @@ func _unregister_from_master():
 	add_child(http)
 	http.request_completed.connect(func(_r, _c, _h, _b): http.queue_free())
 	
-	var data = {"ip": "127.0.0.1", "port": PORT}
+	var data = {"ip": registered_ip, "port": PORT}
 	var headers = ["Content-Type: application/json"]
 	var body = JSON.stringify(data)
 	http.request(MASTER_URL + "/unregister", headers, HTTPClient.METHOD_POST, body)
@@ -248,7 +285,7 @@ func _unregister_and_quit():
 		get_tree().quit()
 		return
 	
-	var body = JSON.stringify({"ip": "127.0.0.1", "port": PORT})
+	var body = JSON.stringify({"ip": registered_ip, "port": PORT})
 	var headers = ["Content-Type: application/json"]
 	http.request(HTTPClient.METHOD_POST, "/unregister", headers, body)
 	
@@ -257,10 +294,15 @@ func _unregister_and_quit():
 		OS.delay_msec(10)
 	
 	get_tree().quit()
+	
+var is_server_role: bool = false  # ← добавь это поле
 
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		_unregister_and_quit()
+		if is_server_role and peer != null:
+			_unregister_and_quit()
+		else:
+			get_tree().quit()
 
 # ================== СИГНАЛЫ ==================
 
@@ -284,3 +326,4 @@ func _on_connection_failed():
 func _on_server_disconnected():
 	print("Сервер отключился")
 	peer = null
+	server_disconnected.emit()

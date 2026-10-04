@@ -98,41 +98,21 @@ func _on_server_join(server_data):
 		_:
 			status_label.text = "Unknown server mode: " + mode
 
+const RADMIN_DIALOG = preload("res://scenes/ui/RadminDialog.tscn")
+
 func _show_radmin_dialog(server_data):
-	var net_name = server_data.get("radmin_network", "")
-	var net_pass = server_data.get("radmin_password", "")
-	var radmin_ip = server_data.get("ip", "")
+	var dialog = RADMIN_DIALOG.instantiate()
+	add_child(dialog)
+	dialog.setup(server_data)
 	
-	var dialog = AcceptDialog.new()
-	dialog.title = "Radmin VPN"
-	dialog.dialog_text = "Connect to Radmin VPN:\n\nNetwork: " + net_name + "\nPassword: " + net_pass + "\n\nAfter connecting, click OK."
-	dialog.ok_button_text = "I'm connected"
-	
-	var copy_name_btn = Button.new()
-	copy_name_btn.text = "Copy Network Name"
-	copy_name_btn.pressed.connect(func(): DisplayServer.clipboard_set(net_name))
-	dialog.add_child(copy_name_btn)
-	
-	var copy_pass_btn = Button.new()
-	copy_pass_btn.text = "Copy Password"
-	copy_pass_btn.pressed.connect(func(): DisplayServer.clipboard_set(net_pass))
-	dialog.add_child(copy_pass_btn)
-	
-	var open_radmin_btn = Button.new()
-	open_radmin_btn.text = "Download Radmin VPN"
-	open_radmin_btn.pressed.connect(func(): OS.shell_open(RADMIN_URL))
-	dialog.add_child(open_radmin_btn)
-	
-	dialog.confirmed.connect(func():
-		print("[LOBBY] Radmin confirmed, connecting to ", radmin_ip)
-		NetworkManager.start_client(radmin_ip)
-		dialog.queue_free()
+	dialog.connect_confirmed.connect(func(ip):
+		print("[LOBBY] Radmin confirmed, connecting to ", ip)
+		NetworkManager.start_client(ip)
 	)
 	
-	dialog.canceled.connect(func(): dialog.queue_free())
-	
-	add_child(dialog)
-	dialog.popup_centered()
+	dialog.cancelled.connect(func():
+		print("[LOBBY] Radmin cancelled")
+	)
 
 # ================== HOST / MENU ==================
 

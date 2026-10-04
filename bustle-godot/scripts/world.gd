@@ -5,13 +5,21 @@ extends Node2D
 func _ready():
 	print("=== World._ready ===")
 	print("  is_server: ", multiplayer.is_server())
+	print("  my_id: ", multiplayer.get_unique_id())
 	
 	if multiplayer.is_server():
 		await get_tree().create_timer(1.5).timeout
 		spawn_player(multiplayer.get_unique_id())
 	else:
+		NetworkManager.server_disconnected.connect(_on_server_disconnected)
 		await get_tree().create_timer(1.5).timeout
 		request_spawn.rpc_id(1)
+
+
+func _on_server_disconnected():
+	print("[WORLD] Host disconnected, returning to lobby")
+	await get_tree().create_timer(1.0).timeout
+	get_tree().change_scene_to_file("res://serverres/SUI/lobby.tscn")
 
 
 @rpc("any_peer", "call_remote", "reliable")
