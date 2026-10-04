@@ -10,11 +10,18 @@ extends Control
 @onready var wtitle = $ItemName/Title
 @onready var wicon = $WeaponContainer/WeaponIcon
 
+# Счёт раундов: [N] || [M]
+@onready var math_con = $Time/MathCon
+@onready var left_label = $Time/MathCon/Left
+@onready var math_l = $Time/MathCon/MathL
+@onready var right_label = $Time/MathCon/Right
+
 var player = null
 
 func _ready():
 	player = get_parent().get_parent()
 	update_hud()
+	update_score({})
 
 func _process(_delta):
 	update_hud()
@@ -30,7 +37,7 @@ func update_hud():
 	m_num.text = ": " + str(stats.moneys)
 	
 	var time_seconds = int(player.time_played)
-	var minutes = int(time_seconds / 60.0)  # ← деление с float
+	var minutes = int(time_seconds / 60.0)
 	var seconds = int(time_seconds % 60)
 	time_label.text = "%02d:%02d" % [minutes, seconds]
 	
@@ -59,8 +66,11 @@ func update_hud():
 			ammo_text = ": " + str(stats.ammo_in_pocket)
 			icon_path = "res://textures/basetexs/AxeIC.png"
 		
-		# Добавь сюда другие оружия
-	
+		elif weapon_name == "Axe":
+			title_text = "Cut down trees"
+			ammo_text = ": " + str(stats.ammo_in_pocket)
+			icon_path = "res://textures/basetexs/AxeIC.png"
+		
 	elif player.is_carrying_item:
 		weapon_name = player.carried_item
 		title_text = "Very heavy log"
@@ -82,3 +92,42 @@ func update_hud():
 		wicon.visible = true
 	else:
 		wicon.visible = false
+
+
+# =========================================================
+#  СЧЁТ РАУНДОВ: [N] || [M]
+# =========================================================
+
+func update_score(score: Dictionary):
+	if not left_label or not right_label:
+		print("[HUD] labels not ready yet")
+		return
+	
+	var host_score = score.get(1, 0)
+	var client_score = 0
+	for peer_id in score.keys():
+		if peer_id != 1:
+			client_score = score[peer_id]
+			break
+	
+	left_label.text  = "[" + str(host_score) + "]"
+	right_label.text = "[" + str(client_score) + "]"
+	# math_l оставляем как есть в сцене — там уже "||"
+	print("[HUD] score updated: [", host_score, "] || [", client_score, "]")
+
+
+func show_match_end(winner_id: int, local_id: int):
+	var you_won = (winner_id == local_id)
+	var text = "ПОБЕДА!" if you_won else "ПОРАЖЕНИЕ"
+	
+	var label = Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", 64)
+	label.add_theme_color_override("font_color", Color.GOLD if you_won else Color.RED)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.anchor_left = 0.0
+	label.anchor_top = 0.0
+	label.anchor_right = 1.0
+	label.anchor_bottom = 1.0
+	add_child(label)

@@ -40,7 +40,7 @@ var siren_played = false
 
 var is_reloading = false
 var can_axe_attack = true
-var current_datagun = null  
+var current_datagun = null
 var is_empty_sound_playing = false
 var is_holster_animating = false
 
@@ -51,15 +51,18 @@ var item_speed_multiplier: float = 1.0
 var footstep_timer = 0.0
 var footstep_interval = 0.4
 
+var _last_damage_from: int = 0
+
+
 func _enter_tree():
 	set_multiplayer_authority(name.to_int())
+
 
 func _ready():
 	add_to_group("player")
 	print("[PLAYER] name=", name, " groups=", get_groups())
 	camera.enabled = is_multiplayer_authority()
 	
-	# HUD — только у своего игрока. У чужих — удаляем локально.
 	var hud_layer = get_node_or_null("HudLayer")
 	if hud_layer and not is_multiplayer_authority():
 		hud_layer.visible = false
@@ -69,6 +72,7 @@ func _ready():
 	Legs_sprite.play("Larp")
 	stats.current_weapon = ""
 	stats.hunger = 100
+
 
 func _process(_delta):
 	if dead:
@@ -80,6 +84,7 @@ func _process(_delta):
 		time_played += _delta
 	else:
 		$AnimSync.apply_from_index()
+
 
 func _physics_process(_delta):
 	if dead:
@@ -161,8 +166,10 @@ func _physics_process(_delta):
 				stats.hunger = 0
 				die()
 
+
 func die_with_enemy(_from_enemy = false):
 	die()
+
 
 func toggle_holster():
 	if not is_multiplayer_authority():
@@ -243,6 +250,7 @@ func toggle_holster():
 	
 	is_holster_animating = false
 
+
 func shoot_nigg():
 	if not is_multiplayer_authority():
 		return
@@ -254,11 +262,9 @@ func shoot_nigg():
 		empty_sound.play()
 		return
 	
-	# Визуал и звук — только у стрелка, локально
 	Torso_sprite.play("ShootUzi")
 	shoot_sound.play()
 	
-	# Просим сервер заспавнить пулю и линер
 	var shooter_id = multiplayer.get_unique_id()
 	request_spawn_bullet.rpc_id(1, rotation, $ShootPos.global_position, shooter_id)
 	
@@ -272,11 +278,9 @@ func request_spawn_bullet(bullet_rotation: float, bullet_pos: Vector2, shooter_i
 	if not multiplayer.is_server():
 		return
 	
-	# Проверяем, что стрелок — реально подключённый игрок
 	if shooter_id != 1 and not multiplayer.get_peers().has(shooter_id):
 		return
 	
-	# Линер (гильза)
 	var liner = liner_scene.instantiate()
 	var spawn_offset = Vector2(randf_range(8, 16), randf_range(-10, -20)).rotated(bullet_rotation)
 	liner.global_position = bullet_pos + spawn_offset
@@ -285,12 +289,11 @@ func request_spawn_bullet(bullet_rotation: float, bullet_pos: Vector2, shooter_i
 	var debris = get_tree().current_scene.get_node_or_null("DebrisContainer")
 	if debris:
 		debris.add_child(liner)
-
 	
-	# Пуля
 	var bullet = bullet_path.instantiate()
 	bullet.dir = bullet_rotation
 	bullet.pos = bullet_pos
+	bullet.shooter_id = shooter_id
 	bullet.name = "Bullet_" + str(Time.get_ticks_usec())
 	get_parent().add_child(bullet)
 
@@ -320,6 +323,7 @@ func axe_attack():
 	await get_tree().create_timer(0.5).timeout
 	can_axe_attack = true
 
+
 func reload():
 	if not is_multiplayer_authority():
 		return
@@ -346,21 +350,25 @@ func reload():
 	is_reloading = false
 	Torso_sprite.play("LarpUzi" if stats.current_weapon != "" else "Larp")
 
-func take_damage(dmg):
+
+func take_damage(dmg, from_id: int = 0):
 	if dead:
 		return
 	if not multiplayer.is_server():
-		return   # клиент сам не наносит урон, только сервер
-	apply_damage.rpc(dmg)
+		return
+	apply_damage.rpc(dmg, from_id)
 
 
 @rpc("any_peer", "call_local", "reliable")
-func apply_damage(dmg):
+func apply_damage(dmg, from_id: int = 0):
+	if from_id != 0:
+		_last_damage_from = from_id
 	stats.health -= dmg
 	stats.health = max(stats.health, 0)
 	update_hp_color()
 	if stats.health <= 0:
 		die()
+
 
 func die():
 	if dead:
@@ -374,16 +382,20 @@ func die():
 	z_index = 0
 	print("Игрок умер")
 	
-	if is_multiplayer_authority():
-		var final_scene = preload("res://scenes/ui/FinalScene.tscn").instantiate()
-		add_child(final_scene)
-		get_tree().paused = true
+	if multiplayer.is_server():
+		var world = get_tree().current_scene
+		if world and world.has_method("register_kill"):
+			var killer_id = _last_damage_from
+			if killer_id != 0 and killer_id != name.to_int():
+				world.register_kill(killer_id, name.to_int())
+
 
 func update_hp_color():
 	var health_percent = float(stats.health) / float(stats.max_health)
 	var red_intensity = 0.1 + (1.0 - health_percent) * 0.5
 	Torso_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
 	Legs_sprite.modulate = Color(1.0, 1.0 - red_intensity * 0.5, 1.0 - red_intensity * 0.5)
+
 
 func update_animations(move_input):
 	if dead:
@@ -437,6 +449,7 @@ func update_animations(move_input):
 	if Legs_sprite.animation != legs_anim and Torso_sprite.animation != "Dead":
 		Legs_sprite.play(legs_anim)
 
+
 func interact():
 	if not is_multiplayer_authority():
 		return
@@ -456,6 +469,7 @@ func interact():
 		elif is_carrying_item:
 			drop_item()
 
+
 func get_nearest_weapon():
 	var weapons = get_tree().get_nodes_in_group("weapon_pickup")
 	var nearest = null
@@ -469,6 +483,7 @@ func get_nearest_weapon():
 	
 	return nearest
 
+
 func get_nearest_item():
 	var items = get_tree().get_nodes_in_group("item_pickup")
 	var nearest = null
@@ -481,6 +496,7 @@ func get_nearest_item():
 			nearest = item
 	
 	return nearest
+
 
 func pickup_item(item):
 	if not is_multiplayer_authority():
@@ -499,6 +515,7 @@ func pickup_item(item):
 	
 	item.queue_free()
 
+
 func drop_item():
 	if not is_multiplayer_authority():
 		return
@@ -514,6 +531,7 @@ func drop_item():
 	carried_item = ""
 	is_carrying_item = false
 	item_speed_multiplier = 1.0
+
 
 func pickup_weapon(pickup):
 	if not is_multiplayer_authority():
@@ -541,6 +559,7 @@ func pickup_weapon(pickup):
 	can_axe_attack = true
 	
 	pickup.queue_free()
+
 
 func drop_weapon():
 	if not is_multiplayer_authority():
@@ -574,6 +593,7 @@ func drop_weapon():
 	
 	stats.current_weapon = ""
 	can_axe_attack = true
+
 
 func play_hit_sound():
 	$HitShot.play()
@@ -672,6 +692,7 @@ func talk():
 			else:
 				control.psycho_npc = nearest_npc
 
+
 func play_talk_sound():
 	$TalkSound.play()
 	
@@ -683,10 +704,6 @@ func play_ship_sound():
 	
 func play_apply_sound():
 	$Apply.play()
-	
-#func military_music_sound():
-#	Music.stream = load("res://sounds/music/G9key.ogg")
-#	Music.play()
 
 func play_error_sound():
 	$Error.play()
@@ -698,6 +715,36 @@ func set_innocent(value):
 		$Siren.play()
 	print("innocent = ", innocent)
 
+func respawn_reset():
+	# Локальный сброс (вызывается на сервере)
+	_reset_state()
+
+@rpc("any_peer", "call_local", "reliable")
+func _reset_state():
+	dead = false
+	_last_damage_from = 0
+	can_axe_attack = true
+	is_reloading = false
+	is_empty_sound_playing = false
+	is_holster_animating = false
+	
+	stats.health = stats.max_health
+	stats.hunger = 100
+	stats.ammo_in_pocket = 90
+	if current_datagun:
+		current_datagun.ammo_in_mag = current_datagun.in_mag_max
+	
+	Torso_sprite.modulate = Color(1, 1, 1)
+	Legs_sprite.modulate = Color(1, 1, 1)
+	
+	if stats.current_weapon == "Axe":
+		Torso_sprite.play("LarpAxe")
+	else:
+		Torso_sprite.play("LarpUzi" if stats.current_weapon != "" else "Larp")
+	Legs_sprite.play("Larp")
+	
+	z_index = 1
+	
 func pause_menu():
 	if not is_multiplayer_authority():
 		return

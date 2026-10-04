@@ -11,6 +11,7 @@ var can_hit = true
 var current_dir: float = 0
 var wobble_timer: float = 0.0
 var enemy_bullet = false
+var shooter_id: int = 0   # ← ID стрелка (для регистрации киллов)
 
 func _ready():
 	global_position = pos
@@ -25,9 +26,6 @@ func _ready():
 	collision_mask = 0
 
 func _physics_process(delta):
-	# Двигается и удаляется только на сервере.
-	# У клиента position/rotation приходят через MultiplayerSynchronizer,
-	# а удаление реплицирует MultiplayerSpawner.
 	if not multiplayer.is_server():
 		return
 	
@@ -52,7 +50,6 @@ func _physics_process(delta):
 
 
 func _on_hit_area_body_entered(body):
-	# Коллизии обрабатывает только сервер
 	if not multiplayer.is_server():
 		return
 	if not can_hit:
@@ -64,7 +61,8 @@ func _on_hit_area_body_entered(body):
 		if body.has_method("play_collision_sound"):
 			body.play_collision_sound()
 		if body.has_method("take_damage"):
-			body.take_damage(10)
+			# ← передаём shooter_id, чтобы игрок запомнил убийцу
+			body.take_damage(10, shooter_id)
 		if body.has_method("play_hit_sound"):
 			body.play_hit_sound()
 	
@@ -123,6 +121,13 @@ func _on_hit_area_area_entered(area):
 	elif parent and parent.is_in_group("enemies"):
 		if parent.has_method("take_damage"):
 			parent.take_damage(10)
+		if parent.has_method("play_hit_sound"):
+			parent.play_hit_sound()
+	
+	elif parent and parent.is_in_group("player"):
+		# ← на всякий случай, если у игрока есть Area2D-хитбокс
+		if parent.has_method("take_damage"):
+			parent.take_damage(10, shooter_id)
 		if parent.has_method("play_hit_sound"):
 			parent.play_hit_sound()
 	

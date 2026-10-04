@@ -323,6 +323,15 @@ func _on_connection_failed():
 	peer = null
 	connection_failed.emit()
 
+@rpc("authority", "call_local", "reliable")
+func return_to_lobby():
+	print("[WORLD] Returning to lobby")
+	
+	if NetworkManager:
+		NetworkManager.disconnect_all()
+	
+	get_tree().change_scene_to_file("res://serverres/SUI/lobby.tscn")
+
 func _on_server_disconnected():
 	print("Сервер отключился")
 	peer = null

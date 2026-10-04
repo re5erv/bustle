@@ -129,12 +129,46 @@ grow_vertical = 0
 
 [node name="TimeL" type="Label" parent="Time" unique_id=1752921818]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.7294118)
+theme_override_colors/font_color = Color(0.99607843, 0.41568628, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
+theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("2_l20r4")
 theme_override_font_sizes/font_size = 30
 text = "00:00"
+horizontal_alignment = 1
+
+[node name="MathCon" type="HBoxContainer" parent="Time" unique_id=23954204]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Left" type="Label" parent="Time/MathCon" unique_id=1896308286]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_l20r4")
+theme_override_font_sizes/font_size = 30
+text = "[0]"
+horizontal_alignment = 1
+
+[node name="MathL" type="Label" parent="Time/MathCon" unique_id=1632478070]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_l20r4")
+theme_override_font_sizes/font_size = 30
+text = "||"
+horizontal_alignment = 1
+
+[node name="Right" type="Label" parent="Time/MathCon" unique_id=1479695597]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_l20r4")
+theme_override_font_sizes/font_size = 30
+text = "[0]"
 horizontal_alignment = 1
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="." unique_id=781865350]

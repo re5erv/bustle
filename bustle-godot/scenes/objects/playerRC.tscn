@@ -672,7 +672,7 @@ position = Vector2(3.5, -16)
 
 [node name="Stats" type="Node" parent="." unique_id=1845216679]
 script = ExtResource("7_2rlf8")
-ammo_in_pocket = 0
+ammo_in_pocket = 128
 
 [node name="Holster" type="Node" parent="." unique_id=1091609429]
 script = ExtResource("9_dunks")
@@ -684,6 +684,7 @@ gun_name = "Uzi"
 ammo_in_mag = 32
 in_mag_max = 32
 holsted = true
+edited = true
 
 [node name="AnimSync" type="Node" parent="." unique_id=1501558039]
 script = ExtResource("27_gj1ce")
