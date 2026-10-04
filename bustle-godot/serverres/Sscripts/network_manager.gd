@@ -1,17 +1,22 @@
 extends Node
 
 const PORT: int = 42069
-const MAX_PLAYERS: int = 32
+const MAX_PLAYERS: int = 2
 const MASTER_URL: String = "https://ms-bustle.reservdev.ru"
+
+enum HostMode { WEBRTC, ENET, LAN, RADMIN }
+
+var host_mode: HostMode = HostMode.WEBRTC
+var radmin_network: String = ""
+var radmin_password: String = ""
 
 var peer: ENetMultiplayerPeer = null
 var server_name: String = "My Server"
 var heartbeat_timer: Timer = null
 
-var pending_ip: String = ""
-
 var webrtc_client: Node = null
 var current_room: String = ""
+var is_host: bool = false
 
 signal server_started
 signal client_connected
@@ -19,27 +24,96 @@ signal connection_failed
 signal player_connected(peer_id)
 signal player_disconnected(peer_id)
 signal webrtc_ready()
+signal signaling_ready()
 
-func start_server(_name: String = "My Server") -> void:
-	# Закрываем старый peer, если он был
+# ================== ЗАПУСК ХОСТА ==================
+
+func start_host() -> void:
+	match host_mode:
+		HostMode.WEBRTC:
+			print("[NET] Host: WebRTC")
+			current_room = "room_" + str(Time.get_ticks_msec())
+			server_name = "Reserv's Server"
+			_register_on_master("webrtc", "")
+			_start_heartbeat()
+			start_webrtc(true, current_room)
+		
+		HostMode.ENET:
+			print("[NET] Host: ENet (direct IP)")
+			server_name = "ENet Server"
+			start_enet_server("enet", "")
+		
+		HostMode.LAN:
+			print("[NET] Host: LAN")
+			server_name = "LAN Game"
+			start_enet_server("lan", _get_lan_ip())
+		
+		HostMode.RADMIN:
+			print("[NET] Host: Radmin ", radmin_network)
+			server_name = "Radmin: " + radmin_network
+			start_enet_server("radmin", _get_radmin_ip())
+
+# ================== ENET ==================
+
+func start_enet_server(mode_name: String, bind_ip: String = "") -> void:
 	if peer != null:
-		print("WARN: start_server called, closing old peer.")
 		peer.close()
 		peer = null
 	
-	server_name = _name
-	current_room = "room_" + str(Time.get_ticks_msec())
+	peer = ENetMultiplayerPeer.new()
+	var error = peer.create_server(PORT, MAX_PLAYERS)
 	
-	print("Сервер зарегистрирован как: ", current_room)
+	if error != OK:
+		print("[NET] ENet server error: ", error)
+		peer = null
+		connection_failed.emit()
+		return
+	
+	multiplayer.multiplayer_peer = peer
+	
+	# Защита от повторного connect
+	if multiplayer.peer_connected.is_connected(_on_peer_connected):
+		multiplayer.peer_connected.disconnect(_on_peer_connected)
+	if multiplayer.peer_disconnected.is_connected(_on_peer_disconnected):
+		multiplayer.peer_disconnected.disconnect(_on_peer_disconnected)
+	
+	multiplayer.peer_connected.connect(_on_peer_connected)
+	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+	
+	print("[NET] ENet server on port ", PORT, " mode=", mode_name, " ip=", bind_ip)
 	server_started.emit()
 	
-	# Регистрируем на мастере (для списка серверов)
-	_register_on_master()
+	_register_on_master(mode_name, bind_ip)
 	_start_heartbeat()
 
 func start_client(ip: String) -> void:
-	# Убираем старую логику — подключение через WebRTC
-	pending_ip = ip
+	if peer != null:
+		peer.close()
+		peer = null
+	
+	peer = ENetMultiplayerPeer.new()
+	var error = peer.create_client(ip, PORT)
+	
+	if error != OK:
+		print("[NET] Client error: ", error)
+		peer = null
+		connection_failed.emit()
+		return
+	
+	multiplayer.multiplayer_peer = peer
+	
+	if multiplayer.connected_to_server.is_connected(_on_connected_to_server):
+		multiplayer.connected_to_server.disconnect(_on_connected_to_server)
+	if multiplayer.connection_failed.is_connected(_on_connection_failed):
+		multiplayer.connection_failed.disconnect(_on_connection_failed)
+	if multiplayer.server_disconnected.is_connected(_on_server_disconnected):
+		multiplayer.server_disconnected.disconnect(_on_server_disconnected)
+	
+	multiplayer.connected_to_server.connect(_on_connected_to_server)
+	multiplayer.connection_failed.connect(_on_connection_failed)
+	multiplayer.server_disconnected.connect(_on_server_disconnected)
+	
+	print("[NET] Connecting to ", ip, ":", PORT)
 
 func disconnect_all() -> void:
 	if webrtc_client != null:
@@ -67,19 +141,17 @@ func start_webrtc(is_host_role: bool, room_or_name: String) -> void:
 	webrtc_client.name = "WebRTCClient"
 	add_child(webrtc_client)
 	
+	is_host = is_host_role
+	
 	webrtc_client.signaling_ready.connect(func():
-		print("[NET] Signaling ready")
+		signaling_ready.emit()
 	)
 	webrtc_client.webrtc_ready.connect(func():
-		print("[NET] WebRTC ready")
 		webrtc_ready.emit()
 	)
 	webrtc_client.webrtc_failed.connect(func(reason):
 		print("[NET] WebRTC failed: ", reason)
 		connection_failed.emit()
-	)
-	webrtc_client.peer_left.connect(func(peer_id):
-		print("[NET] Peer left: ", peer_id)
 	)
 	
 	current_room = room_or_name
@@ -88,24 +160,35 @@ func start_webrtc(is_host_role: bool, room_or_name: String) -> void:
 	if is_host_role:
 		webrtc_client.start_webrtc_host()
 
-# ================== АВТО-UNREGISTER ПРИ ВЫХОДЕ ==================
+# ================== IP ==================
 
-func _notification(what):
-	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		_unregister_and_quit()
+func _get_lan_ip() -> String:
+	for ip in IP.get_local_addresses():
+		if ip.begins_with("192.168.") or ip.begins_with("10.") or ip.begins_with("172."):
+			return ip
+	return "127.0.0.1"
 
-# ================== МАСТЕР-СЕРВЕР ==================
+func _get_radmin_ip() -> String:
+	for ip in IP.get_local_addresses():
+		if ip.begins_with("26."):
+			return ip
+	return ""
 
-func _register_on_master():
+# ================== МАСТЕР ==================
+
+func _register_on_master(mode: String, server_ip: String = "") -> void:
 	var http = HTTPRequest.new()
 	add_child(http)
 	http.request_completed.connect(func(_r, _c, _h, _b): http.queue_free())
 	
 	var data = {
-		"ip": "127.0.0.1",
+		"ip": server_ip if server_ip != "" else "127.0.0.1",
 		"port": PORT,
 		"name": server_name,
 		"room": current_room,
+		"mode": mode,
+		"radmin_network": radmin_network,
+		"radmin_password": radmin_password,
 		"players": 1,
 		"max_players": MAX_PLAYERS,
 		"priority": 0
@@ -114,6 +197,7 @@ func _register_on_master():
 	var headers = ["Content-Type: application/json"]
 	var body = JSON.stringify(data)
 	http.request(MASTER_URL + "/register", headers, HTTPClient.METHOD_POST, body)
+	print("[NET] Registered: mode=", mode, " ip=", server_ip)
 
 func _start_heartbeat():
 	heartbeat_timer = Timer.new()
@@ -151,11 +235,8 @@ func _unregister_from_master():
 	http.request(MASTER_URL + "/unregister", headers, HTTPClient.METHOD_POST, body)
 
 func _unregister_and_quit():
-	print("[NET] Closing, sending unregister...")
-	
 	var http = HTTPClient.new()
-	var err = http.connect_to_host("127.0.0.1", 42070)
-	if err != OK:
+	if http.connect_to_host("127.0.0.1", 42070) != OK:
 		get_tree().quit()
 		return
 	
@@ -177,6 +258,10 @@ func _unregister_and_quit():
 	
 	get_tree().quit()
 
+func _notification(what):
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_unregister_and_quit()
+
 # ================== СИГНАЛЫ ==================
 
 func _on_peer_connected(peer_id: int):
@@ -188,7 +273,7 @@ func _on_peer_disconnected(peer_id: int):
 	player_disconnected.emit(peer_id)
 
 func _on_connected_to_server():
-	print("Подключились! Мой peer_id: ", multiplayer.get_unique_id())
+	print("Подключились! peer_id: ", multiplayer.get_unique_id())
 	client_connected.emit()
 
 func _on_connection_failed():

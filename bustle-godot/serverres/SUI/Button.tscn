@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dacbkj4bkgaa1"]
+
+[ext_resource type="Theme" uid="uid://cshehw86f5gga" path="res://buttonnew.tres" id="1_7htt5"]
+[ext_resource type="ButtonGroup" uid="uid://dqmgg0tht8oek" path="res://BGroupConnection.tres" id="2_gd1i3"]
+
+[node name="RTC" type="Button" unique_id=1438562766]
+theme = ExtResource("1_7htt5")
+theme_override_colors/font_focus_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+toggle_mode = true
+button_pressed = true
+button_group = ExtResource("2_gd1i3")
+text = "WebRTC"

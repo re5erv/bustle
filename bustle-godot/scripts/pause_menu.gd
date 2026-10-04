@@ -20,5 +20,5 @@ func _on_menu_pressed():
 	get_tree().change_scene_to_file("res://scenes/levels/main_menu.tscn")
 
 func _on_settings_pressed():
-	var settings = preload("res://scenes/ui/Settings.tscn").instantiate()
+	var settings = preload("res://scenes/ui/settings.tscn").instantiate()
 	add_child(settings)

@@ -21,25 +21,23 @@ func _ready():
 		server_name_label.text = NetworkManager.server_name
 		multiplayer.peer_connected.connect(_on_peer_connected)
 		multiplayer.peer_disconnected.connect(_on_peer_disconnected)
-		# Ждём немного, пока mp_peer готов
-		await get_tree().create_timer(0.5).timeout
 		add_player_to_room(multiplayer.get_unique_id())
 	else:
 		server_name_label.text = "Connected"
-		# Клиент ждёт, пока WebRTC готов, потом просит состояние
 		await get_tree().create_timer(1.0).timeout
-		if multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED:
+		if multiplayer.multiplayer_peer != null and multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED:
 			request_room_state.rpc_id(1)
 		else:
-			# Подождём ещё
+			# Ждём сигнала
 			multiplayer.connected_to_server.connect(_on_connected, CONNECT_ONE_SHOT)
 
 func _on_connected():
 	request_room_state.rpc_id(1)
 
 func _on_peer_connected(peer_id: int):
+	print("[ROOM] Peer connected: ", peer_id)
 	add_player_to_room(peer_id)
-
+	
 func _on_peer_disconnected(peer_id: int):
 	remove_player_from_room(peer_id)
 
@@ -47,6 +45,11 @@ func add_player_to_room(peer_id: int):
 	if peer_id in players_in_room:
 		return
 	players_in_room.append(peer_id)
+	
+	# Даём клиенту время загрузить Room
+	if peer_id != multiplayer.get_unique_id():
+		await get_tree().create_timer(1.0).timeout
+	
 	sync_room_state.rpc(players_in_room)
 	check_start()
 
@@ -74,6 +77,7 @@ func request_room_state():
 
 @rpc("authority", "call_local", "reliable")
 func room_state_to_client(state: Array):
+	print("[ROOM] Client received state: ", state)
 	players_in_room = state
 	_update_ui()
 
@@ -94,7 +98,7 @@ func cancel_countdown():
 	status_label.text = "Waiting for players… %d/%d" % [players_in_room.size(), max_players]
 
 func _run_countdown():
-	for i in range(3, 0, -1):
+	for i in range(10, 0, -1):
 		if not countdown_active:
 			return
 		countdown_label.text = str(i)
@@ -109,9 +113,22 @@ func _run_countdown():
 func _start_game():
 	if multiplayer.is_server():
 		start_game.rpc()
+		await get_tree().create_timer(0.3).timeout
+		_do_change_scene()
 
 @rpc("authority", "call_local", "reliable")
 func start_game():
+	print("[ROOM] start_game RPC on peer ", multiplayer.get_unique_id())
+	await get_tree().create_timer(0.5).timeout
+	_do_change_scene()
+
+func _do_change_scene():
+	# Отключаем сигналы
+	if multiplayer.peer_connected.is_connected(_on_peer_connected):
+		multiplayer.peer_connected.disconnect(_on_peer_connected)
+	if multiplayer.peer_disconnected.is_connected(_on_peer_disconnected):
+		multiplayer.peer_disconnected.disconnect(_on_peer_disconnected)
+	
 	get_tree().change_scene_to_file(WORLD_SCENE)
 
 func _update_ui():
@@ -127,5 +144,10 @@ func _update_ui():
 	status_label.text = "Waiting for players… %d/%d" % [players_in_room.size(), max_players]
 
 func _on_leave_pressed():
+	if multiplayer.peer_connected.is_connected(_on_peer_connected):
+		multiplayer.peer_connected.disconnect(_on_peer_connected)
+	if multiplayer.peer_disconnected.is_connected(_on_peer_disconnected):
+		multiplayer.peer_disconnected.disconnect(_on_peer_disconnected)
+	
 	NetworkManager.disconnect_all()
-	get_tree().change_scene_to_file("res://scenes/levels/main_menu.tscn")
+	get_tree().change_scene_to_file("res://serverres/SUI/lobby.tscn")

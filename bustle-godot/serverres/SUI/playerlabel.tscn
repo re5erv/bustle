@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://v6ihlhs7yob7"]
 
-[ext_resource type="Script" uid="uid://nmpil7v5vw1q" path="res://serverres/SUI/playerlabel.gd" id="1_0tvrh"]
+[ext_resource type="Script" uid="uid://nmpil7v5vw1q" path="res://serverres/Sscripts/playerlabel.gd" id="1_0tvrh"]
 [ext_resource type="Texture2D" uid="uid://bwtwo1qmwb1j7" path="res://BarbarC7.png" id="2_0tvrh"]
 
 [node name="ServerEntry" type="PanelContainer" unique_id=1846682983]

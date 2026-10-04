@@ -8,9 +8,10 @@ signal webrtc_failed(reason: String)
 
 const SIGNALING_URL := "wss://signaling.reservdev.ru"
 const ICE_SERVERS := [
-	{"urls": ["stun:stun.l.google.com:19302"]},
+	{"urls": "stun:stun.l.google.com:19302"},
+	{"urls": "stun:free.expressturn.com:3478"},
 	{
-		"urls": ["turn:free.expressturn.com:3478"],
+		"urls": "turn:free.expressturn.com:3478",
 		"username": "000000002106332194",
 		"credential": "Mr5sddDh1lLaZqlr56bBQemo+3E="
 	}

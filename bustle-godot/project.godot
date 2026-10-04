@@ -28,6 +28,7 @@ buses/default_bus_layout="uid://3wegrlb0t3bm"
 NetworkManager="*uid://qo2t0txhntv"
 PlayerData="*uid://dur8qbwvkqpe1"
 AudioManager="*uid://dsgyfmbw8xwp6"
+UiSfx="*uid://c6jd8x4io8hl5"
 
 [display]
 

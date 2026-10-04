@@ -5,28 +5,13 @@ extends Node2D
 func _ready():
 	print("=== World._ready ===")
 	print("  is_server: ", multiplayer.is_server())
-	print("  my_id: ", multiplayer.get_unique_id())
-	print("  pending_ip: ", NetworkManager.pending_ip)
 	
-	# ВАЖНО: сначала проверяем pending_ip — это клиент, который ещё не подключился.
-	# multiplayer.is_server() до установки peer возвращает true, поэтому
-	# проверять его первым нельзя.
-	if NetworkManager.pending_ip != "":
-		print("  -> client mode: connecting to ", NetworkManager.pending_ip)
-		NetworkManager.client_connected.connect(_on_connected_to_server, CONNECT_ONE_SHOT)
-		NetworkManager.start_client(NetworkManager.pending_ip)
-		NetworkManager.pending_ip = ""
-	elif multiplayer.is_server():
-		print("  -> host mode: spawning self")
+	if multiplayer.is_server():
+		await get_tree().create_timer(1.5).timeout
 		spawn_player(multiplayer.get_unique_id())
 	else:
-		# Уже подключён (перезаход в World)
+		await get_tree().create_timer(1.5).timeout
 		request_spawn.rpc_id(1)
-
-
-
-func _on_connected_to_server():
-	request_spawn.rpc_id(1)
 
 
 @rpc("any_peer", "call_remote", "reliable")

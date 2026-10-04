@@ -4,7 +4,7 @@
 [ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="1_leamy"]
 [ext_resource type="PackedScene" uid="uid://d3l6e8ewojp1i" path="res://scenes/ui/spinhelmet.tscn" id="2_721jg"]
 [ext_resource type="AudioStream" uid="uid://bk04dvxon2eht" path="res://sounds/music/MainMenuBustle.mp3" id="7_crctu"]
-[ext_resource type="Script" uid="uid://ytqkfhky77ed" path="res://scenes/levels/dead_sprite.gd" id="7_sn5u3"]
+[ext_resource type="Script" uid="uid://ytqkfhky77ed" path="res://scripts/dead_sprite.gd" id="7_sn5u3"]
 [ext_resource type="SpriteFrames" uid="uid://c0wru616crj1d" path="res://SpriteFrames/SW1.tres" id="9_cn35j"]
 
 [sub_resource type="Animation" id="Animation_crctu"]

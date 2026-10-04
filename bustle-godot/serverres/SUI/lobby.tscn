@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://1ybntt2bekja"]
 
 [ext_resource type="Script" uid="uid://db755twrpu8no" path="res://serverres/Sscripts/lobby.gd" id="1_iy7yu"]
+[ext_resource type="Theme" uid="uid://cshehw86f5gga" path="res://buttonnew.tres" id="2_4n18w"]
 
 [node name="Lobby" type="Control" unique_id=1765580617]
 layout_mode = 3
@@ -38,20 +39,45 @@ layout_mode = 2
 [node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2271716]
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
-text = "SERVERS"
+text = "Server list"
 horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=190898572]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="HostButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1948453953]
+[node name="Host" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=50104946]
 layout_mode = 2
-text = "HOST"
+size_flags_horizontal = 4
+theme = ExtResource("2_4n18w")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+text = "Host"
 
-[node name="RefreshButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1760388299]
+[node name="Refresh" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=916151798]
 layout_mode = 2
-text = "REFRESH"
+size_flags_horizontal = 4
+theme = ExtResource("2_4n18w")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+text = "Refresh"
+
+[node name="Menu" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=274273307]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_4n18w")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+text = "Main menu"
 
 [node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=526798617]
 layout_mode = 2

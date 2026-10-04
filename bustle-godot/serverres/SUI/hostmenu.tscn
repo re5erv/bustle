@@ -1,0 +1,487 @@
+[gd_scene format=3 uid="uid://bxmagacl4pc5k"]
+
+[ext_resource type="ButtonGroup" uid="uid://dqmgg0tht8oek" path="res://BGroupConnection.tres" id="1_ntfdu"]
+[ext_resource type="Script" uid="uid://ct2esnk4ayjrt" path="res://serverres/Sscripts/hostmenu.gd" id="1_vpuj3"]
+[ext_resource type="Theme" uid="uid://cshehw86f5gga" path="res://buttonnew.tres" id="2_6ndwd"]
+[ext_resource type="PackedScene" uid="uid://dacbkj4bkgaa1" path="res://serverres/SUI/Button.tscn" id="2_h3m3l"]
+[ext_resource type="Texture2D" uid="uid://bjgh3ulemdoqw" path="res://textures/minuatures/WebRTCpic.png" id="5_2u32m"]
+[ext_resource type="Script" uid="uid://cbscbf4hy744g" path="res://serverres/Sscripts/ip_checker.gd" id="6_2ynly"]
+[ext_resource type="Texture2D" uid="uid://c284p3nrnrman" path="res://textures/minuatures/Enetpic.png" id="6_010em"]
+[ext_resource type="Script" uid="uid://8kng0d7ej3xk" path="res://serverres/Sscripts/lan_panel.gd" id="8_2ky2s"]
+[ext_resource type="Texture2D" uid="uid://vm6oodcc08wh" path="res://textures/minuatures/Radmin.png" id="8_pjrpw"]
+[ext_resource type="Texture2D" uid="uid://daeo06ohfi22l" path="res://textures/minuatures/LANpic.png" id="10_801iq"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_dcc7e"]
+
+[node name="HostMenu" type="Control" unique_id=1765580617]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vpuj3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=678233429]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=779983864]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1194087829]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2271716]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Host menu"
+horizontal_alignment = 1
+
+[node name="LeaveButtonContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=190898572]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="LeaveButton" parent="MarginContainer/VBoxContainer/LeaveButtonContainer" unique_id=1438562766 instance=ExtResource("2_h3m3l")]
+layout_mode = 2
+toggle_mode = false
+button_pressed = false
+button_group = null
+text = "Leave to Server list"
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=526798617]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=815107916]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="RTC" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=538266767 instance=ExtResource("2_h3m3l")]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_dcc7e")
+
+[node name="ENet" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1339902048]
+layout_mode = 2
+theme = ExtResource("2_6ndwd")
+theme_override_colors/font_focus_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+toggle_mode = true
+button_group = ExtResource("1_ntfdu")
+text = "ENet"
+
+[node name="LAN" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=975638969]
+layout_mode = 2
+theme = ExtResource("2_6ndwd")
+theme_override_colors/font_focus_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+toggle_mode = true
+button_group = ExtResource("1_ntfdu")
+text = "LAN/Radmin"
+
+[node name="RTCPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=174733160]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/RTCPanel" unique_id=1462541418]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/RTCPanel/MarginContainer" unique_id=350967349]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/RTCPanel/MarginContainer/VBoxContainer" unique_id=1223303277]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "WebRTC"
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/RTCPanel/MarginContainer/VBoxContainer" unique_id=603396543]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "WebRTC — a convenient connection that bypasses CGNAT restrictions for regular players. Uses a TURN server to transmit players’ data."
+autowrap_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/RTCPanel/MarginContainer/VBoxContainer" unique_id=1788949622]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("5_2u32m")
+stretch_mode = 3
+
+[node name="Label4" type="Label" parent="MarginContainer/VBoxContainer/RTCPanel/MarginContainer/VBoxContainer" unique_id=1903634149]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "Donate money to the developer to open a TURN server!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="LeaveButton" parent="MarginContainer/VBoxContainer/RTCPanel/MarginContainer/VBoxContainer" unique_id=1509191974 instance=ExtResource("2_h3m3l")]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_font_sizes/font_size = 24
+toggle_mode = false
+button_pressed = false
+button_group = null
+text = "Donate on Boosty
+"
+
+[node name="ENetPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=127181476]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ENetPanel" unique_id=1601493604]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer" unique_id=186762678]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer" unique_id=884285429]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "ENet"
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer" unique_id=876533760]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_constants/line_spacing = 16
+theme_override_font_sizes/font_size = 24
+text = "ENet is a fast, direct connection between a player and a server. To become an ENet host, you need to have a white IP address with UPnP enabled or manually open port 42069."
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer" unique_id=468574433]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2117114759]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1034763646]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1551682286]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "If everything is fine, you can try starting the server."
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=344213874]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("6_010em")
+stretch_mode = 3
+
+[node name="LeaveButton" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1532432437 instance=ExtResource("2_h3m3l")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+toggle_mode = false
+button_pressed = false
+button_group = null
+text = "START HOSTING"
+
+[node name="IPChecker" type="Panel" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1892531597]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_horizontal = 6
+script = ExtResource("6_2ynly")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer/HBoxContainer/IPChecker" unique_id=27147977]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer/HBoxContainer/IPChecker/MarginContainer" unique_id=1849012042]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer/HBoxContainer/IPChecker/MarginContainer/VBoxContainer" unique_id=426232027]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 24
+text = "IP CHECKER"
+horizontal_alignment = 1
+
+[node name="Ipch" type="Label" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer/HBoxContainer/IPChecker/MarginContainer/VBoxContainer" unique_id=1475772419]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
+text = "Public IP:"
+autowrap_mode = 1
+
+[node name="Wan" type="Label" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer/HBoxContainer/IPChecker/MarginContainer/VBoxContainer" unique_id=1892425945]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
+text = "WAN IP:"
+autowrap_mode = 1
+
+[node name="Upnp" type="Label" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer/HBoxContainer/IPChecker/MarginContainer/VBoxContainer" unique_id=1479262477]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
+text = "Port 42069:"
+autowrap_mode = 1
+
+[node name="Final" type="Label" parent="MarginContainer/VBoxContainer/ENetPanel/MarginContainer/VBoxContainer/HBoxContainer/IPChecker/MarginContainer/VBoxContainer" unique_id=980555559]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
+text = "Result:"
+autowrap_mode = 2
+
+[node name="LANPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=522675757]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("8_2ky2s")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/LANPanel" unique_id=475623390]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Radmin" type="VBoxContainer" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer" unique_id=691008936]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin" unique_id=1880568765]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Radmin"
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin" unique_id=617456747]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_constants/line_spacing = 16
+theme_override_font_sizes/font_size = 24
+text = "Radmin VPN is a tool for creating a virtual local network between computers. It simulates a LAN connection, allowing devices to interact as if they were connected to the same router."
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin" unique_id=2051768209]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer" unique_id=276882218]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer/MarginContainer" unique_id=9708430]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer/MarginContainer/VBoxContainer" unique_id=742862763]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Enter the network details so that others can connect to you. ->"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1264449581]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("8_pjrpw")
+stretch_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer/MarginContainer/VBoxContainer" unique_id=891695577]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=557770388]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Download Radmin VPN from the official website:"
+
+[node name="DownRadmin" type="Button" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1751529558]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_6ndwd")
+theme_override_colors/font_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_focus_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+text = "Download"
+
+[node name="HostButton" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1418179248 instance=ExtResource("2_h3m3l")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+toggle_mode = false
+button_pressed = false
+button_group = null
+text = "START HOSTING"
+
+[node name="RadminData" type="Panel" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer" unique_id=1079914061]
+custom_minimum_size = Vector2(250, 300)
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer/RadminData" unique_id=757072725]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer/RadminData/MarginContainer" unique_id=1725264922]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer/RadminData/MarginContainer/VBoxContainer" unique_id=1702496512]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 24
+text = "Radmin VPN"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer/RadminData/MarginContainer/VBoxContainer" unique_id=230982545]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
+text = "Enter your Radmin VPN network details so that we can show them to those who want to join your server."
+autowrap_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer/RadminData/MarginContainer/VBoxContainer" unique_id=550460979]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 24
+text = "Name"
+horizontal_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer/RadminData/MarginContainer/VBoxContainer" unique_id=213711946]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer/RadminData/MarginContainer/VBoxContainer" unique_id=1951601882]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 24
+text = "Password"
+horizontal_alignment = 1
+
+[node name="LineEdit2" type="LineEdit" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Radmin/HBoxContainer/RadminData/MarginContainer/VBoxContainer" unique_id=1857285049]
+layout_mode = 2
+
+[node name="LAN" type="VBoxContainer" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer" unique_id=719791131]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/LAN" unique_id=11914212]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "LAN"
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/LAN" unique_id=1514043718]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_constants/line_spacing = 16
+theme_override_font_sizes/font_size = 24
+text = "The local area network (LAN) connects devices using a router. If you have an internet connection, all your achievements will be recorded, just like in other modes."
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/LAN" unique_id=1888573850]
+layout_mode = 2
+size_flags_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/LAN/HBoxContainer" unique_id=1552033800]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/LAN/HBoxContainer/MarginContainer" unique_id=1224076960]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/LAN/HBoxContainer/MarginContainer/VBoxContainer" unique_id=2012206517]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Use this mode if you want to play with a friend on the same local network."
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/LAN/HBoxContainer/MarginContainer/VBoxContainer" unique_id=295840520]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("10_801iq")
+stretch_mode = 3
+
+[node name="HostButton" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/LAN/HBoxContainer/MarginContainer/VBoxContainer" unique_id=476623841 instance=ExtResource("2_h3m3l")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+toggle_mode = false
+button_pressed = false
+button_group = null
+text = "START HOSTING"
+
+[node name="Swith" type="HBoxContainer" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer" unique_id=25869916]
+z_index = 8
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Swith" unique_id=599703831]
+layout_mode = 2
+text = "I’m playing with a friend nearby. (LAN)"
+
+[node name="CheckBox" type="CheckBox" parent="MarginContainer/VBoxContainer/LANPanel/MarginContainer/Swith" unique_id=1232019698]
+z_index = 5
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
