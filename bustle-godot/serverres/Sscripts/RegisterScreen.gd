@@ -1,12 +1,14 @@
 extends Control
 
 @onready var title = $VBoxContainer/LoginText
-@onready var status_label = $VBoxContainer/StatusText
+@onready var status_label = $VBoxContainer/HBoxContainer2/StatusLabel
 @onready var nickname_field = $VBoxContainer/Nickname
 @onready var password_field = $VBoxContainer/Password
 @onready var enter_button = $VBoxContainer/EnterButton
+@onready var support_button = $VBoxContainer/HBoxContainer2/MailReserv
 
 const MASTER_URL = "https://ms-bustle.reservdev.ru"
+const SUPPORT_EMAIL = "dev@reservdev.ru"
 
 var is_connecting = false
 var connecting_position = 0
@@ -16,6 +18,8 @@ func _ready():
 	enter_button.pressed.connect(_on_enter_pressed)
 	password_field.text_submitted.connect(_on_password_submitted)
 	nickname_field.text_submitted.connect(_on_nickname_submitted)
+	support_button.pressed.connect(_on_support_pressed)
+	support_button.visible = false
 	
 	status_label.text = ""
 	
@@ -75,6 +79,7 @@ func _on_enter_pressed():
 	connecting_timer = 0.0
 	status_label.text = "Connecting.  "
 	status_label.modulate = Color(1, 1, 1)
+	support_button.visible = false
 	nickname_field.editable = false
 	password_field.editable = false
 	enter_button.disabled = true
@@ -132,11 +137,13 @@ func _on_auth_completed(_result, response_code, _headers, body, http):
 		return
 	
 	if response_code != 200:
-		_show_error("Server not responding")
+		_show_error("Server not responding. Reserv might have forgotten to turn it on.")
+		support_button.visible = true
 		return
 	
 	if response == null or response.get("status") != "ok":
-		_show_error("Server error")
+		_show_error("Server error. Please try again later.")
+		support_button.visible = true
 		return
 	
 	PlayerData.set_logged_in(true)
@@ -156,6 +163,15 @@ func _on_auth_completed(_result, response_code, _headers, body, http):
 	
 	await get_tree().create_timer(1.5).timeout
 	_go_to_next_screen()
+
+func _on_support_pressed():
+	var subject = "Bustle: server not responding"
+	var body = "Hi Reserv, the master server is not responding. Please check it."
+	var url = "https://mail.google.com/mail/?view=cm&fs=1"
+	url += "&to=" + SUPPORT_EMAIL.uri_encode()
+	url += "&su=" + subject.uri_encode()
+	url += "&body=" + body.uri_encode()
+	OS.shell_open(url)
 
 func _unlock_input():
 	nickname_field.editable = true

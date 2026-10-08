@@ -21,15 +21,31 @@ func _ready():
 	match_active = true
 	match_ended = false
 	
+	# Даём один кадр, чтобы MultiplayerSpawner встал в дерево
+	await get_tree().process_frame
+	
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+	multiplayer.peer_connected.connect(_on_peer_connected)
 	
 	if multiplayer.is_server():
-		await get_tree().create_timer(1.5).timeout
 		spawn_player(multiplayer.get_unique_id())
+		for peer_id in multiplayer.get_peers():
+			spawn_player(peer_id)
 	else:
 		NetworkManager.server_disconnected.connect(_on_server_disconnected)
-		await get_tree().create_timer(1.5).timeout
-		request_spawn.rpc_id(1)
+		# Клиент НЕ шлёт request_spawn — сервер сам его заспавнит
+
+
+func _on_peer_connected(peer_id: int):
+	if not multiplayer.is_server():
+		return
+	print("[WORLD] Peer connected: ", peer_id)
+	# Ждём немного, чтобы клиент успел загрузить World
+	await get_tree().create_timer(0.5).timeout
+	if not is_inside_tree():
+		return
+	if not player_container.has_node(str(peer_id)):
+		spawn_player(peer_id)
 
 
 func _on_peer_disconnected(id: int):
@@ -46,16 +62,8 @@ func _on_peer_disconnected(id: int):
 func _on_server_disconnected():
 	print("[WORLD] Host disconnected, returning to lobby")
 	await get_tree().create_timer(1.0).timeout
-	get_tree().change_scene_to_file("res://serverres/SUI/lobby.tscn")
-
-
-@rpc("any_peer", "call_remote", "reliable")
-func request_spawn():
-	if not multiplayer.is_server():
-		return
-	var sender = multiplayer.get_remote_sender_id()
-	if not player_container.has_node(str(sender)):
-		spawn_player(sender)
+	if is_inside_tree():
+		get_tree().change_scene_to_file("res://serverres/SUI/lobby.tscn")
 
 
 func spawn_player(peer_id: int):
@@ -123,6 +131,7 @@ func register_kill(killer_id: int, victim_id: int):
 		await get_tree().create_timer(respawn_delay).timeout
 		respawn_all()
 
+
 func respawn_all():
 	if not multiplayer.is_server():
 		return
@@ -149,11 +158,6 @@ func respawn_all():
 		if child.dead:
 			if child.has_method("_reset_state"):
 				child._reset_state.rpc()
-
-
-@rpc("any_peer", "call_remote", "reliable")
-func request_respawn():
-	request_spawn.rpc_id(1)
 
 
 @rpc("authority", "call_local", "reliable")
@@ -186,6 +190,8 @@ func end_match(winner_id: int):
 	show_match_end.rpc(winner_id)
 	
 	await get_tree().create_timer(3.0).timeout
+	if not is_inside_tree():
+		return
 	
 	return_to_lobby_remote.rpc()
 	await get_tree().create_timer(0.3).timeout
@@ -229,4 +235,5 @@ func return_to_lobby_local():
 	if NetworkManager:
 		NetworkManager.disconnect_all()
 	
-	get_tree().change_scene_to_file("res://serverres/SUI/lobby.tscn")
+	if is_inside_tree():
+		get_tree().change_scene_to_file("res://serverres/SUI/lobby.tscn")

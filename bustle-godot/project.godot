@@ -10,7 +10,8 @@ config_version=5
 
 [application]
 
-config/name="BustleGodot"
+config/name="Bustle"
+config/version="0.71"
 run/main_scene="uid://c1l7ccvya2ego"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.08500192, 0.08500192, 0.08500192, 1)

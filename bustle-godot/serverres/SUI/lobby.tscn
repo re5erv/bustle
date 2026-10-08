@@ -79,8 +79,21 @@ theme_override_colors/font_hover_color = Color(0.99607843, 0.41568628, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
 text = "Main menu"
 
-[node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=526798617]
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1471301735]
 layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=526798617]
+layout_mode = 2
+text = "Server not responding? It may be turned off.
+"
+
+[node name="MailReserv" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2109591536]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_focus_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_color = Color(0.99607843, 0.41568628, 0, 1)
+text = "Write to Reserv (dev@reservdev.ru)"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1076342254]
 layout_mode = 2
@@ -88,3 +101,5 @@ size_flags_vertical = 3
 
 [node name="ServerList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1391131338]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3

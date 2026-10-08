@@ -36,15 +36,27 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="LoginText" type="Label" parent="VBoxContainer" unique_id=542319067]
+custom_minimum_size = Vector2(670, 0)
 layout_mode = 2
 text = "Log In / Sign Up"
 horizontal_alignment = 1
 uppercase = true
 
-[node name="StatusText" type="Label" parent="VBoxContainer" unique_id=121322668]
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1682152454]
 layout_mode = 2
-text = "                                                                            "
-horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=1585688420]
+layout_mode = 2
+text = "Server not responding? It may be turned off.
+"
+
+[node name="MailReserv" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=2116610201]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_focus_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.99607843, 0.41568628, 0, 1)
+theme_override_colors/font_hover_color = Color(0.99607843, 0.41568628, 0, 1)
+text = "Write to Reserv (dev@reservdev.ru)"
 
 [node name="Nickname" type="LineEdit" parent="VBoxContainer" unique_id=1565597534]
 layout_mode = 2
