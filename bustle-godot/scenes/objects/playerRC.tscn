@@ -26,28 +26,24 @@
 [ext_resource type="Script" uid="uid://c2o450njyb7mh" path="res://scripts/anim_sync.gd" id="27_gj1ce"]
 [ext_resource type="Script" uid="uid://btld7tbt5in08" path="res://scripts/DataGun.gd" id="28_xnrrs"]
 
+[ext_resource type="Script" path="res://scripts/player/movement.gd" id="c_movement"]
+[ext_resource type="Script" path="res://scripts/player/combat.gd" id="c_combat"]
+[ext_resource type="Script" path="res://scripts/player/inventory.gd" id="c_inventory"]
+[ext_resource type="Script" path="res://scripts/player/interaction.gd" id="c_interaction"]
+
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gj1ce"]
-properties/0/path = NodePath(".:position")
+properties/0/path = NodePath(".:net_position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
-properties/1/path = NodePath(".:rotation")
+properties/1/path = NodePath(".:net_rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 properties/2/path = NodePath("AnimSync:anim_index")
 properties/2/spawn = true
 properties/2/replication_mode = 2
-properties/3/path = NodePath("Stats:health")
+properties/3/path = NodePath("Torso/Legs:animation")
 properties/3/spawn = true
 properties/3/replication_mode = 2
-properties/4/path = NodePath("Torso:animation")
-properties/4/spawn = true
-properties/4/replication_mode = 1
-properties/5/path = NodePath("Torso/Legs:animation")
-properties/5/spawn = true
-properties/5/replication_mode = 1
-properties/6/path = NodePath(".:dead")
-properties/6/spawn = true
-properties/6/replication_mode = 2
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_penn4"]
 radius = 6.0
@@ -634,6 +630,8 @@ script = ExtResource("1_g0usk")
 process_mode = 3
 auto_translate_mode = 1
 replication_config = SubResource("SceneReplicationConfig_gj1ce")
+replication_interval = 0.05
+delta_interval = 0.05
 
 [node name="AxeHolster" type="Sprite2D" parent="." unique_id=1233121640]
 z_index = 2
@@ -744,3 +742,15 @@ process_mode = 3
 stream = ExtResource("25_xtcbk")
 
 [node name="HudLayer" parent="." unique_id=2061645113 instance=ExtResource("15_nsted")]
+
+[node name="Movement" type="Node" parent="."]
+script = ExtResource("c_movement")
+
+[node name="Combat" type="Node" parent="."]
+script = ExtResource("c_combat")
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("c_inventory")
+
+[node name="Interaction" type="Node" parent="."]
+script = ExtResource("c_interaction")

@@ -1,4 +1,5 @@
 extends CharacterBody2D
+const NetSync = preload("res://scripts/net/npc_net_sync.gd")
 
 @export var fire_rate = 0.1
 @export var attack_range = 250
@@ -26,6 +27,7 @@ var dead = false
 var is_shooting = false
 
 func _ready():
+	NetSync.attach(self)
 	add_to_group("enemies")
 	Torso_sprite.play("LarpUzi")
 	Legs_sprite.play("Larp")
@@ -41,8 +43,7 @@ func _physics_process(delta):
 	if dead:
 		return
 	
-	if not player:
-		player = get_tree().get_first_node_in_group("player")
+	player = NetSync.nearest_player(self)
 	
 	if not player:
 		return
@@ -147,21 +148,7 @@ func _physics_process(delta):
 
 func shoot():
 	ammo -= 1
-	
-	var liner = liner_scene.instantiate()
-	var spawn_offset = Vector2(randf_range(8, 16), randf_range(-10, -20)).rotated(rotation)
-	liner.global_position = global_position + spawn_offset
-	liner.rotation = randf_range(-PI, PI)
-	get_parent().add_child(liner)
-	
-	var bullet = bullet_scene.instantiate()
-	bullet.visible = true
-	bullet.pos = shoot_pos.global_position
-	bullet.dir = rotation
-	bullet.enemy_bullet = true  
-	get_parent().add_child(bullet)
-	
-	shoot_sound.play()
+	$NetSync.shoot(shoot_pos.global_position, rotation)
 
 func reload():
 	is_reloading = true
@@ -206,13 +193,11 @@ func die(from_enemy = false):
 	
 	# Если убил не враг — значит игрок
 	if not from_enemy:
-		var players = get_tree().get_nodes_in_group("player")
-		for p in players:
-			p.stats.total_kills += 1
-			print("убил врага игрок")
-			if p.military:
-				p.stats.moneys += 30
-				p.stats.total_moneys += 30
-				print("+30$ за убийство врага!")
+		var killer = NetSync.find_player(get_tree(), get_meta("last_shooter", 0))
+		if killer:
+			killer.inventory.add_kill()
+			if killer.military:
+				killer.inventory.add_money(30)
+
 func play_hit_sound():
 	$HitShot.play()

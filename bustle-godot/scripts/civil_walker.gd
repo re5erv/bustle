@@ -1,4 +1,5 @@
 extends CharacterBody2D
+const NetSync = preload("res://scripts/net/npc_net_sync.gd")
 
 @export var move_speed = 40
 
@@ -10,6 +11,7 @@ extends CharacterBody2D
 @export var dead: bool = false
 
 func _ready():
+	NetSync.attach(self)
 	add_to_group("civilians")
 	add_to_group("vincible")
 	
@@ -61,12 +63,10 @@ func die(from_enemy = false):
 		collision.queue_free()
 	
 	if not from_enemy:
-		var players = get_tree().get_nodes_in_group("player")
-		for player in players:
-			if player.has_method("set_innocent"):
-				player.stats.total_kills += 1
-				print("убил мирного игрок")
-				player.set_innocent(false)
+		var killer = NetSync.find_player(get_tree(), get_meta("last_shooter", 0))
+		if killer:
+			killer.inventory.add_kill()
+			killer.set_innocent(false)
 
 func play_hit_sound():
 	$HitShot.play()

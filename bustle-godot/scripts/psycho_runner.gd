@@ -1,4 +1,5 @@
 extends CharacterBody2D
+const NetSync = preload("res://scripts/net/npc_net_sync.gd")
 
 @export var move_speed = 120
 
@@ -11,6 +12,7 @@ var is_active = false
 var dead = false
 
 func _ready():
+	NetSync.attach(self)
 	add_to_group("Psycho")
 	Torso_sprite.play("Larp")
 	Legs_sprite.play("Larp")
@@ -28,8 +30,7 @@ func _physics_process(_delta):
 	if dead or not is_active:
 		return
 	
-	if not player:
-		player = get_tree().get_first_node_in_group("player")
+	player = NetSync.nearest_player(self)
 	
 	if not player:
 		return

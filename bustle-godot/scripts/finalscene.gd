@@ -6,7 +6,7 @@ extends Control
 @onready var exit_button = $Exit
 
 func _ready():
-	var players = get_tree().get_nodes_in_group("player")
+	var players = get_tree().get_nodes_in_group("local_player")
 	if players.size() > 0:
 		var player = players[0]
 		

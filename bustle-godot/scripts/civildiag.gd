@@ -15,7 +15,7 @@ func _ready():
 	
 	print("face_number в _ready: ", face_number)
 	
-	player = get_tree().get_first_node_in_group("player")
+	player = get_tree().get_first_node_in_group("local_player")
 	
 	if player and player.has_method("play_talk_sound"):
 		player.play_talk_sound()
@@ -27,7 +27,6 @@ func _ready():
 	
 	exit_button.pressed.connect(_on_exit_pressed)
 	
-	get_tree().paused = true
 
 func update_face():
 	var face_path = "res://textures/basetexs/Faces/Barbar" + str(face_number) + ".png"
@@ -38,5 +37,4 @@ func _on_exit_pressed():
 	if player and player.has_method("set_dialog_open"):
 		player.set_dialog_open(false)
 	
-	get_tree().paused = false
 	get_parent().queue_free()

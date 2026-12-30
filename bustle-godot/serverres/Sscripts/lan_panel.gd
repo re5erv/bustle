@@ -42,15 +42,15 @@ func _on_host_radmin_pressed():
 		network_pass.modulate = Color(1, 0.4, 0.4)
 		return
 	
-	NetworkManager.host_mode = NetworkManager.HostMode.RADMIN
-	NetworkManager.radmin_network = net_name
-	NetworkManager.radmin_password = net_pass
-	NetworkManager.server_name = "Radmin: " + net_name
-	NetworkManager.start_host()
+	get_node("/root/NetworkManager").host_mode = get_node("/root/NetworkManager").HostMode.RADMIN
+	get_node("/root/NetworkManager").radmin_network = net_name
+	get_node("/root/NetworkManager").radmin_password = net_pass
+	get_node("/root/NetworkManager").server_name = "Radmin: " + net_name
+	get_node("/root/NetworkManager").start_host()
 	get_tree().change_scene_to_file("res://serverres/SUI/room.tscn")
 
 func _on_host_lan_pressed():
-	NetworkManager.host_mode = NetworkManager.HostMode.LAN
-	NetworkManager.server_name = "LAN Game"
-	NetworkManager.start_host()
+	get_node("/root/NetworkManager").host_mode = get_node("/root/NetworkManager").HostMode.LAN
+	get_node("/root/NetworkManager").server_name = "LAN Game"
+	get_node("/root/NetworkManager").start_host()
 	get_tree().change_scene_to_file("res://serverres/SUI/room.tscn")

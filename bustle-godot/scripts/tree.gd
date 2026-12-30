@@ -37,6 +37,7 @@ func die():
 	var timber = preload("res://scenes/objects/TimberPick.tscn").instantiate()
 	timber.global_position = global_position + Vector2(20, 0).rotated(global_rotation)
 	timber.rotation = global_rotation
+	timber.name = name + "_Timber"
 	get_parent().add_child(timber)
 	
 	

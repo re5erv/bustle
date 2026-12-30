@@ -10,11 +10,6 @@ var total_moneys: int = 0
 var sessions_played: int = 0
 
 func _ready():
-	var peer = WebRTCPeerConnection.new()
-	print("WebRTC OK: ", peer)
-
-	var mp = WebRTCMultiplayerPeer.new()
-	print("Multiplayer OK: ", mp)
 	load_data()
 
 func load_data():

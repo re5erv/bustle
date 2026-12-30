@@ -74,36 +74,35 @@ func spawn_player(peer_id: int):
 	var player = player_scene.instantiate()
 	player.name = str(peer_id)
 	
-	var spawn_pos: Vector2
-	var spawn_rot: float
-	if peer_id == 1:
-		spawn_pos = Vector2(-spawn_distance, 0)
-		spawn_rot = PI / 2.0
-	else:
-		spawn_pos = Vector2(spawn_distance, 0)
-		spawn_rot = -PI / 2.0
-	
-	player.position = spawn_pos
-	player.rotation = spawn_rot
-	
 	player_container.add_child(player)
-	player.set_multiplayer_authority(peer_id)
+	var slot = player_container.get_child_count() - 1
+	force_position.rpc(peer_id, _spawn_point(slot), 0.0)
 	
-	force_position.rpc(peer_id, spawn_pos, spawn_rot)
-	
-	if multiplayer.is_server():
-		if peer_id != multiplayer.get_unique_id():
-			send_score_to.rpc_id(peer_id, match_score.scores)
-		else:
-			_update_scoreboard()
+	if peer_id != multiplayer.get_unique_id():
+		send_score_to.rpc_id(peer_id, match_score.scores)
+	else:
+		_update_scoreboard()
+
+
+## Marker2D из группы "spawn_point", а без них две исходные точки (слева и справа)
+func _spawn_point(slot: int) -> Vector2:
+	var points: Array[Vector2] = []
+	for marker in get_tree().get_nodes_in_group("spawn_point"):
+		points.append(player_container.to_local(marker.global_position))
+	if points.is_empty():
+		points = [Vector2(-spawn_distance, 0), Vector2(spawn_distance, 0)]
+	# Если игроков больше, чем точек, ставим их рядом со смещением по вертикали
+	var round_index := int(slot / points.size())
+	var step := int((round_index + 1) / 2.0)
+	var side := 1.0 if round_index % 2 == 1 else -1.0
+	return points[slot % points.size()] + Vector2(0, 20.0 * step * side)
 
 
 @rpc("authority", "call_local", "reliable")
 func force_position(peer_id: int, pos: Vector2, rot: float):
 	var p = player_container.get_node_or_null(str(peer_id))
 	if p:
-		p.position = pos
-		p.rotation = rot
+		p.teleport(pos, rot)
 
 
 @rpc("authority", "call_remote", "reliable")
@@ -120,6 +119,10 @@ func register_kill(killer_id: int, victim_id: int):
 	
 	print("[MATCH] Kill: ", killer_id, " -> ", victim_id)
 	
+	if killer_id == 0 or killer_id == victim_id:
+		_respawn_later(victim_id)
+		return
+	
 	var winner_reached_max = match_score.add_win(killer_id)
 	print("[MATCH] Score: ", match_score.scores)
 	
@@ -128,36 +131,17 @@ func register_kill(killer_id: int, victim_id: int):
 	if winner_reached_max:
 		end_match(killer_id)
 	else:
-		await get_tree().create_timer(respawn_delay).timeout
-		respawn_all()
+		_respawn_later(victim_id)
 
 
-func respawn_all():
-	if not multiplayer.is_server():
+func _respawn_later(peer_id: int):
+	await get_tree().create_timer(respawn_delay).timeout
+	if match_ended or not is_inside_tree():
 		return
-	if match_ended:
-		return
-	
-	print("[MATCH] Respawning all players")
-	
-	for child in player_container.get_children():
-		var pid = child.name.to_int()
-		var spawn_pos: Vector2
-		var spawn_rot: float
-		if pid == 1:
-			spawn_pos = Vector2(-spawn_distance, 0)
-			spawn_rot = PI / 2.0
-		else:
-			spawn_pos = Vector2(spawn_distance, 0)
-			spawn_rot = -PI / 2.0
-		
-		child.position = spawn_pos
-		child.rotation = spawn_rot
-		force_position.rpc(pid, spawn_pos, spawn_rot)
-		
-		if child.dead:
-			if child.has_method("_reset_state"):
-				child._reset_state.rpc()
+	var p = player_container.get_node_or_null(str(peer_id))
+	if p:
+		force_position.rpc(peer_id, _spawn_point(randi() % 16), 0.0)
+		p.combat.server_respawn()
 
 
 @rpc("authority", "call_local", "reliable")

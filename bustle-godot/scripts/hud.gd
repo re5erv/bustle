@@ -103,12 +103,13 @@ func update_score(score: Dictionary):
 		print("[HUD] labels not ready yet")
 		return
 	
-	var host_score = score.get(1, 0)
+	# Слева свой счёт, справа лучший из соперников
+	var me = multiplayer.get_unique_id()
+	var host_score = score.get(me, 0)
 	var client_score = 0
 	for peer_id in score.keys():
-		if peer_id != 1:
-			client_score = score[peer_id]
-			break
+		if peer_id != me:
+			client_score = max(client_score, score[peer_id])
 	
 	left_label.text  = "[" + str(host_score) + "]"
 	right_label.text = "[" + str(client_score) + "]"

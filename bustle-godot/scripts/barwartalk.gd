@@ -10,7 +10,7 @@ func _ready():
 	process_mode = PROCESS_MODE_ALWAYS
 	
 	exit_button.pressed.connect(_on_exit_pressed)
-	player = get_tree().get_first_node_in_group("player")
+	player = get_tree().get_first_node_in_group("local_player")
 	
 	if player and player.has_method("play_talk_sound"):
 		player.play_talk_sound()
@@ -18,11 +18,9 @@ func _ready():
 	if player and player.has_method("set_dialog_open"):
 		player.set_dialog_open(true)
 		
-	get_tree().paused = true
 
 func _on_exit_pressed():
 	if player and player.has_method("set_dialog_open"):
 		player.set_dialog_open(false)
 	
-	get_tree().paused = false
 	get_parent().queue_free()

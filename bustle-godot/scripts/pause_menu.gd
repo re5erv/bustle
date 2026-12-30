@@ -12,11 +12,10 @@ func _ready():
 	settings_button.pressed.connect(_on_settings_pressed)
 
 func _on_play_pressed():
-	get_tree().paused = false
 	queue_free()
 
 func _on_menu_pressed():
-	get_tree().paused = false
+	NetworkManager.disconnect_all()
 	get_tree().change_scene_to_file("res://scenes/levels/main_menu.tscn")
 
 func _on_settings_pressed():

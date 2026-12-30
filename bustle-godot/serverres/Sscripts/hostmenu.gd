@@ -62,12 +62,12 @@ func _on_donate_pressed():
 # ================== ЗАПУСК ХОСТА ==================
 
 func _on_host_rtc_pressed():
-	NetworkManager.host_mode = NetworkManager.HostMode.WEBRTC
-	NetworkManager.start_host()
+	get_node("/root/NetworkManager").host_mode = get_node("/root/NetworkManager").HostMode.WEBRTC
+	get_node("/root/NetworkManager").start_host()
 	await get_tree().create_timer(0.5).timeout
 	get_tree().change_scene_to_file("res://serverres/SUI/room.tscn")
 
 func _on_host_enet_pressed():
-	NetworkManager.host_mode = NetworkManager.HostMode.ENET
-	NetworkManager.start_host()
+	get_node("/root/NetworkManager").host_mode = get_node("/root/NetworkManager").HostMode.ENET
+	get_node("/root/NetworkManager").start_host()
 	get_tree().change_scene_to_file("res://serverres/SUI/room.tscn")
