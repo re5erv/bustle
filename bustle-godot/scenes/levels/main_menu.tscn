@@ -127,6 +127,17 @@ theme_override_fonts/font = ExtResource("1_leamy")
 theme_override_font_sizes/font_size = 35
 text = "Play"
 
+[node name="Almanac" type="Button" parent="VBoxContainer"]
+process_mode = 3
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.76, 0.28, 1)
+theme_override_colors/font_focus_color = Color(0.70796657, 0.7079665, 0.7079665, 1)
+theme_override_colors/font_pressed_color = Color(0.6862745, 0.6862745, 0.6862745, 1)
+theme_override_colors/font_hover_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
+theme_override_fonts/font = ExtResource("1_leamy")
+theme_override_font_sizes/font_size = 35
+text = "Almanac"
+
 [node name="Settings" type="Button" parent="VBoxContainer" unique_id=116284069]
 process_mode = 3
 layout_mode = 2
@@ -178,18 +189,3 @@ sprite_frames = ExtResource("9_cn35j")
 animation = &"ShootUzi"
 autoplay = "ShootUzi"
 frame_progress = 0.43420178
-
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=515429937]
-z_index = 2
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -42.0
-offset_top = -613.0
-offset_right = 42.0
-offset_bottom = -573.0
-grow_horizontal = 2
-grow_vertical = 0

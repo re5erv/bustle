@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/math_score.gd" id="2_score"]
+
+[node name="Sandbox" type="Node2D"]
+script = ExtResource("1_world")
+
+[node name="Floor" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -2000.0
+offset_top = -2000.0
+offset_right = 2000.0
+offset_bottom = 2000.0
+color = Color(0.22, 0.25, 0.22, 1)
+
+[node name="PlayerContainer" type="Node2D" parent="."]
+
+[node name="MatchScore" type="Node" parent="."]
+script = ExtResource("2_score")
+
+[node name="SpawnPoint1" type="Marker2D" parent="." groups=["spawn_point"]]
+position = Vector2(-150, 0)
+
+[node name="SpawnPoint2" type="Marker2D" parent="." groups=["spawn_point"]]
+position = Vector2(150, 0)
