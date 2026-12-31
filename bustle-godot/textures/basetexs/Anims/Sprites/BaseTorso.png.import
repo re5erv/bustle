@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bafc6ci2g05va"
-path="res://.godot/imported/Base.png-f879ef57fc7bee7e6578429912501ca0.ctex"
+uid="uid://dcnmwpbtwgmba"
+path="res://.godot/imported/BaseTorso.png-18b368430f887e7335134f54ad509584.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/basetexs/Anims/Base.png"
-dest_files=["res://.godot/imported/Base.png-f879ef57fc7bee7e6578429912501ca0.ctex"]
+source_file="res://textures/basetexs/Anims/Sprites/BaseTorso.png"
+dest_files=["res://.godot/imported/BaseTorso.png-18b368430f887e7335134f54ad509584.ctex"]
 
 [params]
 

@@ -30,7 +30,7 @@
 				"mag"
 			],
 			"icon": "",
-			"frames": ""
+			"frames": "res://textures/basetexs/Anims/NewSpF/Guns/Pistol.tres"
 		},
 		"Rifle": {
 			"name": "Автомат",

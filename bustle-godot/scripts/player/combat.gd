@@ -224,12 +224,14 @@ func toggle_holster() -> void:
 		current_datagun = null
 		_p.stats.current_weapon = ""
 		_rpc_holster.rpc(in_hand)
+		_rpc_weapon_visual.rpc("")
 		_p.Torso_sprite.play(_resolve_torso_anim("Larp"))
 	else:
 		var gun: Node = holster.get_node_or_null("DataGunNode")
 		if in_hand != "":
 			drop_weapon()
 		_rpc_holster.rpc("")
+		_rpc_weapon_visual.rpc(stored)
 		_p.stats.current_weapon = stored
 		await _play_weapon_anim("UnHolst", stored)
 		if gun and gun.gun_name == stored:
@@ -239,7 +241,6 @@ func toggle_holster() -> void:
 			equip(stored, {})
 		_p.Torso_sprite.play(_resolve_torso_anim("LarpAxe" if stored == "Axe" else "LarpUzi"))
 	_holster_busy = false
-
 
 func _play_weapon_anim(prefix: String, weapon: String) -> void:
 	var base := prefix + String(Catalog.entry("weapons", weapon).get("anim", "Uzi"))
