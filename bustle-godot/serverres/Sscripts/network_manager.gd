@@ -48,7 +48,7 @@ func ensure_online() -> bool:
 			await get_tree().create_timer(4.0).timeout # первая копия должна успеть войти
 			await HAuth.delete_device_id_async()
 		var nick: String = PlayerData.nickname if PlayerData.nickname != "" else "Player%d" % (randi() % 10000)
-		ok = await HAuth.login_anonymous_async(nick.left(32))
+		ok = await HAuth.login_anonymous_async(Catalog.sanitize_nick(nick).left(32))
 	is_online = ok
 	_logging_in = false
 	online_ready.emit(ok)

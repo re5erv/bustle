@@ -3,8 +3,20 @@
 [ext_resource type="Script" path="res://scripts/world.gd" id="1_world"]
 [ext_resource type="Script" path="res://scripts/math_score.gd" id="2_score"]
 
+[ext_resource type="PackedScene" path="res://scenes/stations/Factory.tscn" id="st_Factory"]
+[ext_resource type="PackedScene" path="res://scenes/stations/Workbench.tscn" id="st_Workbench"]
+[ext_resource type="PackedScene" path="res://scenes/stations/Hospital.tscn" id="st_Hospital"]
+[ext_resource type="PackedScene" path="res://scenes/stations/Farm.tscn" id="st_Farm"]
+[ext_resource type="PackedScene" path="res://scenes/stations/Mine_station.tscn" id="st_Mine_station"]
+[ext_resource type="PackedScene" path="res://scenes/stations/OilPump.tscn" id="st_OilPump"]
+[ext_resource type="PackedScene" path="res://scenes/vehicles/Vehicle.tscn" id="veh"]
+
+[ext_resource type="PackedScene" path="res://scenes/TestBot.tscn" id="testbot"]
+
 [node name="Sandbox" type="Node2D"]
 script = ExtResource("1_world")
+sandbox = true
+bot_fill = 0
 
 [node name="Floor" type="ColorRect" parent="."]
 z_index = -10
@@ -24,3 +36,40 @@ position = Vector2(-150, 0)
 
 [node name="SpawnPoint2" type="Marker2D" parent="." groups=["spawn_point"]]
 position = Vector2(150, 0)
+
+[node name="Factory" parent="." instance=ExtResource("st_Factory")]
+position = Vector2(-60, -80)
+
+[node name="Workbench" parent="." instance=ExtResource("st_Workbench")]
+position = Vector2(0, -80)
+
+[node name="Hospital" parent="." instance=ExtResource("st_Hospital")]
+position = Vector2(60, -80)
+
+[node name="Farm" parent="." instance=ExtResource("st_Farm")]
+position = Vector2(-60, 90)
+
+[node name="Mine_station" parent="." instance=ExtResource("st_Mine_station")]
+position = Vector2(0, 90)
+
+[node name="OilPump" parent="." instance=ExtResource("st_OilPump")]
+position = Vector2(60, 90)
+
+[node name="CivCar" parent="." instance=ExtResource("veh")]
+position = Vector2(-240, -60)
+vehicle_id = "civ_car"
+
+[node name="MilCar" parent="." instance=ExtResource("veh")]
+position = Vector2(-240, 40)
+vehicle_id = "mil_car"
+
+[node name="Tank" parent="." instance=ExtResource("veh")]
+position = Vector2(-240, 150)
+vehicle_id = "tank"
+
+[node name="Apc" parent="." instance=ExtResource("veh")]
+position = Vector2(240, 150)
+vehicle_id = "apc"
+
+[node name="TestBot" parent="." instance=ExtResource("testbot")]
+position = Vector2(250, -20)

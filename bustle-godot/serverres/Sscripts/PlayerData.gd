@@ -1,4 +1,5 @@
 extends Node
+var is_citizen: bool = true # false = "Мигрант": без выборов и облигаций
 
 const SAVE_PATH = "user://player_data.cfg"
 

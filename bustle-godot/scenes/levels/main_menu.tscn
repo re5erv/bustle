@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://dkhbrlso177us"]
 
+[ext_resource type="Theme" path="res://textures/themes/bustle_theme.tres" id="bt"]
 [ext_resource type="Script" uid="uid://c55iit3oagv7s" path="res://scripts/main_menu.gd" id="1_keln3"]
 [ext_resource type="FontFile" uid="uid://4pg72bpn401j" path="res://textures/font/BustlePixel.ttf" id="1_leamy"]
 [ext_resource type="PackedScene" uid="uid://d3l6e8ewojp1i" path="res://scenes/ui/spinhelmet.tscn" id="2_721jg"]
 [ext_resource type="AudioStream" uid="uid://bk04dvxon2eht" path="res://sounds/music/MainMenuBustle.mp3" id="7_crctu"]
 [ext_resource type="Script" uid="uid://ytqkfhky77ed" path="res://scripts/dead_sprite.gd" id="7_sn5u3"]
-[ext_resource type="SpriteFrames" uid="uid://c0wru616crj1d" path="res://SpriteFrames/SW1.tres" id="9_cn35j"]
+[ext_resource type="SpriteFrames" uid="uid://c0wru616crj1d" path="res://SpriteFrames/torso/SW1.tres" id="9_cn35j"]
 
 [sub_resource type="Animation" id="Animation_crctu"]
 length = 0.001
@@ -53,7 +54,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_keln3")
-
+theme = ExtResource("bt")
 [node name="ColorRect" type="ColorRect" parent="." unique_id=491529500]
 layout_mode = 1
 anchors_preset = 15
@@ -61,7 +62,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.18717614, 0.18717614, 0.18717614, 1)
+color = Color(0.045, 0.05, 0.042, 1)
 
 [node name="AnimatedSprite2D" parent="." unique_id=1728286412 instance=ExtResource("2_721jg")]
 process_mode = 3
@@ -89,19 +90,11 @@ offset_top = 46.0
 offset_right = 81.5
 offset_bottom = 89.0
 grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0.7764706, 0.34901962, 0, 1)
-theme_override_constants/line_spacing = 0
-theme_override_constants/paragraph_spacing = 0
-theme_override_constants/shadow_offset_x = 9
-theme_override_constants/shadow_offset_y = -6
-theme_override_constants/outline_size = 11
 theme_override_fonts/font = ExtResource("1_leamy")
 theme_override_font_sizes/font_size = 50
 text = "BUSTLE"
 horizontal_alignment = 1
-
+theme_override_colors/font_color = Color(0.357, 0.549, 0.227, 1)
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=781348937]
 layout_mode = 1
 anchors_preset = 8
@@ -115,53 +108,36 @@ offset_right = 94.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-
+theme_override_constants/separation = 8
 [node name="Coop" type="Button" parent="VBoxContainer" unique_id=1455992384]
 process_mode = 3
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_focus_color = Color(0.70796657, 0.7079665, 0.7079665, 1)
-theme_override_colors/font_pressed_color = Color(0.6862745, 0.6862745, 0.6862745, 1)
-theme_override_colors/font_hover_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
 theme_override_fonts/font = ExtResource("1_leamy")
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 30
 text = "Play"
 
 [node name="Almanac" type="Button" parent="VBoxContainer"]
 process_mode = 3
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.76, 0.28, 1)
-theme_override_colors/font_focus_color = Color(0.70796657, 0.7079665, 0.7079665, 1)
-theme_override_colors/font_pressed_color = Color(0.6862745, 0.6862745, 0.6862745, 1)
-theme_override_colors/font_hover_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
 theme_override_fonts/font = ExtResource("1_leamy")
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 30
 text = "Almanac"
 
 [node name="Settings" type="Button" parent="VBoxContainer" unique_id=116284069]
 process_mode = 3
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7666196, 0.76661956, 0.76661956, 1)
-theme_override_colors/font_focus_color = Color(0.70796657, 0.7079665, 0.7079665, 1)
-theme_override_colors/font_pressed_color = Color(0.6862745, 0.6862745, 0.6862745, 1)
-theme_override_colors/font_hover_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
 theme_override_fonts/font = ExtResource("1_leamy")
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 30
 text = "Settings"
 
 [node name="Exit3" type="Button" parent="VBoxContainer" unique_id=851343432]
 process_mode = 3
 layout_mode = 2
-theme_override_colors/font_color = Color(0.76706624, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0.57925403, 1.0348111e-06, 3.85046e-07, 1)
-theme_override_colors/font_pressed_color = Color(0.5803922, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0.474797, 8.4830447e-07, 2.4065375e-07, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("1_leamy")
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 30
 text = "Exit"
-
+theme_override_colors/font_color = Color(0.82, 0.35, 0.35, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.45, 0.45, 1)
 [node name="DeadSprite" type="Sprite2D" parent="." unique_id=1371185876]
 position = Vector2(988, 498.00006)
 rotation = -2.0333085

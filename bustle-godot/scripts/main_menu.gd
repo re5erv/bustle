@@ -20,11 +20,19 @@ func _ready() -> void:
 	settings_button.pressed.connect(_on_settings_pressed)
 
 
+## Ctrl+T — только на самом экране главного меню (не в testmenu и не поверх альманаха/настроек)
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.ctrl_pressed and event.keycode == KEY_T:
-			get_viewport().set_input_as_handled()
-			_start_sandbox()
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	if event.physical_keycode != KEY_T or not event.ctrl_pressed or event.shift_pressed or event.alt_pressed:
+		return
+	if get_tree().current_scene != self or scene_file_path != "res://scenes/levels/main_menu.tscn":
+		return
+	for child in get_children():
+		if child.scene_file_path in ["res://scenes/ui/Almanac.tscn", "res://scenes/ui/settings.tscn"]:
+			return
+	get_viewport().set_input_as_handled()
+	_start_sandbox()
 
 
 func _start_sandbox() -> void:

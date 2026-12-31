@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cbpa4qkagvcbq"]
 
+[ext_resource type="Theme" path="res://textures/themes/bustle_theme.tres" id="bt"]
 [ext_resource type="Script" uid="uid://63way8mi1lmv" path="res://scripts/settings.gd" id="1_8wfqe"]
 
 [node name="Settings" type="CanvasLayer" unique_id=127048872]
@@ -21,7 +22,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-
+theme = ExtResource("bt")
 [node name="ColorRect" type="ColorRect" parent="Panel" unique_id=113241044]
 layout_mode = 1
 anchors_preset = 15
@@ -29,7 +30,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.33660764, 0.3366076, 0.3366076, 1)
+color = Color(0.05, 0.05, 0.05, 0.92)
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1098846635]
 layout_mode = 1
@@ -49,7 +50,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 text = "SETTINGS"
 horizontal_alignment = 1
-
+theme_override_colors/font_color = Color(0.357, 0.549, 0.227, 1)
 [node name="CheckBox" type="CheckBox" parent="Panel/MarginContainer" unique_id=1844254209]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -61,5 +62,4 @@ text = "Music"
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
-theme_override_colors/font_color = Color(1, 0.41960785, 0, 1)
 text = "Back"

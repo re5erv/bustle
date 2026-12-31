@@ -3,6 +3,7 @@ extends Control
 const Parser := preload("res://scripts/almanac_parser.gd")
 const ALMANAC_DIR := "res://almanac"
 const BALANCE_ARTICLE_ID := "__balance_all__"
+const TECH_DIR_NAME := "_tech"
 
 @onready var article_tree: Tree = $Panel/Margin/VBox/Body/ArticleTree
 @onready var content_view: RichTextLabel = $Panel/Margin/VBox/Body/ContentPanel/ContentMargin/ContentView
@@ -14,6 +15,7 @@ var _balance: Dictionary = {}
 var _order: Array[String] = []
 var _history: Array[String] = []
 var _current_id := ""
+var _show_tech := false
 
 var _tooltip_panel: PanelContainer
 var _tooltip_label: Label
@@ -41,9 +43,23 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
-		get_viewport().set_input_as_handled()
-		queue_free()
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ESCAPE:
+			get_viewport().set_input_as_handled()
+			queue_free()
+		elif event.keycode == KEY_T and event.ctrl_pressed and event.shift_pressed:
+			get_viewport().set_input_as_handled()
+			_toggle_tech_mode()
+
+
+func _toggle_tech_mode() -> void:
+	_show_tech = not _show_tech
+	var prev_id := _current_id
+	_scan_articles()
+	if prev_id == BALANCE_ARTICLE_ID or _articles.has(prev_id):
+		open_article(prev_id, false)
+	elif not _order.is_empty():
+		open_article(_order[0], false)
 
 
 func _build_tooltip() -> void:
@@ -101,6 +117,7 @@ func _position_tooltip(mouse_pos: Vector2) -> void:
 	pos.y = clampf(pos.y, 8.0, maxf(8.0, vp.y - sz.y - 8.0))
 	_tooltip_panel.global_position = pos
 
+
 func _get_category_title(cat_dir: String, fallback: String) -> String:
 	var meta_path := cat_dir.path_join("_category.json")
 	var file := FileAccess.open(meta_path, FileAccess.READ)
@@ -125,19 +142,22 @@ func _scan_articles() -> void:
 	dir.list_dir_begin()
 	var entry := dir.get_next()
 	while entry != "":
-		if dir.current_is_dir() and not entry.begins_with(".") and not entry.begins_with("_"):
-			folders.append(entry)
+		if dir.current_is_dir() and not entry.begins_with("."):
+			if not entry.begins_with("_") or (_show_tech and entry == TECH_DIR_NAME):
+				folders.append(entry)
 		entry = dir.get_next()
 	dir.list_dir_end()
 	folders.sort()
-
 	for folder in folders:
 		var cat_path := ALMANAC_DIR.path_join(folder)
 		var cat_title := _get_category_title(cat_path, folder)
 		var cat_item := article_tree.create_item(root)
 		cat_item.set_text(0, cat_title)
 		cat_item.set_selectable(0, false)
-		cat_item.set_custom_color(0, Color(0.36, 0.56, 0.23, 1))
+		if folder == TECH_DIR_NAME:
+			cat_item.set_custom_color(0, Color(0.75, 0.62, 0.25, 1))
+		else:
+			cat_item.set_custom_color(0, Color(0.36, 0.56, 0.23, 1))
 
 		var sub := DirAccess.open(cat_path)
 		if sub == null:

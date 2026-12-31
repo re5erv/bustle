@@ -47,40 +47,22 @@ func update_hud():
 	var bullets_text = ""
 	var icon_path = ""
 	
+	# Названия и иконки берутся из data/catalog.json
+	ammo_text = ": " + str(stats.ammo_in_pocket)
 	if stats.current_weapon != "":
-		weapon_name = stats.current_weapon
-		
-		if weapon_name == "Uzi":
-			weapon_name = "KH-9 Cinder"
-			title_text = "Fast and lightweight"
-			icon_path = "res://textures/basetexs/KHCinderIC.png"
-			if player.current_datagun:
-				bullets_text = str(player.current_datagun.ammo_in_mag) + "/" + str(player.current_datagun.in_mag_max)
-				ammo_text = ": " + str(player.current_datagun.ammo_in_mag + stats.ammo_in_pocket)
-			else:
-				bullets_text = "0/32"
-				ammo_text = ": " + str(stats.ammo_in_pocket)
-		
-		elif weapon_name == "Axe":
-			title_text = "Cut down trees"
-			ammo_text = ": " + str(stats.ammo_in_pocket)
-			icon_path = "res://textures/basetexs/AxeIC.png"
-		
-		elif weapon_name == "Axe":
-			title_text = "Cut down trees"
-			ammo_text = ": " + str(stats.ammo_in_pocket)
-			icon_path = "res://textures/basetexs/AxeIC.png"
-		
+		var info: Dictionary = Catalog.entry("weapons", stats.current_weapon)
+		weapon_name = info.get("name", stats.current_weapon)
+		title_text = info.get("desc", "")
+		icon_path = info.get("icon", "")
+		var gun = player.current_datagun
+		if gun and gun.in_mag_max > 0:
+			bullets_text = str(gun.ammo_in_mag) + "/" + str(gun.in_mag_max)
+			ammo_text = ": " + str(gun.ammo_in_mag + stats.ammo_in_pocket)
 	elif player.is_carrying_item:
-		weapon_name = player.carried_item
-		title_text = "Very heavy log"
-		ammo_text = ": " + str(stats.ammo_in_pocket)
-		icon_path = "res://textures/basetexs/TimberIC.png"
-	
-	else:
-		weapon_name = ""
-		ammo_text = ": " + str(stats.ammo_in_pocket)
-		icon_path = ""
+		weapon_name = Catalog.title(player.carried_item)
+		title_text = "Тяжёлый груз"
+		if player.carried_item == "Timber":
+			icon_path = "res://textures/basetexs/TimberIC.png"
 	
 	wname.text = weapon_name
 	b_num.text = ammo_text

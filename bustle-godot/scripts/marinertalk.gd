@@ -38,7 +38,7 @@ func _on_purchased(item_id: String):
 	var t = int(player.time_played)
 	var final_mud = final_scene.get_node_or_null("VBoxContainer/FinalMud")
 	if final_mud:
-		final_mud.text = "You escaped after %02d:%02d" % [t / 60, t % 60]
+		final_mud.text = "You escaped after %02d:%02d" % [floori(t / 60.0), t % 60]
 	_on_exit_pressed()
 
 func _on_exit_pressed():

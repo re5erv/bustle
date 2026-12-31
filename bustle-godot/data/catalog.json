@@ -1,0 +1,367 @@
+{
+	"weapons": {
+		"Uzi": {
+			"name": "KH-9 Cinder",
+			"class": "smg",
+			"caliber": "light",
+			"anim": "Uzi",
+			"length": 10,
+			"slots": [
+				"muzzle",
+				"under",
+				"sight",
+				"mag",
+				"stock"
+			],
+			"icon": "res://textures/basetexs/KHCinderIC.png",
+			"frames": "",
+			"desc": "Fast and lightweight"
+		},
+		"Pistol": {
+			"name": "Пистолет",
+			"class": "pistol",
+			"caliber": "light",
+			"anim": "Uzi",
+			"length": 6,
+			"slots": [
+				"muzzle",
+				"under",
+				"sight",
+				"mag"
+			],
+			"icon": "",
+			"frames": ""
+		},
+		"Rifle": {
+			"name": "Автомат",
+			"class": "rifle",
+			"caliber": "heavy",
+			"anim": "Uzi",
+			"length": 14,
+			"slots": [
+				"muzzle",
+				"under",
+				"sight",
+				"mag",
+				"stock"
+			],
+			"icon": "",
+			"frames": ""
+		},
+		"Sniper": {
+			"name": "Винтовка",
+			"class": "sniper",
+			"caliber": "heavy",
+			"anim": "Uzi",
+			"length": 18,
+			"slots": [
+				"muzzle",
+				"under",
+				"sight",
+				"mag",
+				"stock"
+			],
+			"icon": "",
+			"frames": ""
+		},
+		"MG": {
+			"name": "Пулемёт",
+			"class": "mg",
+			"caliber": "heavy",
+			"anim": "Uzi",
+			"length": 17,
+			"slots": [
+				"under",
+				"sight",
+				"mag",
+				"stock"
+			],
+			"icon": "",
+			"frames": ""
+		},
+		"RPG": {
+			"name": "Ракетница",
+			"class": "rocket",
+			"caliber": "heavy",
+			"anim": "Uzi",
+			"length": 18,
+			"slots": [
+				"sight"
+			],
+			"icon": "",
+			"frames": "",
+			"explosive": true
+		},
+		"Axe": {
+			"name": "Топор",
+			"class": "melee",
+			"caliber": "",
+			"anim": "Axe",
+			"length": 9,
+			"slots": [],
+			"icon": "res://textures/basetexs/AxeIC.png",
+			"frames": "",
+			"desc": "Cut down trees"
+		},
+		"ApcGun": {
+			"name": "Пушка БТР",
+			"class": "vehicle",
+			"caliber": "heavy",
+			"anim": "",
+			"length": 0,
+			"slots": [],
+			"icon": "",
+			"frames": ""
+		},
+		"TankGun": {
+			"name": "Танковое орудие",
+			"class": "vehicle",
+			"caliber": "heavy",
+			"anim": "",
+			"length": 0,
+			"slots": [],
+			"icon": "",
+			"frames": "",
+			"explosive": true
+		},
+		"AtGun": {
+			"name": "ПТ-орудие",
+			"class": "vehicle",
+			"caliber": "heavy",
+			"anim": "",
+			"length": 0,
+			"slots": [],
+			"icon": "",
+			"frames": "",
+			"explosive": true
+		}
+	},
+	"attachments": {
+		"suppressor": {
+			"name": "Глушитель",
+			"slot": "muzzle"
+		},
+		"flash_hider": {
+			"name": "Пламегаситель",
+			"slot": "muzzle"
+		},
+		"bayonet": {
+			"name": "Штык",
+			"slot": "muzzle"
+		},
+		"grip": {
+			"name": "Рукоятка",
+			"slot": "under"
+		},
+		"bipod": {
+			"name": "Сошки",
+			"slot": "under"
+		},
+		"laser": {
+			"name": "ЛЦУ",
+			"slot": "under"
+		},
+		"flashlight": {
+			"name": "Фонарик",
+			"slot": "under"
+		},
+		"collimator": {
+			"name": "Коллиматор",
+			"slot": "sight"
+		},
+		"scope": {
+			"name": "Оптика",
+			"slot": "sight"
+		},
+		"ext_mag": {
+			"name": "Увеличенный магазин",
+			"slot": "mag"
+		},
+		"drum_mag": {
+			"name": "Барабанный магазин",
+			"slot": "mag"
+		},
+		"light_stock": {
+			"name": "Лёгкий приклад",
+			"slot": "stock"
+		},
+		"heavy_stock": {
+			"name": "Тяжёлый приклад",
+			"slot": "stock"
+		}
+	},
+	"gear": {
+		"helmet": {
+			"name": "Шлем",
+			"slot": "head",
+			"helmet": true,
+			"color": "4a5a3a",
+			"frames": ""
+		},
+		"cap": {
+			"name": "Кепка",
+			"slot": "head",
+			"color": "884444",
+			"frames": ""
+		},
+		"vest": {
+			"name": "Жилет",
+			"slot": "vest",
+			"color": "3d4a2a",
+			"frames": ""
+		},
+		"jacket": {
+			"name": "Куртка",
+			"slot": "jacket",
+			"color": "55604a",
+			"frames": ""
+		},
+		"gloves": {
+			"name": "Перчатки",
+			"slot": "gloves",
+			"color": "222222",
+			"frames": ""
+		},
+		"pants": {
+			"name": "Штаны",
+			"slot": "pants",
+			"color": "4c5238",
+			"legs_frames": ""
+		}
+	},
+	"items": {
+		"bandage": {
+			"name": "Бинт"
+		},
+		"medkit": {
+			"name": "Аптечка"
+		},
+		"adrenaline": {
+			"name": "Адреналин"
+		},
+		"painkiller": {
+			"name": "Обезболивающее"
+		},
+		"repair_kit": {
+			"name": "Ремкомплект"
+		}
+	},
+	"resources": {
+		"Timber": {
+			"name": "Бревно",
+			"color": "8a5a2a"
+		},
+		"crop": {
+			"name": "Урожай",
+			"color": "d8b84a"
+		},
+		"ore": {
+			"name": "Руда",
+			"color": "777f8a"
+		},
+		"oil": {
+			"name": "Бочка нефти",
+			"color": "222228"
+		}
+	},
+	"vehicles": {
+		"civ_car": {
+			"name": "Гражданский автомобиль",
+			"size": [
+				20,
+				34
+			],
+			"color": "6a7fa8",
+			"texture": "",
+			"turret": "",
+			"seats": 4,
+			"tracked": false,
+			"ammo_rack": false,
+			"civilian": true
+		},
+		"mil_car": {
+			"name": "Военный автомобиль",
+			"size": [
+				22,
+				36
+			],
+			"color": "5a6b3c",
+			"texture": "",
+			"turret": "MG",
+			"seats": 4,
+			"tracked": false,
+			"ammo_rack": false,
+			"civilian": false
+		},
+		"civ_truck": {
+			"name": "Гражданский грузовик",
+			"size": [
+				24,
+				50
+			],
+			"color": "8a7a60",
+			"texture": "",
+			"turret": "",
+			"seats": 8,
+			"tracked": false,
+			"ammo_rack": false,
+			"civilian": true
+		},
+		"mil_truck": {
+			"name": "Военный грузовик",
+			"size": [
+				26,
+				54
+			],
+			"color": "4d5a35",
+			"texture": "",
+			"turret": "",
+			"seats": 10,
+			"tracked": false,
+			"ammo_rack": false,
+			"civilian": false
+		},
+		"apc": {
+			"name": "БТР",
+			"size": [
+				28,
+				56
+			],
+			"color": "465232",
+			"texture": "",
+			"turret": "ApcGun",
+			"seats": 8,
+			"tracked": false,
+			"ammo_rack": false,
+			"civilian": false
+		},
+		"tank": {
+			"name": "Танк",
+			"size": [
+				34,
+				58
+			],
+			"color": "3c4628",
+			"texture": "",
+			"turret": "TankGun",
+			"seats": 3,
+			"tracked": true,
+			"ammo_rack": true,
+			"civilian": false
+		},
+		"tank_destroyer": {
+			"name": "ПТ-САУ",
+			"size": [
+				30,
+				62
+			],
+			"color": "38402a",
+			"texture": "",
+			"turret": "AtGun",
+			"seats": 3,
+			"tracked": true,
+			"ammo_rack": true,
+			"civilian": false
+		}
+	}
+}
