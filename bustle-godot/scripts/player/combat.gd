@@ -34,7 +34,6 @@ func tick(delta: float) -> void:
 	if _p.is_dialog_open or _p.health.fainted > 0.0:
 		return
 	if _p.vehicle:
-		# Водитель стреляет из орудия машины, пассажир гражданской — из своего оружия
 		if _p.vehicle.is_driver(multiplayer.get_unique_id()):
 			if Input.is_action_pressed("shoot") and _p.vehicle.has_turret() and _cooldown <= 0.0:
 				_cooldown = 0.05
@@ -57,19 +56,48 @@ func tick(delta: float) -> void:
 			_shoot()
 	elif _empty_cooldown <= 0.0:
 		_empty_cooldown = 0.3
+		_p.Torso_sprite.speed_scale = 1.0
 		_p.Torso_sprite.play("EmptyUzi")
 		_p.get_node("Empty").play()
 
-
 # ================== СТРЕЛЬБА ==================
+
+func _resolve_torso_anim(base_anim: String) -> String:
+	var prefix: String = ["", "Crouch_", "Prone_"][_p.net_stance]
+	var variant := prefix + base_anim
+	if _p.Torso_sprite.sprite_frames and _p.Torso_sprite.sprite_frames.has_animation(variant):
+		return variant
+	return base_anim
+
+
+func _play_shoot_anim(weapon_id: String, rate: float) -> void:
+	var base_anim := "Shoot" + String(Catalog.entry("weapons", weapon_id).get("anim", "Uzi"))
+	var anim_name := _resolve_torso_anim(base_anim)
+	var sprite: AnimatedSprite2D = _p.Torso_sprite
+	var frames: SpriteFrames = sprite.sprite_frames
+	var speed := 1.0
+	if frames and frames.has_animation(anim_name):
+		var count: int = frames.get_frame_count(anim_name)
+		var fps: float = frames.get_animation_speed(anim_name)
+		if count > 0 and fps > 0.0 and rate > 0.0:
+			var total_dur := 0.0
+			for i in count:
+				total_dur += frames.get_frame_duration(anim_name, i) / fps
+			speed = maxf(total_dur / rate, 0.5)
+	sprite.stop()
+	sprite.speed_scale = speed
+	sprite.play(anim_name)
+	sprite.frame = 0
+	sprite.frame_progress = 0.0
+
 
 func _shoot() -> void:
 	var gun := current_datagun
 	var stats: Dictionary = Catalog.weapon_stats(gun.gun_name, gun.attachments)
-	_cooldown = stats["rate"]
+	var rate := float(stats["rate"])
+	_cooldown = rate
 	gun.ammo_in_mag -= 1
-	_p.Torso_sprite.play("ShootUzi")
-	# Разброс: оружие, обвесы, сошки лёжа, ранения рук
+	_play_shoot_anim(gun.gun_name, rate)
 	var spread: float = stats["spread"]
 	if _p.stance == Resolver.Stance.PRONE:
 		spread *= stats["prone_spread"]
@@ -78,9 +106,11 @@ func _shoot() -> void:
 	var jitter := deg_to_rad(Balance.value("med_arm_jitter", 5.0)) * arms * signf(randf() - 0.5)
 	var from: Vector2 = _p.global_position if _p.vehicle else _p.get_node("ShootPos").global_position
 	_rpc_fire.rpc(from, _p.rotation + randf_range(-spread, spread) + jitter, gun.gun_name, gun.attachments)
-	await get_tree().create_timer(minf(float(stats["rate"]) + 0.05, 0.3)).timeout
-	if not _p.dead and not Input.is_action_pressed("shoot") and current_datagun == gun:
-		_p.Torso_sprite.play("Uzi")
+	await get_tree().create_timer(rate + 0.02).timeout
+	if not _p.dead and not Input.is_action_pressed("shoot") and current_datagun == gun and not is_reloading:
+		_p.Torso_sprite.speed_scale = 1.0
+		var idle_base := "Larp" + String(Catalog.entry("weapons", gun.gun_name).get("anim", "Uzi"))
+		_p.Torso_sprite.play(_resolve_torso_anim(idle_base))
 
 
 @rpc("any_peer", "call_local", "unreliable")
@@ -107,7 +137,8 @@ func reload() -> void:
 	if gun.ammo_in_mag >= gun.in_mag_max or _p.stats.ammo_in_pocket <= 0:
 		return
 	is_reloading = true
-	_p.Torso_sprite.play("ReloadUzi")
+	_p.Torso_sprite.speed_scale = 1.0
+	_p.Torso_sprite.play(_resolve_torso_anim("ReloadUzi"))
 	_p.get_node("ReloadSound").play()
 	var time: float = Catalog.weapon_stats(gun.gun_name, gun.attachments)["reload"]
 	if _p.gear.has("gloves"):
@@ -117,9 +148,8 @@ func reload() -> void:
 		var taken: int = mini(gun.in_mag_max - gun.ammo_in_mag, _p.stats.ammo_in_pocket)
 		gun.ammo_in_mag += taken
 		_p.stats.ammo_in_pocket -= taken
-		_p.Torso_sprite.play("LarpUzi")
+		_p.Torso_sprite.play(_resolve_torso_anim("LarpUzi"))
 	is_reloading = false
-
 
 # ================== БЛИЖНИЙ БОЙ ==================
 
@@ -127,7 +157,8 @@ func _melee() -> void:
 	if not _melee_ready:
 		return
 	_melee_ready = false
-	_p.Torso_sprite.play("ShootAxe")
+	_p.Torso_sprite.speed_scale = 1.0
+	_p.Torso_sprite.play(_resolve_torso_anim("ShootAxe"))
 	var hit := false
 	for tree in get_tree().get_nodes_in_group("trees"):
 		if _p.global_position.distance_to(tree.global_position) < 25.0:
@@ -138,7 +169,7 @@ func _melee() -> void:
 		_p.get_node("ProAxe").play()
 	await get_tree().create_timer(Balance.value("w_Axe_rate", 0.9)).timeout
 	if not _p.dead and _p.stats.current_weapon == "Axe":
-		_p.Torso_sprite.play("LarpAxe")
+		_p.Torso_sprite.play(_resolve_torso_anim("LarpAxe"))
 	_melee_ready = true
 
 
@@ -155,7 +186,6 @@ func _rpc_melee() -> void:
 			continue
 		if target.is_in_group("player") and target.faction == _p.faction:
 			_p.set_innocent(false)
-		# Атака со спины мгновенна
 		if Vector2.UP.rotated(target.rotation).dot(target.global_position.direction_to(_p.global_position)) < -0.5:
 			target.get_node("Health").server_kill(_p.name.to_int())
 		else:
@@ -183,6 +213,7 @@ func toggle_holster() -> void:
 		return
 	_holster_busy = true
 	is_reloading = false
+	_p.Torso_sprite.speed_scale = 1.0
 	if in_hand != "" and stored == "":
 		await _play_weapon_anim("Holst", in_hand)
 		for old in holster.get_children():
@@ -193,7 +224,7 @@ func toggle_holster() -> void:
 		current_datagun = null
 		_p.stats.current_weapon = ""
 		_rpc_holster.rpc(in_hand)
-		_p.Torso_sprite.play("Larp")
+		_p.Torso_sprite.play(_resolve_torso_anim("Larp"))
 	else:
 		var gun: Node = holster.get_node_or_null("DataGunNode")
 		if in_hand != "":
@@ -206,12 +237,13 @@ func toggle_holster() -> void:
 			current_datagun = gun
 		else:
 			equip(stored, {})
-		_p.Torso_sprite.play("LarpAxe" if stored == "Axe" else "LarpUzi")
+		_p.Torso_sprite.play(_resolve_torso_anim("LarpAxe" if stored == "Axe" else "LarpUzi"))
 	_holster_busy = false
 
 
 func _play_weapon_anim(prefix: String, weapon: String) -> void:
-	_p.Torso_sprite.play(prefix + String(Catalog.entry("weapons", weapon).get("anim", "Uzi")))
+	var base := prefix + String(Catalog.entry("weapons", weapon).get("anim", "Uzi"))
+	_p.Torso_sprite.play(_resolve_torso_anim(base))
 	await _p.Torso_sprite.animation_finished
 
 
@@ -249,7 +281,8 @@ func drop_weapon() -> void:
 	_p.stats.current_weapon = ""
 	_rpc_weapon_visual.rpc("")
 	is_reloading = false
-	_p.Torso_sprite.play("Larp")
+	_p.Torso_sprite.speed_scale = 1.0
+	_p.Torso_sprite.play(_resolve_torso_anim("Larp"))
 	_inv.drop({"type": "weapon", "id": weapon, "data": data})
 
 
@@ -278,6 +311,7 @@ func server_respawn() -> void:
 
 func _on_died(killer_id: int) -> void:
 	is_reloading = false
+	_p.Torso_sprite.speed_scale = 1.0
 	_p.Torso_sprite.play("Dead")
 	_p.Legs_sprite.play("Larp")
 	_p.z_index = 0
@@ -307,7 +341,8 @@ func _rpc_reset() -> void:
 		current_datagun.ammo_in_mag = current_datagun.in_mag_max
 	update_hp_color()
 	var weapon: String = _p.stats.current_weapon
-	_p.Torso_sprite.play("LarpAxe" if weapon == "Axe" else ("LarpUzi" if weapon != "" else "Larp"))
+	_p.Torso_sprite.speed_scale = 1.0
+	_p.Torso_sprite.play(_resolve_torso_anim("LarpAxe" if weapon == "Axe" else ("LarpUzi" if weapon != "" else "Larp")))
 	_p.Legs_sprite.play("Larp")
 	_p.z_index = 1
 
